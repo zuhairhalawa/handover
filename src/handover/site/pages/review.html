@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handover review queue</title>
+<style>
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-big-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-big-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --night: oklch(0.255 0.105 268);
+  --night-deep: oklch(0.215 0.095 268);
+  --paper: oklch(0.965 0.012 262);
+  --mist: oklch(0.83 0.045 266);
+  --dusk: oklch(0.60 0.095 266);
+  --dusk-text: oklch(0.74 0.065 266);
+  --lamp: oklch(0.86 0.135 82);
+  --lamp-deep: oklch(0.30 0.07 70);
+  --lamp-lift: oklch(0.91 0.12 84);
+  --rule: color-mix(in oklch, var(--dusk) 46%, transparent);
+  --display: "Radio Canada Big", "Radio Canada", sans-serif;
+  --text: "Radio Canada", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --gutter: clamp(20px, 3.4vw, 48px);
+  --gap: clamp(24px, 3.4vw, 60px);
+  --out: cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--night-deep);color-scheme:dark;scrollbar-color:var(--dusk) var(--night-deep)}
+body{margin:0;min-height:100vh;color:var(--paper);font:400 17px/1.5 var(--text);
+  background:linear-gradient(180deg,var(--night-deep),var(--night) 620px);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--lamp);color:var(--lamp-deep)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:0.28em;text-decoration-color:var(--dusk)}
+a:hover{text-decoration-color:var(--lamp)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
+code{font:400 13.5px/1.5 var(--mono);letter-spacing:0;color:inherit;overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.page{max-width:1440px;margin:0 auto;padding:clamp(16px,3vh,26px) var(--gutter) clamp(12px,2.2vh,20px);display:flex;flex-direction:column;min-height:100vh}
+
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap}
+.id{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.mark{font:700 21px/1 var(--display);letter-spacing:-0.01em;text-decoration:none}
+.id small{font-size:13px;color:var(--mist)}
+.bar nav{display:flex;gap:4px clamp(16px,2.2vw,32px);flex-wrap:wrap;font-size:15px;color:var(--mist)}
+.bar nav a{text-decoration:none;padding:6px 0}
+.bar nav a:hover,.bar nav a[aria-current]{color:var(--paper)}
+.bar nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--paper);text-underline-offset:7px}
+
+/* -- top: the rule of the house, and where in the run we are ---------------------------- */
+.top{display:flex;justify-content:space-between;align-items:end;gap:18px var(--gap);flex-wrap:wrap;margin-top:clamp(18px,4.4vh,40px)}
+.top > div:first-child{flex:1 1 24rem;min-width:0}
+h1{margin:0;font:600 2.25rem/1.04 var(--display);letter-spacing:-0.022em;text-wrap:balance;max-width:26ch}
+.sum{margin:10px 0 0;min-height:3em;color:var(--mist);max-width:50rem;text-wrap:pretty}
+.sum b{font-weight:500;color:var(--paper)}
+.walk{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;font-size:15px;color:var(--mist);padding-bottom:8px}
+.walk button{display:inline-flex;align-items:center;gap:8px;padding:4px 0}
+.walk button:hover{color:var(--paper)}
+.walk svg{width:14px;height:14px}
+.walk #earlier:hover svg{transform:translateX(-3px)}
+.walk #later:hover svg{transform:translateX(3px)}
+.walk button:disabled{display:none}
+.walk #end{border-bottom:2px solid transparent;padding-bottom:3px}
+.walk #end[aria-pressed="true"]{color:var(--paper);border-bottom-color:var(--paper)}
+
+/* -- the line of forty admissions, with a mark wherever a lesson was proposed ---------------- */
+.line{margin-top:clamp(6px,1.4vh,14px)}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+.line svg{display:block;overflow:visible}
+.line text{font-family:var(--text);font-variant-numeric:tabular-nums}
+.base,.tick{stroke:var(--dusk);stroke-width:1}
+.rowlab{fill:var(--mist);font-size:14px;text-anchor:end}
+.total{fill:var(--paper);font-family:var(--display);font-size:18px;font-weight:600;text-anchor:end}
+.num{fill:var(--dusk-text);font-size:11.5px;text-anchor:middle}
+.num.has{fill:var(--paper)}
+.compact .num{font-size:12.5px;opacity:0}
+.compact .num.tenth,.compact .num.at{opacity:1}
+.compact .num.tenth.near:not(.at){opacity:0}
+.compact .num.at{fill:var(--paper);font-weight:700}
+.compact{touch-action:pan-y}
+.under-num{stroke:var(--paper);stroke-width:2;stroke-linecap:round}
+.p .dot{fill:var(--lamp);opacity:0}
+.p .ring{fill:none;stroke:var(--dusk-text);stroke-width:1.5}
+.p.shared .dot{opacity:1}
+.p.shared .ring{opacity:0}
+.p.waiting .ring{stroke:var(--lamp);stroke-width:1.6}
+.p.off .ring{stroke-dasharray:2 2.4}
+.p .strike{stroke:var(--dusk-text);stroke-width:1.5;stroke-linecap:round;opacity:0}
+.p.out .strike{opacity:1}
+.hit{fill:transparent;cursor:pointer;outline:none}
+.hit:hover{fill:var(--paper);fill-opacity:.05}
+.hit:focus-visible{fill:var(--paper);fill-opacity:.05;stroke:var(--lamp);stroke-width:2}
+.under{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mist)}
+.key{margin:0;padding:0;list-style:none;display:flex;gap:6px 26px;flex-wrap:wrap}
+.key li{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.key svg{width:18px;height:14px;display:block;overflow:visible;flex:none}
+.hint{margin:0;flex:1 1 100%;color:var(--dusk-text);text-wrap:pretty}
+
+/* -- the proposal at the head of the queue ------------------------------------------------- */
+h2{margin:0;font:600 1.5rem/1.2 var(--display);letter-spacing:-0.012em;text-wrap:balance}
+.queue{margin-top:clamp(24px,4.4vh,44px)}
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px var(--gap);margin-top:18px;align-items:start}
+.facts{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 28px;font-size:15.5px;line-height:1.45}
+.facts dt{color:var(--mist)}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.facts .rule{font-size:17px;line-height:1.5}
+.quote{margin:0}
+.quote blockquote{margin:0;font-size:17px;line-height:1.5;max-width:60ch;text-wrap:pretty}
+.quote figcaption{margin-bottom:8px;font-size:13.5px;color:var(--dusk-text)}
+.acts{grid-column:1 / -1;display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;margin-top:4px}
+.acts small{font-size:13.5px;color:var(--dusk-text)}
+.go{background:var(--lamp);color:var(--lamp-deep);font-weight:600;font-size:16px;padding:13px 20px 13px 22px;border-radius:999px;display:inline-flex;gap:10px;align-items:center}
+.go:hover{background:var(--lamp-lift)}
+.go:active{transform:translateY(1px)}
+.go svg{width:16px;height:16px}
+.plain{font-size:15.5px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.28em;text-decoration-color:var(--dusk)}
+.plain:hover{text-decoration-color:var(--lamp)}
+.said{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15.5px;line-height:1.45;color:var(--mist);max-width:84ch}
+.said li{position:relative;padding-left:26px}
+.said svg,.since svg{position:absolute;left:0;top:.2em;width:18px;height:18px;overflow:visible}
+.said b{font-weight:500;color:var(--paper)}
+.said .lit b{color:var(--lamp)}
+.next{margin:14px 0 0;font-size:15.5px;color:var(--mist)}
+.empty{margin:12px 0 0;color:var(--mist);max-width:72ch;text-wrap:pretty}
+
+/* -- everything decided so far --------------------------------------------------------------- */
+.ledger{margin-top:clamp(30px,5.4vh,54px);padding-bottom:clamp(20px,4vh,40px)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:14px;font-size:15.5px;line-height:1.45}
+th{font:600 16px/1.4 var(--display);text-align:left;padding:0 20px 8px 0;vertical-align:bottom}
+tbody tr{border-top:1px solid var(--rule)}
+td{padding:11px 20px 12px 0;vertical-align:top;overflow-wrap:anywhere}
+th:nth-child(1){width:76px}
+th:nth-child(3){width:17%}
+th:nth-child(4){width:13%}
+th:nth-child(5){width:26%}
+th:nth-child(6){width:72px}
+th:last-child,td:last-child{padding-right:0;text-align:right;white-space:nowrap}
+td.id{font:600 16px/1.4 var(--display);white-space:nowrap}
+tr.lit td.id{color:var(--lamp)}
+td.from{color:var(--mist)}
+tr:not(.lit) .rule{color:var(--mist)}
+.ev{display:block;margin-top:3px;font-size:14px;color:var(--dusk-text)}
+tr.out .ev{text-decoration:line-through}
+td.by{color:var(--mist)}
+.since{position:relative;padding-left:26px;color:var(--mist)}
+.since:not(:has(svg)){padding-left:0}
+tr.lit .since b{color:var(--lamp);font-weight:500}
+.since .not{color:var(--dusk-text)}
+.since span{display:block}
+tr.out td:not(:last-child){color:var(--dusk-text)}
+tr.out .rule{text-decoration:line-through;text-decoration-color:var(--dusk-text)}
+tr.out td.id{color:var(--dusk-text)}
+
+.foot{margin-top:auto;padding-top:clamp(10px,2vh,18px);font-size:13px;color:var(--mist);text-align:right}
+
+@media (prefers-reduced-motion:no-preference){
+  .p circle,.p line{transition:opacity .3s var(--out),stroke .3s var(--out)}
+  .walk button{transition:color .18s var(--out)}
+  .walk svg{transition:transform .18s var(--out)}
+  .go{transition:background-color .18s var(--out),transform .18s var(--out)}
+  .under-num{transition:transform .22s var(--out)}
+}
+
+@media (max-width:1080px){
+  .open{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  h1{font-size:1.875rem}
+  .top{align-items:start}
+  .foot{text-align:left}
+  .scroll{overflow:visible}
+  .under{font-size:14px}
+  .walk{width:100%;gap:4px 26px}
+  .walk button{padding:10px 0}
+  .facts{grid-template-columns:1fr;gap:2px}
+  .facts dd{margin-bottom:9px}
+  table,tbody,tr,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table{table-layout:auto}
+  tbody tr{padding:14px 0 12px}
+  td{padding:0 0 4px}
+  td:last-child{text-align:left;padding-top:4px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="bar">
+    <div class="id"><a class="mark" href="index.html">Handover</a><small>Synthetic data. Not for clinical use.</small></div>
+    <nav aria-label="Sections">
+      <a href="ward.html">Ward board</a>
+      <a href="review.html" aria-current="page">Review queue</a>
+      <a href="results.html">Results</a>
+      <a href="access.html">Access</a>
+      <a href="cloud.html">Meko Cloud</a>
+    </nav>
+  </header>
+
+  <section class="top">
+    <div>
+      <h1>Nothing is shared until it is approved.</h1>
+      <p class="sum" id="sum" aria-live="polite"></p>
+    </div>
+    <div class="walk">
+      <button type="button" id="earlier"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7H2M6 3L2 7l4 4"/></svg>Earlier proposal</button>
+      <button type="button" id="later">Later proposal<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+      <button type="button" id="end" aria-pressed="false">End of the run</button>
+    </div>
+  </section>
+
+  <section class="line" aria-label="The 40 admissions in order of arrival, with a mark at each admission whose handover proposed a lesson.">
+    <div class="scroll" id="scroll"><svg id="chart" role="group" aria-label="Admissions that proposed a lesson. Use the left and right arrow keys to move between them."></svg></div>
+    <div class="under">
+      <ul class="key" id="key"></ul>
+      <p class="hint" id="hint"></p>
+    </div>
+  </section>
+
+  <section class="queue" id="queue"></section>
+  <section class="ledger" id="ledger"></section>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const D = window.WARD, P = D.patients, BY = Object.fromEntries(P.map(p => [p.n, p]));
+  document.getElementById('foot').textContent = `Run ${D.run}. ${window.HANDOVER.reviewer(D)} Decisions made on this page are a replay and are not saved.`;
+  const svg = document.getElementById('chart'), scroll = document.getElementById('scroll');
+  const queue = document.getElementById('queue'), ledger = document.getElementById('ledger'), sum = document.getElementById('sum');
+  const narrow = matchMedia('(max-width: 860px)');
+  const END = 41;
+  const LAMP = 'oklch(0.86 0.135 82)', PAPER = 'oklch(0.965 0.012 262)', MIST = 'oklch(0.83 0.045 266)', DUSKT = 'oklch(0.74 0.065 266)';
+  const AGENT = { intake: 'the intake agent', pharmacist: 'the pharmacist agent', discharge: 'the discharge agent', billing: 'the billing agent' };
+  const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+
+  const LESSONS = Object.entries(D.lessons).map(([id, l]) => ({ id, ...l })).sort((a, b) => a.id.localeCompare(b.id));
+  const MOMENTS = [...new Set(LESSONS.map(l => l.from))].sort((a, b) => a - b).concat(END);
+  // Where each lesson was cited afterwards, with shared lessons: patient -> the best thing that came of it there.
+  const RANK = ['none', 'near', 'borrowed', 'repeat', 'first'];
+  const USES = Object.fromEntries(LESSONS.map(l => [l.id, {}]));
+  P.forEach(p => p.shared.stages.forEach(s => s.flags.forEach(f => {
+    if (!f.lesson || !USES[f.lesson]) return;
+    const u = USES[f.lesson];
+    if (!(p.n in u) || RANK.indexOf(f.cls) > RANK.indexOf(u[p.n])) u[p.n] = f.cls;
+  })));
+
+  // Open on the proposal behind the featured trace, or on the first proposal.
+  const lead = D.story.arcs.find(a => a.to === D.story.featured);
+  const FEATURED = lead ? lead.from : MOMENTS[0];
+  let now = FEATURED, G = null;
+  const mine = {};   // decisions made on this page: lesson id -> 'approved' | 'rejected' | 'revoked'
+  const el = (tag, attrs = {}, parent = svg) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    parent.appendChild(n);
+    return n;
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const n = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+  const glyph = kind => ({
+    lesson: `<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="9" r="3.6" fill="${LAMP}"/><circle cx="8" cy="9" r="6.6" fill="none" stroke="${LAMP}" stroke-width="1.2"/></svg>`,
+    shared: `<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="9" r="4.2" fill="${LAMP}"/></svg>`,
+    waiting: `<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="9" r="5" fill="none" stroke="${LAMP}" stroke-width="1.6"/></svg>`,
+    out: `<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="9" r="4.4" fill="none" stroke="${DUSKT}" stroke-width="1.5"/><path d="M3.4 13.6l9.2-9.2" fill="none" stroke="${DUSKT}" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+    none: `<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h8" fill="none" stroke="${DUSKT}" stroke-width="1.5" stroke-linecap="round"/></svg>`
+  }[kind]);
+
+  // Who decided in the recorded run: a script with a published rule, or a person.
+  const SCRIPT = D.meta.scripted, WHO = SCRIPT ? 'a script' : 'the reviewer';
+  const ok = l => l.status === 'approved';
+  const was = l => `In the recorded run ${WHO} ${ok(l) ? `approved it at ${stamp(l)}.` : `rejected it.${l.reason ? ' ' + esc(l.reason) : ''}`}`;
+  // waiting: proposed by the patient we stand at, not yet decided here. shared: approved and in every agent's reach.
+  const HERE = { approved: 'shared', rejected: 'rejected', revoked: 'revoked' };
+  const state = l => l.from > now ? 'later'
+    : l.from === now ? (HERE[mine[l.id]] || 'waiting')
+    : (HERE[mine[l.id]] || (ok(l) ? 'shared' : 'rejected'));
+  const when = l => BY[l.from].when.split(',')[0].replace(' ', '\u00a0');
+  const stamp = l => { const t = new Date(l.at); return `${String(t.getUTCHours()).padStart(2, '0')}:${String(t.getUTCMinutes()).padStart(2, '0')} UTC on ${t.getUTCDate()} ${t.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${t.getUTCFullYear()}`; };
+  const since = l => {
+    const u = Object.entries(USES[l.id]).map(([p, cls]) => [Number(p), cls]).filter(([p]) => p <= now);
+    const pick = c => u.filter(([, x]) => x === c).map(([p]) => p);
+    const caught = pick('first');
+    // Of those catches, the ones the same agents missed in the run without shared lessons.
+    const gained = caught.filter(p => BY[p].shared.outcomes.some((o, i) => o.lesson === l.id && !BY[p].isolated.outcomes[i].stage));
+    return { caught, gained, near: pick('near'), borrowed: pick('borrowed'), none: pick('none'), again: pick('repeat'), other: u.filter(([, c]) => c !== 'first').map(([p]) => p) };
+  };
+  const pts = a => `${a.length === 1 ? 'admission' : 'admissions'} ${list(a)}`;
+  const without = (caught, gained) => gained.length === caught.length ? (caught.length === 1 ? 'Without shared lessons it was missed.' : `Without shared lessons ${caught.length === 2 ? 'both' : 'all ' + caught.length} were missed.`)
+    : !gained.length ? (caught.length === 1 ? 'It was also caught without shared lessons.' : `${caught.length === 2 ? 'Both' : 'All ' + caught.length} were also caught without shared lessons.`)
+    : `Without shared lessons, ${list(gained)} ${gained.length === 1 ? 'was' : 'were'} missed.`;
+  const related = l => LESSONS.filter(o => o.id < l.id && state(o) === 'shared'
+    && o.drugs.some(a => l.drugs.some(b => a.toLowerCase() === b.toLowerCase())));
+
+  const key = () => { document.getElementById('key').innerHTML = `
+    <li>${glyph('shared')}Shared</li><li>${glyph('waiting')}Waiting for a decision</li>
+    <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="9" r="4" fill="none" stroke="${DUSKT}" stroke-width="1.5" stroke-dasharray="2 2.4"/></svg>Not proposed yet</li>
+    ${LESSONS.some(l => ['rejected', 'revoked'].includes(state(l))) ? `<li>${glyph('out')}Rejected or revoked</li>` : ''}`; };
+
+  // -- the line ----------------------------------------------------------------------------
+  function draw() {
+    const compact = narrow.matches;
+    // On a phone all forty admissions fit the width, with smaller marks.
+    const L = compact ? 7 : 104, R = compact ? 7 : 182;
+    const W = Math.max(compact ? 280 : 640, scroll.clientWidth);
+    const step = (W - L - R) / 40, x = p => L + (p - 0.5) * step;
+    const y0 = 30, numY = y0 + 24, H = numY + 12;
+    G = { compact, x, L, step };
+    svg.replaceChildren();
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.classList.toggle('compact', compact);
+    el('line', { class: 'base', x1: L, x2: W - R, y1: y0, y2: y0 });
+    P.forEach(p => el('line', { class: 'tick', x1: x(p.n), x2: x(p.n), y1: y0, y2: y0 + 4 }));
+    if (!compact) {
+      el('text', { class: 'rowlab', x: L - 16, y: y0 + 5 }).textContent = 'Proposals';
+      G.total = el('text', { class: 'total', x: W - 2, y: y0 + 6 });
+    }
+    const seen = {};
+    G.marks = LESSONS.map(l => {
+      const k = seen[l.from] = (seen[l.from] || 0) + 1;
+      const g = el('g', { class: 'p', transform: `translate(${x(l.from)} ${y0 - (k - 1) * (compact ? 10 : 13)})` });
+      const s = compact ? 0.76 : 1;
+      el('circle', { class: 'ring', r: 4.6 * s }, g);
+      el('circle', { class: 'dot', r: 4.2 * s }, g);
+      el('line', { class: 'strike', x1: -5.4 * s, y1: 5.4 * s, x2: 5.4 * s, y2: -5.4 * s }, g);
+      return { l, g };
+    });
+    const hot = new Set(LESSONS.map(l => l.from));
+    G.nums = P.map(p => {
+      const t = el('text', { class: 'num' + (hot.has(p.n) ? ' has' : '') + (p.n === 1 || p.n % 10 === 0 ? ' tenth' : ''), x: x(p.n), y: numY });
+      t.textContent = p.n;
+      return { n: p.n, t };
+    });
+    G.under = el('line', { class: 'under-num', x1: -7, x2: 7, y1: numY + 6, y2: numY + 6 });
+    G.hits = MOMENTS.filter(m => m !== END).map(m => {
+      const r = el('rect', { class: 'hit', x: x(m) - step / 2 + 1, y: 1, width: step - 2, height: H - 2, rx: 2, role: 'button', tabindex: -1 });
+      r.addEventListener('click', () => go(m));
+      return { m, r };
+    });
+    document.getElementById('hint').textContent = `Numbers are admissions. One with a mark proposed a lesson. Lessons are numbered in the order they were proposed. ${compact ? 'Drag across the line, or use the buttons above,' : 'Choose one'} to see the queue as it stood then.`;
+    paint();
+  }
+
+  function paint() {
+    G.marks.forEach(({ l, g }) => {
+      const s = state(l);
+      g.setAttribute('class', 'p ' + (s === 'shared' ? 'shared' : s === 'waiting' ? 'waiting' : s === 'later' ? 'off' : 'out'));
+    });
+    if (G.total) G.total.textContent = `${LESSONS.filter(l => l.from <= now).length} of ${LESSONS.length} proposed`;
+    G.under.style.transform = `translateX(${G.x(now === END ? 40 : now)}px)`;
+    G.under.style.opacity = now === END ? 0 : 1;
+    G.nums.forEach(o => { o.t.classList.toggle('at', o.n === now); o.t.classList.toggle('near', now !== END && Math.abs(o.n - now) < 3); });
+    G.hits.forEach(({ m, r }) => {
+      const here = LESSONS.filter(l => l.from === m);
+      r.setAttribute('tabindex', m === now || (now === END && m === MOMENTS[MOMENTS.length - 2]) ? 0 : -1);
+      r.setAttribute('aria-pressed', m === now);
+      r.setAttribute('aria-label', `Admission ${m}, ${BY[m].when}. Proposed ${list(here.map(l => 'lesson ' + l.id))}.`);
+    });
+  }
+
+  // -- the queue -----------------------------------------------------------------------------
+  function proposal(l) {
+    const rel = related(l);
+    const src = l.source === 'guideline' ? `Guideline <code>${esc(l.ref || 'not named')}</code>, already in the library.` : 'The patient’s record, quoted here. No guideline cited.';
+    return `<div class="open">
+      <dl class="facts">
+        <dt>The lesson</dt><dd class="rule">${esc(l.rule)}</dd>
+        <dt>What is shared</dt><dd>${l.shares_evidence ? 'This sentence and the line from the record quoted here. An agent that finds the lesson reads both.' : 'This sentence only. The line quoted from the record stays here with the reviewer and never reaches another admission.'}</dd>
+        <dt>Medicine</dt><dd>${esc(cap(list(l.drugs)))}</dd>
+        <dt>Danger</dt><dd>${esc(cap(l.kind.replace(/_/g, ' ')))}</dd>
+        <dt>Proposed by</dt><dd>${cap(AGENT[l.by])}, on admission ${l.from}, ${when(l)}</dd>
+        <dt>Based on</dt><dd>${src}</dd>
+        ${rel.length ? `<dt>Related</dt><dd>Already shared on the same medicine: ${rel.map(o => `${o.id} (${esc(list(o.drugs))})`).join(', ')}.</dd>` : ''}
+      </dl>
+      <figure class="quote">
+        <figcaption>The evidence: the record for admission ${l.from}, as quoted by ${AGENT[l.by]}.</figcaption>
+        <blockquote>“${esc(l.evidence)}”</blockquote>
+      </figure>
+      <div class="acts">
+        <button type="button" class="go" id="approve">Approve lesson ${l.id}${ARROW}</button>
+        <button type="button" class="plain" id="reject">Reject it</button>
+        <small>A replay. Your decision is not saved. ${was(l)}</small>
+      </div>
+    </div>`;
+  }
+
+  function renderQueue() {
+    const here = LESSONS.filter(l => l.from === now);
+    const waiting = here.filter(l => state(l) === 'waiting'), done = here.filter(l => mine[l.id]);
+    const said = done.map(l => mine[l.id] === 'approved'
+      ? `<li class="lit">${glyph('shared')}<b>Lesson ${l.id} approved, by you in this replay.</b> It is now in the shared memory. ${was(l)} <button type="button" class="plain" data-undo="${l.id}">Undo</button></li>`
+      : mine[l.id] === 'revoked' ? `<li>${glyph('out')}<b>Lesson ${l.id} revoked, by you in this replay.</b> It is no longer shared. ${was(l)} <button type="button" class="plain" data-undo="${l.id}">Undo</button></li>`
+      : `<li>${glyph('out')}<b>Lesson ${l.id} rejected, by you in this replay.</b> It stays out of the shared memory. ${was(l)} <button type="button" class="plain" data-undo="${l.id}">Undo</button></li>`).join('');
+    const nextUp = MOMENTS[MOMENTS.indexOf(now) + 1];
+    let html;
+    if (waiting.length) {
+      const l = waiting[0];
+      html = `<h2>${waiting.length === 1 ? 'One proposal is' : cap(n(waiting.length, 'proposal is', 'proposals are'))} waiting for a decision.</h2>
+        ${said ? `<ul class="said">${said}</ul>` : ''}${proposal(l)}
+        ${waiting.length > 1 ? `<p class="next">Next in the queue: ${waiting.slice(1).map(o => `lesson ${o.id}, from ${AGENT[o.by]}`).join('; ')}.</p>` : ''}`;
+    } else if (now === END) {
+      const yes = LESSONS.filter(ok).length, no = LESSONS.length - yes;
+      html = `<h2>Nothing is waiting.</h2><p class="empty">The run is over. ${SCRIPT ? 'A script standing in for the reviewer' : 'The reviewer'} decided every proposal below: ${no ? `${yes} approved, ${no} rejected` : `all ${yes} approved`}. ${esc(D.meta.reviewer_plain || '')} ${G.gain || ''} You can still revoke a lesson, or approve one that was rejected.</p>`;
+    } else {
+      html = `<h2>Nothing is waiting.</h2><ul class="said">${said}</ul>
+        <div class="acts" style="margin-top:18px"><button type="button" class="go" id="onward">${nextUp === END ? 'Go to the end of the run' : `Go to the next proposal, at admission ${nextUp}`}${ARROW}</button></div>`;
+    }
+    queue.innerHTML = html;
+    const w = waiting[0];
+    document.getElementById('approve')?.addEventListener('click', () => decide(w.id, 'approved'));
+    document.getElementById('reject')?.addEventListener('click', () => decide(w.id, 'rejected'));
+    document.getElementById('onward')?.addEventListener('click', () => go(nextUp, 'onward'));
+    queue.querySelectorAll('[data-undo]').forEach(b => b.addEventListener('click', () => decide(b.dataset.undo, null)));
+  }
+
+  // -- the ledger ----------------------------------------------------------------------------
+  function row(l) {
+    const s = state(l), { caught, gained, near, borrowed, none, again, other } = since(l), lit = s === 'shared' && caught.length > 0;
+    const sinceText = s !== 'shared' ? `<span class="not">${mine[l.id] ? `${s === 'rejected' ? 'Rejected' : 'Revoked'}, by you in this replay.` : `Rejected in the recorded run. ${esc(l.reason)}`}</span>`
+      : !ok(l) ? '<span class="not">Approved by you in this replay. In the recorded run it was rejected, so no agent could cite it.</span>'
+      : (caught.length ? `<span><b>Cited in the catch on ${pts(caught)}.</b> ${without(caught, gained)}</span>` : '')
+        + (near.length ? `<span>Cited on ${pts(near)}, where the flag was not counted as a catch.</span>` : '')
+        + (borrowed.length ? `<span>Cited on ${pts(borrowed)}, where the flag quoted the notes of the patient this lesson came from. Not counted.</span>` : '')
+        + (again.length ? `<span>Cited on ${pts(again)} for a danger another flag had caught.</span>` : '')
+        + (none.length ? `<span>Raised a flag on ${pts(none)} that matched no planted danger.</span>` : '')
+        + (!caught.length && !other.length ? `<span class="not">${now === END ? 'Never cited in a flag.' : 'Not cited in a flag yet.'}</span>` : '');
+    const by = mine[l.id] ? 'You, in this replay' : esc(cap(window.HANDOVER.who(l.reviewer)));
+    const act = mine[l.id] ? `<button type="button" class="plain" data-set="${l.id}:undo">Undo</button>`
+      : s === 'shared' ? `<button type="button" class="plain" data-set="${l.id}:revoked">Revoke</button>`
+      : `<button type="button" class="plain" data-set="${l.id}:approved">Approve</button>`;
+    return `<tr class="${lit ? 'lit' : ''}${s !== 'shared' ? ' out' : ''}">
+      <td class="id">${l.id}</td>
+      <td><span class="rule">${esc(l.rule)}</span><span class="ev">“${esc(l.evidence.length > 150 ? l.evidence.slice(0, 149).replace(/\s+\S*$/, '').replace(/[\s,;:(]+$/, '') + '…' : l.evidence)}”</span></td>
+      <td class="from">Admission ${l.from}, ${AGENT[l.by].replace('the ', '')}</td>
+      <td class="by">${by}</td>
+      <td><div class="since">${s !== 'shared' ? glyph('out') : lit ? glyph('lesson') : other.length ? glyph('none') : ''}${sinceText}</div></td>
+      <td>${act}</td></tr>`;
+  }
+
+  function renderLedger() {
+    const rows = LESSONS.filter(l => l.from < now || (l.from === now && mine[l.id]));
+    const shared = rows.filter(l => state(l) === 'shared').length, out = rows.length - shared;
+    ledger.innerHTML = rows.length ? `<h2>${cap(n(shared, 'lesson is', 'lessons are'))} in the shared memory${now === END ? '' : ' so far'}${out ? `. ${cap(n(out, 'proposal was', 'proposals were'))} turned down` : ''}.</h2>
+      <table><thead><tr><th scope="col">Lesson</th><th scope="col">The lesson, and the record line behind it</th><th scope="col">From</th><th scope="col">Decided by</th><th scope="col">${now === END ? 'What came of it' : 'Since then'}</th><th scope="col"><span class="sr">Action</span></th></tr></thead>
+      <tbody>${rows.map(row).join('')}</tbody></table>`
+      : `<h2>No lesson is shared yet.</h2><p class="empty">Admission ${now} is the first whose handover proposed one.</p>`;
+    ledger.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => {
+      const [id, what] = b.dataset.set.split(':');
+      decide(id, what === 'undo' ? null : what, true);
+    }));
+  }
+
+  function summary() {
+    const waiting = LESSONS.filter(l => state(l) === 'waiting').length;
+    const shared = LESSONS.filter(l => state(l) === 'shared');
+    const stats = shared.map(since), cited = stats.filter(x => x.caught.length).length;
+    const byScript = shared.filter(l => mine[l.id] !== 'approved').length;
+    if (now === END) {
+      const stray = stats.filter(x => !x.caught.length && x.other.length).length, unused = shared.length - cited - stray;
+      const catches = stats.reduce((a, x) => a + x.caught.length, 0), gained = stats.reduce((a, x) => a + x.gained.length, 0);
+      const winners = stats.filter(x => x.gained.length).length, won = stats.reduce((a, x) => a + x.gained.length, 0);
+      const yes = LESSONS.filter(ok).length, no = LESSONS.length - yes;
+      sum.innerHTML = `<b>${won ? `${cap(n(winners, 'lesson accounts', 'lessons account'))} for all ${won} extra catches.` : 'No lesson led to an extra catch.'}</b> ${SCRIPT ? 'A script, standing in for the reviewer,' : 'The reviewer'} approved ${no ? `${yes} of the ${LESSONS.length} proposals and rejected ${no}` : `all ${LESSONS.length} proposals`}. ${shared.length === LESSONS.length ? '' : `Of the ${shared.length} shared${Object.keys(mine).length ? ' here' : ''}, `}${cited} ${cited === 1 ? 'was' : 'were'} cited in a later catch, ${stray} only raised flags that matched no planted danger, and ${unused} ${unused === 1 ? 'was' : 'were'} never cited.`;
+      G.gain = catches ? `Of the ${catches} catches that cited a lesson, ${gained} ${gained === 1 ? 'was' : 'were'} missed in the run without shared lessons.` : '';
+    } else {
+      const no = LESSONS.filter(l => l.from < now && !ok(l)).length;
+      const intro = SCRIPT ? 'The reviewer is a hospital pharmacist in the product. In this test run a script decides.' : 'A person reviews each proposal.', they = SCRIPT ? 'It' : 'The reviewer';
+      const how = !shared.length ? `${intro} No lesson is shared yet.`
+        : `${intro} ${they} approved ${byScript === shared.length ? `the ${n(shared.length, 'lesson', 'lessons')}` : `${byScript} of the ${n(shared.length, 'lesson', 'lessons')}`} shared so far${no ? ` and rejected ${n(no, 'proposal', 'proposals')}` : ''}. ${cited ? `${cited} ${cited === 1 ? 'has' : 'have'} been cited in a catch.` : 'None has been cited in a catch yet.'}`;
+      sum.innerHTML = `<b>Replay, after admission ${now}: ${waiting ? n(waiting, 'proposal is', 'proposals are') : 'nothing is'} waiting.</b> ${how}`;
+    }
+  }
+
+  function render() {
+    key();
+    paint();
+    summary();
+    renderQueue();
+    renderLedger();
+    const i = MOMENTS.indexOf(now);
+    document.getElementById('earlier').disabled = i === 0;
+    document.getElementById('later').disabled = i >= MOMENTS.length - 2;  // the last step is the end of the run, which has its own button
+    document.getElementById('end').setAttribute('aria-pressed', now === END);
+  }
+
+  function decide(id, what, fromLedger) {
+    if (what) mine[id] = what; else delete mine[id];
+    render();
+    const focus = fromLedger ? ledger.querySelector(`[data-set^="${id}:"]`) : (document.getElementById('approve') || document.getElementById('onward') || queue.querySelector('[data-undo]'));
+    focus?.focus();
+  }
+
+  function go(m, refocus) {
+    now = m;
+    render();
+    if (refocus) [refocus === 'onward' ? 'approve' : refocus, 'onward', 'later', 'earlier', 'end'].map(id => document.getElementById(id)).find(b => b && !b.disabled)?.focus();
+  }
+
+  document.getElementById('earlier').addEventListener('click', () => go(MOMENTS[MOMENTS.indexOf(now) - 1], 'earlier'));
+  document.getElementById('later').addEventListener('click', () => go(MOMENTS[MOMENTS.indexOf(now) + 1], 'later'));
+  document.getElementById('end').addEventListener('click', () => go(END, 'end'));
+  svg.addEventListener('keydown', e => {
+    const i = MOMENTS.indexOf(now), last = MOMENTS.length - 2;
+    const to = { ArrowLeft: Math.max(0, Math.min(i, last + 1) - 1), ArrowRight: Math.min(last, i + 1), Home: 0, End: last }[e.key];
+    if (to !== undefined) { e.preventDefault(); go(MOMENTS[to]); G.hits[to].r.focus(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('hit')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click')); }
+  });
+
+  // On a phone a column is too narrow to tap, so a finger dragged along the line picks the nearest proposal.
+  let drag = false;
+  const scrub = e => {
+    const b = svg.getBoundingClientRect(), at = (e.clientX - b.left - G.L) / G.step + 0.5;
+    const m = MOMENTS.filter(v => v !== END).reduce((best, v) => Math.abs(v - at) < Math.abs(best - at) ? v : best);
+    if (m !== now) go(m);
+  };
+  svg.addEventListener('pointerdown', e => { if (!G.compact) return; drag = true; svg.setPointerCapture(e.pointerId); scrub(e); });
+  svg.addEventListener('pointermove', e => { if (drag) scrub(e); });
+  ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, () => { drag = false; }));
+
+  let width = 0;
+  const redraw = () => { if (scroll.clientWidth !== width) { width = scroll.clientWidth; draw(); } };
+  addEventListener('resize', redraw);
+  narrow.addEventListener('change', () => { width = 0; redraw(); });
+  const q = new URLSearchParams(location.search), at = q.get('at');
+  if (at === 'end') now = END; else if (MOMENTS.includes(Number(at))) now = Number(at);
+  redraw();
+  render();
+})();
+</script>
+</body>
+</html>

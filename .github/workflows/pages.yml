@@ -1,0 +1,47 @@
+# Builds the seven pages from the recorded runs, as the README does from a clean clone, and
+# publishes them with GitHub Pages. Nothing here needs a key, a Meko server or a model.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run pytest -q
+      - run: >
+          uv run handover site
+          --bundle recorded/eval40-gemma-1211/bundle.json
+          --also recorded/eval40-gemma-1212/scores.json
+          --cloud recorded/showcase-1208c/cloud.json
+          --cloud recorded/showcase-1208/cloud.json
+          --cloud recorded/showcase-1208b/cloud.json
+          --out _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

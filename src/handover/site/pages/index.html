@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handover</title>
+<style>
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-big-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-big-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --night: oklch(0.255 0.105 268);
+  --night-deep: oklch(0.215 0.095 268);
+  --paper: oklch(0.965 0.012 262);
+  --mist: oklch(0.83 0.045 266);
+  --dusk: oklch(0.60 0.095 266);
+  --dusk-text: oklch(0.74 0.065 266);
+  --lamp: oklch(0.86 0.135 82);
+  --lamp-deep: oklch(0.30 0.07 70);
+  --display: "Radio Canada Big", "Radio Canada", sans-serif;
+  --text: "Radio Canada", sans-serif;
+  --gutter: clamp(20px, 3.4vw, 48px);
+  --out: cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--night-deep);color-scheme:dark;scrollbar-color:var(--dusk) var(--night-deep)}
+body{margin:0;min-height:100vh;color:var(--paper);font:400 17px/1.5 var(--text);
+  background:linear-gradient(180deg,var(--night-deep),var(--night) 46%);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--lamp);color:var(--lamp-deep)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:0.28em;text-decoration-color:var(--dusk)}
+a:hover{text-decoration-color:var(--lamp)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
+
+.page{max-width:1440px;margin:0 auto;padding:clamp(16px,3vh,26px) var(--gutter) clamp(12px,2.2vh,20px);display:flex;flex-direction:column;min-height:100vh}
+
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap}
+.id{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.mark{font:700 21px/1 var(--display);letter-spacing:-0.01em;text-decoration:none}
+.id small{font-size:13px;color:var(--mist)}
+.bar nav{display:flex;gap:4px clamp(16px,2.2vw,32px);flex-wrap:wrap;font-size:15px;color:var(--mist)}
+.bar nav a{text-decoration:none;padding:6px 0}
+.bar nav a:hover{color:var(--paper)}
+
+.lead{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(min(100%,484px),1fr);gap:clamp(28px,5vw,88px);align-items:end;margin-top:clamp(18px,4.4vh,44px)}
+h1{margin:0;font:600 clamp(2.2rem,min(4.3vw,7.2vh),4rem)/1.03 var(--display);letter-spacing:-0.025em;text-wrap:balance;max-width:18ch}
+.what{display:flex;flex-direction:column;gap:clamp(14px,2.4vh,22px);align-items:flex-start;padding-bottom:6px}
+.what p{margin:0;color:var(--mist);max-width:44ch;text-wrap:pretty}
+.what p b{font-weight:500;color:var(--paper)}
+.acts{display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.go{background:var(--lamp);color:var(--lamp-deep);font-weight:600;font-size:16px;text-decoration:none;padding:13px 20px 13px 22px;border-radius:999px;display:inline-flex;gap:10px;align-items:center;transition:background-color .18s var(--out),transform .18s var(--out)}
+.go:hover{background:oklch(0.91 0.12 84)}
+.go:active{transform:translateY(1px)}
+.go svg{width:16px;height:16px}
+.acts .quiet{font-size:15.5px}
+
+.ward{margin-top:clamp(8px,1.6vh,16px)}
+.stage{position:relative}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+.ward svg{display:block;width:100%;height:auto;overflow:visible}
+.ward text{font-family:var(--text);font-variant-numeric:tabular-nums}
+.arc{fill:none;stroke-linecap:round;transition:stroke-opacity .22s var(--out),stroke-width .22s var(--out)}
+.arc.lit{stroke:var(--lamp);stroke-width:1.7;stroke-opacity:.92}
+.arc.on{stroke-width:3.6;stroke-opacity:1}
+.focus .arc.lit:not(.on){stroke-opacity:.3}
+.halo{fill:none;stroke:var(--lamp);stroke-width:14;stroke-opacity:.16;stroke-linecap:round;filter:blur(5px);pointer-events:none}
+.hit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer;pointer-events:stroke;outline:none}
+.compact .hit{stroke-width:18}
+.hit:focus-visible{stroke:var(--paper);stroke-opacity:.12}
+.base,.tick{stroke:var(--dusk);stroke-width:1}
+.drop{stroke:var(--lamp);stroke-width:1.5;stroke-linecap:round}
+.src{fill:var(--lamp)}
+.pip.lesson{fill:var(--lamp)}
+.ring{fill:none;stroke:var(--lamp);stroke-width:1.2;stroke-opacity:.75}
+.pip.own{fill:var(--paper)}
+.pip.miss{fill:none;stroke:var(--dusk-text);stroke-width:1.5}
+.num{fill:var(--dusk-text);font-size:11.5px;text-anchor:middle;transition:fill .22s var(--out)}
+.num.sel{fill:var(--lamp);font-weight:700}
+.compact .num{font-size:12.5px;opacity:0}
+.compact .num.tenth,.compact .num.sel{opacity:1}
+.compact .num.tenth.near:not(.sel){opacity:0}
+.compact .rowlab{text-anchor:start;font-size:13px}
+.compact .total{font-size:15px}
+.compact .rowlab,.compact .total{paint-order:stroke;stroke:var(--night);stroke-width:6px;stroke-linejoin:round}
+.rowlab{fill:var(--mist);font-size:14px;text-anchor:end}
+.axislab{fill:var(--dusk-text);font-size:13px;text-anchor:end}
+.total{fill:var(--paper);font-family:var(--display);font-size:18px;font-weight:600;text-anchor:end}
+.beam{pointer-events:none;opacity:0}
+.fo{font:400 13px/1.42 var(--text);color:var(--mist)}
+.fo b{color:var(--paper);font-weight:600}
+.unit{margin:0;text-align:right;text-wrap:balance}
+.hint{margin:0 0 8px;text-align:right;color:var(--dusk-text)}
+.key{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:34px 1fr;column-gap:10px;row-gap:3px;align-items:center;white-space:nowrap}
+.key svg{width:34px;height:14px;display:block;overflow:visible}
+.key svg.in{display:inline-block;width:14px;margin:0 5px 0 9px;vertical-align:-2px}
+
+.under{display:none}
+
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,64px);margin-top:clamp(10px,2vh,20px)}
+.read p{margin:0;font-size:16px;line-height:1.48;max-width:76ch;text-wrap:pretty}
+.read .who{font-weight:600;color:var(--lamp)}
+.read a{white-space:nowrap}
+
+.foot{margin-top:auto;padding-top:clamp(10px,2vh,18px);font-size:13px;color:var(--mist);text-align:right}
+
+@media (max-width:860px){
+  .lead,.read{grid-template-columns:1fr;align-items:start}
+  h1{max-width:none}
+  .foot{text-align:left}
+  .scroll{overflow:visible}
+  .under{display:grid;gap:14px;margin-top:14px;font-size:14px;line-height:1.45;color:var(--mist)}
+  .under .unit,.under .hint{text-align:left;margin:0}
+  .under b{color:var(--paper);font-weight:600}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .play .arc,.play .halo,.play .drop{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--t) linear var(--d) both}
+  .play .pip.got,.play .ring{animation:lightup .5s var(--out) var(--d) both}
+  .play .beam{animation:sweep 5.2s linear .5s both}
+  .play .read{animation:settle .7s var(--out) 5.7s both}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes lightup{from{opacity:0}to{opacity:1}}
+  @keyframes sweep{from{transform:translateX(0);opacity:0}5%{opacity:1}94%{opacity:1}to{transform:translateX(var(--run));opacity:0}}
+  @keyframes settle{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
+}
+</style>
+<script src="data.js"></script>
+<script src="common.js"></script>
+</head>
+<body>
+<div class="page">
+  <header class="bar">
+    <div class="id"><a class="mark" href="#">Handover</a><small>Synthetic data. Not for clinical use.</small></div>
+    <nav aria-label="Sections">
+      <a href="ward.html">Ward board</a>
+      <a href="review.html">Review queue</a>
+      <a href="results.html">Results</a>
+      <a href="access.html">Access</a>
+      <a href="cloud.html">Meko Cloud</a>
+    </nav>
+  </header>
+
+  <section class="lead">
+    <h1>A danger caught on one patient is caught on the next.</h1>
+    <div class="what">
+      <p><b>Four AI agents work on each admission: three check the medicines, one codes the stay.</b> They share one memory in Meko, Yugabyte's context layer for agents. A catch becomes a lesson only once a reviewer approves it: a pharmacist in the product, a script in this test.</p>
+      <div class="acts">
+        <a class="go" id="go" href="ward.html">Open the trace behind a catch
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a class="quiet" href="results.html">How it was measured</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ward" id="wardbox">
+    <div class="stage">
+    <div class="scroll" id="scroll">
+      <svg id="ward" role="group" aria-label="The admissions in order of arrival, with the lessons that passed between them."></svg>
+    </div>
+    </div>
+    <div class="under" id="under"></div>
+  </section>
+
+  <section class="read" id="read" aria-live="polite">
+    <p id="from"></p>
+    <p id="to"></p>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const D = window.WARD, H = window.HANDOVER;
+  const svg = document.getElementById('ward');
+  const scroll = document.getElementById('scroll');
+  const under = document.getElementById('under');
+  const fromEl = document.getElementById('from'), toEl = document.getElementById('to');
+  const still = new URLSearchParams(location.search).has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const narrow = matchMedia('(max-width: 860px)');
+
+  // Everything drawn here comes from the run in data.js: one mark per planted danger, in both runs,
+  // and one arc per lesson that turned a miss into a catch.
+  const N = D.patients.length, LAST = D.patients[N - 1].n;
+  const P = Object.fromEntries(D.patients.map(p => [p.n, p]));
+  const MARKS = D.story.marks, TOTAL = MARKS.length;
+  const gains = D.story.arcs.filter(a => a.gain);
+  const ARCS = gains.length ? gains : D.story.arcs;      // no gain in this run: show the lessons that were cited
+  const ARC = Object.fromEntries(ARCS.map(a => [`${a.from}-${a.to}`, a]));
+  const SOURCES = [...new Set(ARCS.map(a => a.from))];
+  const isGain = m => m.with && !m.without && m.lesson;
+  const caught = k => MARKS.filter(m => m[k]).length;
+  // The headline claims a gain only when this run shows one.
+  if (caught('with') <= caught('without')) document.querySelector('h1').textContent = 'A catch on one patient becomes a lesson for the next.';
+  const FEATURED = ARCS.find(a => a.to === D.story.featured) || ARCS[0] || null;
+  const LAMP = 'oklch(0.86 0.135 82)', PAPER = 'oklch(0.965 0.012 262)', DUSK = 'oklch(0.74 0.065 266)';
+  const span = Math.max(1, ...ARCS.map(a => a.to - a.from));
+
+  const UNIT = `<b>${TOTAL} dangers were planted in these ${N} admissions,</b> as the answer key. Each dot is one of them. Both runs use Meko and its guideline library. Only the shared lessons are switched off in the second.`;
+  const HINT = ARCS.length ? `Each arc carries an approved lesson from the admission it was learned on to ${ARCS.some(a => a.gain) ? 'a danger caught only with it' : 'a catch that cited it'}. Choose one to follow it.` : '';
+  const KEY = `<ul class="key">
+    <li><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M3 12 A14 9 0 0 1 31 12" fill="none" stroke="${LAMP}" stroke-width="2" stroke-linecap="round"/><circle cx="3" cy="12" r="2.6" fill="${LAMP}"/></svg></li><li>A lesson, carried forward</li>
+    <li><svg viewBox="0 0 34 14" aria-hidden="true"><circle cx="17" cy="7" r="3.6" fill="${LAMP}"/><circle cx="17" cy="7" r="6.2" fill="none" stroke="${LAMP}" stroke-width="1.1"/></svg></li><li>Caught only with the lesson</li>
+    <li><svg viewBox="0 0 34 14" aria-hidden="true"><circle cx="17" cy="7" r="4.2" fill="${PAPER}"/></svg></li><li>Caught<svg class="in" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4" fill="none" stroke="${DUSK}" stroke-width="1.5"/></svg>Missed</li>
+  </ul>`;
+
+  svg.setAttribute('aria-label', `${N} admissions in order of arrival, with the lessons that passed between them. With shared lessons, ${caught('with')} of the ${TOTAL} planted dangers were caught. Without them, ${caught('without')} of ${TOTAL}.`);
+  document.getElementById('foot').textContent = H.foot(D);
+  const go = document.getElementById('go');
+  if (FEATURED) go.href = `why.html?admission=${FEATURED.to}`;
+  else go.firstChild.textContent = 'Open the ward board ';
+
+  let G, x, arcs, nums, halo, totals, counts = null, pinned = FEATURED ? `${FEATURED.from}-${FEATURED.to}` : null;
+  const bump = k => { if (counts) totals[k].textContent = `${++counts[k]} of ${TOTAL}`; };
+
+  function geometry(compact, ratio) {
+    // On a phone every admission fits the width: smaller dots, and each row's name sits above its line.
+    const w = Math.max(280, scroll.clientWidth);
+    return compact
+      ? { compact, W: w, X0: 7, STEP: (w - 14) / (N - 1), RATIO: 0.8, R: 3.2, GAP: 40 }
+      : { compact, W: 1344, X0: 252, STEP: (1238 - 252) / (N - 1), RATIO: ratio || 0.56, R: 5.5, GAP: 28 };
+  }
+
+  function el(name, attrs = {}, parent = svg) {
+    const n = document.createElementNS(NS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    parent.appendChild(n);
+    return n;
+  }
+  const T = 5.2, START = 0.5;
+  const at = i => START + (i - 1) / (LAST - 1) * T;
+  const timing = (a, b) => `--d:${at(a).toFixed(2)}s;--t:${(at(b) - at(a)).toFixed(2)}s`;
+
+  function build(play, ratio) {
+    counts = null;
+    svg.textContent = '';
+    G = geometry(narrow.matches, ratio);
+    x = i => G.X0 + (i - 1) * G.STEP;
+    const top = Math.max(span / 2 * G.STEP * G.RATIO, G.compact ? 96 : 190);      // tallest arc, with room for the side note
+    const BASE = Math.round(top + 12), ROW1 = BASE + (G.compact ? 40 : 30), ROW2 = ROW1 + G.GAP, NUMY = ROW2 + (G.compact ? 28 : 32), HT = NUMY + 10;
+    G.BASE = BASE;
+    svg.setAttribute('viewBox', `0 0 ${G.W} ${HT}`);
+    svg.classList.toggle('compact', G.compact);
+    const arcPath = (a, b) => { const r = (x(b) - x(a)) / 2; return `M${x(a)} ${BASE} A${r} ${r * G.RATIO} 0 0 1 ${x(b)} ${BASE}`; };
+    G.arcPath = arcPath;
+
+    const defs = el('defs');
+    const lg = el('linearGradient', { id: 'beamline', x1: 0, y1: 1, x2: 0, y2: 0 }, defs);
+    el('stop', { offset: 0, 'stop-color': LAMP, 'stop-opacity': 0.9 }, lg);
+    el('stop', { offset: 1, 'stop-color': LAMP, 'stop-opacity': 0 }, lg);
+    const rg = el('radialGradient', { id: 'beamglow', cx: '50%', cy: '50%', r: '50%' }, defs);
+    el('stop', { offset: 0, 'stop-color': LAMP, 'stop-opacity': 0.3 }, rg);
+    el('stop', { offset: 0.55, 'stop-color': LAMP, 'stop-opacity': 0.09 }, rg);
+    el('stop', { offset: 1, 'stop-color': LAMP, 'stop-opacity': 0 }, rg);
+
+    el('rect', { x: 0, y: 0, width: G.W, height: BASE }, el('clipPath', { id: 'above' }, defs));
+    const beam = el('g', { class: 'beam' }, el('g', { 'clip-path': 'url(#above)' }));
+    beam.style.setProperty('--run', (x(LAST) - x(1)) + 'px');
+    el('ellipse', { cx: x(1), cy: BASE, rx: 110, ry: top * 0.98, fill: 'url(#beamglow)' }, beam);
+    el('rect', { x: x(1) - 0.75, y: BASE - top, width: 1.5, height: top, fill: 'url(#beamline)' }, beam);
+
+    halo = el('path', { class: 'halo', pathLength: 1 });
+    arcs = {};
+    ARCS.forEach(a => { arcs[`${a.from}-${a.to}`] = el('path', { class: 'arc lit', d: arcPath(a.from, a.to), pathLength: 1, style: timing(a.from, a.to) }); });
+
+    el('line', { class: 'base', x1: x(1) - 10, x2: x(LAST) + 10, y1: BASE, y2: BASE });
+    nums = {};
+    D.patients.forEach(p => {
+      el('line', { class: 'tick', x1: x(p.n), x2: x(p.n), y1: BASE, y2: BASE + 4 });
+      nums[p.n] = el('text', { class: 'num' + (p.n === 1 || p.n % 10 === 0 ? ' tenth' : ''), x: x(p.n), y: NUMY });
+      nums[p.n].textContent = p.n;
+    });
+    SOURCES.forEach(i => el('circle', { class: 'src', cx: x(i), cy: BASE, r: 4.5 }));
+
+    // One dot per planted danger in each row; two dangers on one admission sit side by side, or one above the other on a phone.
+    const per = {};
+    MARKS.forEach(m => { (per[m.n] = per[m.n] || []).push(m); });
+    MARKS.forEach(m => {
+      const group = per[m.n], k = group.indexOf(m), off = group.length > 1 ? (k - (group.length - 1) / 2) * (G.R * 2 + 1.5) : 0;
+      const r = group.length > 1 ? G.R - (G.compact ? 0.6 : 1.2) : G.R, cx = x(m.n) + (G.compact ? 0 : off), dy = G.compact ? off : 0, d = `--d:${(at(m.n) + 0.15).toFixed(2)}s`;
+      const gain = isGain(m) && ARC[Object.keys(ARC).find(id => ARC[id].to === m.n && ARC[id].d === m.d)];
+      if (gain) {
+        el('line', { class: 'drop', x1: cx, x2: cx, y1: BASE, y2: ROW1 + dy - r - 4, pathLength: 1, style: `--d:${at(m.n).toFixed(2)}s;--t:.3s` });
+        el('circle', { class: 'ring', cx, cy: ROW1 + dy, r: r + (G.compact ? 2.8 : 3.6), style: d });
+      }
+      const w = !m.with ? 'miss' : gain ? 'lesson' : 'own', o = m.without ? 'own' : 'miss';
+      const p1 = el('circle', { class: 'pip ' + w + (w === 'miss' ? '' : ' got'), cx, cy: ROW1 + dy, r: w === 'miss' ? r - 0.5 : r, style: d });
+      const p2 = el('circle', { class: 'pip ' + o + (o === 'miss' ? '' : ' got'), cx, cy: ROW2 + dy, r: o === 'miss' ? r - 0.5 : r, style: d });
+      if (w !== 'miss') p1.addEventListener('animationstart', () => bump(0));
+      if (o !== 'miss') p2.addEventListener('animationstart', () => bump(1));
+    });
+
+    const lab = (cls, xx, yy, s) => { const t = el('text', { class: cls, x: xx, y: yy }); t.textContent = s; return t; };
+    if (G.compact) {
+      under.innerHTML = `<p class="unit">${UNIT}</p>${KEY}<p class="hint">${HINT.replace('Choose', 'Tap')}</p>`;
+      lab('rowlab', 0, ROW1 - 15, 'With shared lessons');
+      lab('rowlab', 0, ROW2 - 15, 'Without them');
+      totals = [lab('total', G.W, ROW1 - 14, `${caught('with')} of ${TOTAL}`), lab('total', G.W, ROW2 - 14, `${caught('without')} of ${TOTAL}`)];
+    } else {
+      under.innerHTML = '';
+      lab('rowlab', G.X0 - 30, ROW1 + 5, 'With shared lessons');
+      lab('rowlab', G.X0 - 30, ROW2 + 5, 'Without them');
+      lab('axislab', G.X0 - 30, NUMY, `${N} admissions, ${D.meta.n_patients} patients`);
+      totals = [lab('total', G.W, ROW1 + 6, `${caught('with')} of ${TOTAL}`), lab('total', G.W, ROW2 + 6, `${caught('without')} of ${TOTAL}`)];
+      const fo1 = el('foreignObject', { x: 0, y: BASE - 212, width: G.X0 - 30, height: 200 });
+      fo1.innerHTML = `<div xmlns="http://www.w3.org/1999/xhtml" class="fo" style="height:200px;display:flex;flex-direction:column;justify-content:flex-end"><p class="hint">${HINT}</p><p class="unit">${UNIT}</p></div>`;
+      const fo2 = el('foreignObject', { x: G.W - 214, y: 0, width: 214, height: 72 });
+      fo2.innerHTML = `<div xmlns="http://www.w3.org/1999/xhtml" class="fo">${KEY}</div>`;
+    }
+
+    ARCS.forEach(a => {
+      const id = `${a.from}-${a.to}`;
+      const h = el('path', { class: 'hit', d: arcPath(a.from, a.to), tabindex: 0, role: 'button', 'aria-label': `Lesson from admission ${a.from}, used on admission ${a.to}` });
+      h.addEventListener('pointerenter', () => { show(id); svg.classList.add('focus'); });
+      h.addEventListener('focus', () => { show(id); svg.classList.add('focus'); });
+      h.addEventListener('blur', () => { show(pinned); svg.classList.remove('focus'); });
+      h.addEventListener('click', () => show(id, true));
+      h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(id, true); } });
+    });
+
+    show(pinned);
+    if (!G.compact && !ratio) {
+      // Short windows: flatten the arcs a little so the reading text and run note stay on screen.
+      const over = document.documentElement.scrollHeight - window.innerHeight;
+      const k = svg.getBoundingClientRect().width / G.W;
+      const r = Math.max(0.42, (top - over / k - 2) / (span / 2 * G.STEP));
+      if (over > 1 && r < G.RATIO) return build(play, r);
+    }
+    if (play) {
+      document.body.classList.add('play');
+      counts = [0, 0];
+      totals.forEach(n => { n.textContent = `0 of ${TOTAL}`; });
+    }
+  }
+
+  function show(id, pin) {
+    if (pin) pinned = id;
+    const a = ARC[id];
+    if (!a) {
+      const more = caught('with') - caught('without');
+      fromEl.innerHTML = `<span class="who">With shared lessons, ${caught('with')} of ${TOTAL}.</span> Without them, ${caught('without')} of ${TOTAL}.`;
+      toEl.innerHTML = more > 0 ? `No lesson was cited in a catch in this run. <a href="results.html">See the results</a>` : `In this run the shared lessons did not add a catch. <a href="results.html">See the results</a>`;
+      return;
+    }
+    for (const k in arcs) arcs[k].classList.toggle('on', k === id);
+    for (const i in nums) {
+      nums[i].classList.toggle('sel', +i === a.from || +i === a.to);
+      nums[i].classList.toggle('near', Math.abs(+i - a.from) < 3 || Math.abs(+i - a.to) < 3);
+    }
+    halo.setAttribute('d', G.arcPath(a.from, a.to));
+    halo.setAttribute('style', timing(a.from, a.to));
+    const L = D.lessons[a.lesson];
+    const alone = a.gain
+      ? (a.noted ? 'Without the lesson, the agents mentioned the same medicine, but none stated this hospital’s rule. The danger was not caught.' : 'Without the lesson, no agent warned about it.')
+      : (a.without === a.role ? 'It was caught without the lesson too.' : `Without the lesson, it was caught by the ${H.role(a.without)}.`);
+    const same = a.same_patient ? `This is the same patient as admission ${a.from}, back in hospital. ` : '';
+    fromEl.innerHTML = `<span class="who">Admission ${a.from}, ${P[a.from].when.split(',')[0]}.</span> The ${H.role(L.by)} flags ${a.what}. A reviewer approves it as a lesson.`;
+    toEl.innerHTML = `<span class="who">Admission ${a.to}, ${P[a.to].when}.</span> The ${H.role(a.role)} catches the same danger, citing the approved lesson from Meko. ${same}${alone} <a href="why.html?admission=${a.to}">Open this trace</a>`;
+  }
+
+  svg.addEventListener('pointerleave', () => { show(pinned); svg.classList.remove('focus'); });
+  let wait;
+  window.addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => { document.body.classList.remove('play'); build(false); }, 120); });
+  // Measure with the real typefaces in place; do not wait long for them.
+  Promise.race([document.fonts ? document.fonts.ready : null, new Promise(done => setTimeout(done, 700))]).then(() => build(!still));
+})();
+</script>
+</body>
+</html>

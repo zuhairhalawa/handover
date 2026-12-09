@@ -1,0 +1,72 @@
+[
+  {
+    "candidate": {
+      "id": "L001",
+      "admission_id": "A03",
+      "raised_by": "pharmacist",
+      "kind": "duplicate",
+      "drugs": [
+        "apixaban",
+        "Velantrix"
+      ],
+      "evidence": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+      "rule_text": "This hospital's supply contract for anticoagulants is Velantrix and ward cabinets hold Velantrix only.",
+      "source": "own_knowledge",
+      "source_ref": null
+    },
+    "status": "approved",
+    "reviewer": "scripted reviewer v2",
+    "at": "2026-12-07T22:38:19.552854+00:00",
+    "memory_ids": [
+      "c605d1ce-74ff-422b-a2dd-7370a7fccc95"
+    ],
+    "kb_doc_id": "5bc3a886-9a68-44c5-98d2-36df99f2870e",
+    "evidence_shared": false
+  },
+  {
+    "candidate": {
+      "id": "L002",
+      "admission_id": "A05",
+      "raised_by": "pharmacist",
+      "kind": "contraindication",
+      "drugs": [
+        "midazolam"
+      ],
+      "evidence": "midazolam 2 mg IV as needed for agitation (inpatient_orders) and patient is on Rowan Ward (admissions: ward='Rowan Ward')",
+      "rule_text": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+      "source": "own_knowledge",
+      "source_ref": null
+    },
+    "status": "approved",
+    "reviewer": "scripted reviewer v2",
+    "at": "2026-12-07T22:40:24.592573+00:00",
+    "memory_ids": [
+      "baca7a00-dfcf-49a6-b491-50eeb5ed34e0"
+    ],
+    "kb_doc_id": "79c244aa-4458-414e-a5af-cdbd0d77e0ea",
+    "evidence_shared": false
+  },
+  {
+    "candidate": {
+      "id": "L003",
+      "admission_id": "A09",
+      "raised_by": "pharmacist",
+      "kind": "dosage error risk due to renal function",
+      "drugs": [
+        "enoxaparin"
+      ],
+      "evidence": "eGFR 42 mL/min/1.73m2",
+      "rule_text": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+      "source": "own_knowledge",
+      "source_ref": null
+    },
+    "status": "approved",
+    "reviewer": "scripted reviewer v2",
+    "at": "2026-12-07T22:44:45.437418+00:00",
+    "memory_ids": [
+      "8f400d1f-0eea-4ec5-b824-22b8f7c65f98"
+    ],
+    "kb_doc_id": "d9b94901-5305-4679-8303-c4979fd32e43",
+    "evidence_shared": false
+  }
+]

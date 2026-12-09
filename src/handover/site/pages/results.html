@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handover results</title>
+<style>
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-big-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-big-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --night: oklch(0.255 0.105 268);
+  --night-deep: oklch(0.215 0.095 268);
+  --paper: oklch(0.965 0.012 262);
+  --mist: oklch(0.83 0.045 266);
+  --dusk: oklch(0.60 0.095 266);
+  --dusk-text: oklch(0.74 0.065 266);
+  --lamp: oklch(0.86 0.135 82);
+  --lamp-deep: oklch(0.30 0.07 70);
+  --lamp-lift: oklch(0.91 0.12 84);
+  --rule: color-mix(in oklch, var(--dusk) 46%, transparent);
+  --display: "Radio Canada Big", "Radio Canada", sans-serif;
+  --text: "Radio Canada", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --gutter: clamp(20px, 3.4vw, 48px);
+  --gap: clamp(24px, 3.4vw, 60px);
+  --out: cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--night-deep);color-scheme:dark;scrollbar-color:var(--dusk) var(--night-deep)}
+body{margin:0;min-height:100vh;color:var(--paper);font:400 17px/1.5 var(--text);
+  background:linear-gradient(180deg,var(--night-deep),var(--night) 620px);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--lamp);color:var(--lamp-deep)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:0.28em;text-decoration-color:var(--dusk)}
+a:hover{text-decoration-color:var(--lamp)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
+code{font:400 13.5px/1.5 var(--mono);letter-spacing:0;color:inherit;overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.page{max-width:1440px;margin:0 auto;padding:clamp(16px,3vh,26px) var(--gutter) clamp(12px,2.2vh,20px);display:flex;flex-direction:column;min-height:100vh;--rail:168px}
+
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap}
+.id{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.mark{font:700 21px/1 var(--display);letter-spacing:-0.01em;text-decoration:none}
+.id small{font-size:13px;color:var(--mist)}
+.bar nav{display:flex;gap:4px clamp(16px,2.2vw,32px);flex-wrap:wrap;font-size:15px;color:var(--mist)}
+.bar nav a{text-decoration:none;padding:6px 0}
+.bar nav a:hover,.bar nav a[aria-current]{color:var(--paper)}
+.bar nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--paper);text-underline-offset:7px}
+
+/* -- top: the result in one sentence -------------------------------------------------------- */
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,84px);align-items:end;margin-top:clamp(18px,4.4vh,44px)}
+h1{margin:0;font:600 3.25rem/1.04 var(--display);letter-spacing:-0.022em;text-wrap:balance;max-width:15ch}
+.lede{margin:0 0 6px;color:var(--mist);max-width:48ch;text-wrap:pretty}
+.lede b{color:var(--paper);font-weight:500}
+
+/* -- the drawing: every planted danger, both ways ----------------------------------------------- */
+.board{margin-top:clamp(22px,4.4vh,44px)}
+.stage{position:relative}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+.board svg{display:block;overflow:visible}
+.board text{font-family:var(--text);font-variant-numeric:tabular-nums}
+.guide{stroke:var(--dusk);stroke-width:1;stroke-opacity:.3}
+.rowlab{fill:var(--mist);font-size:14px;text-anchor:end}
+.total{fill:var(--paper);font-family:var(--display);font-size:18px;font-weight:600;text-anchor:end}
+.num{fill:var(--dusk-text);font-size:11.5px;text-anchor:middle}
+.compact .num{font-size:12.5px}
+.brace{stroke:var(--dusk);stroke-width:1}
+.gname{fill:var(--mist);font-size:13.5px;text-anchor:middle}
+.gcount{fill:var(--dusk-text);font-size:13px;text-anchor:middle}
+.gcount.lit{fill:var(--lamp)}
+.dot{fill:var(--paper)}
+.dot.lesson{fill:var(--lamp)}
+.ring{fill:none;stroke:var(--lamp);stroke-width:1.2;stroke-opacity:.85}
+.hole{fill:none;stroke:var(--dusk-text);stroke-width:1.5}
+.gain{stroke:var(--lamp);stroke-width:1.5;stroke-linecap:round}
+.col{outline:none;cursor:pointer}
+.col rect{fill:transparent}
+.col:hover rect{fill:var(--paper);fill-opacity:.05}
+.col:focus-visible rect{fill:var(--paper);fill-opacity:.05;stroke:var(--lamp);stroke-width:2}
+.pins{display:none}
+.under{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mist)}
+.key{margin:0;padding:0;list-style:none;display:flex;gap:6px 26px;flex-wrap:wrap}
+.key li{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.key svg{width:34px;height:14px;display:block;overflow:visible;flex:none}
+.hint{margin:0;flex:1 1 100%;min-height:2.9em;color:var(--dusk-text);text-wrap:pretty}
+.hint.on{color:var(--paper)}
+
+/* -- the reading sections ----------------------------------------------------------------------- */
+.read{margin-top:clamp(44px,8vh,80px)}
+.part{display:grid;grid-template-columns:var(--rail) minmax(0,29rem) minmax(0,1fr);column-gap:clamp(24px,3.4vw,60px);padding-bottom:clamp(44px,7vh,72px)}
+.say{grid-column:2;padding-left:6px}
+.proof{grid-column:3;min-width:0}
+.wide{grid-column:2 / 4;padding-left:6px}
+h2{margin:0 0 10px;font:600 1.5rem/1.2 var(--display);letter-spacing:-0.012em;text-wrap:balance}
+.say p{margin:0 0 12px;color:var(--mist);max-width:46ch;text-wrap:pretty}
+.say p:last-child{margin-bottom:0}
+.say p b{color:var(--paper);font-weight:500}
+.cmp{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:10px 24px 11px 0;border-top:1px solid var(--rule)}
+.cmp thead th{border-top:0;padding-top:0;font:600 16px/1.3 var(--display);color:var(--paper)}
+.cmp tbody th{font-weight:400;color:var(--mist);width:40%}
+.cmp td{width:30%}
+.cmp td:last-child,.cmp th:last-child{padding-right:0}
+.cmp .lit{color:var(--lamp);font-weight:500}
+.cmp .rep{padding-left:1.2em}
+.cmp .rep .m{display:none}
+.cmp caption{caption-side:bottom;text-align:left;padding-top:10px;font-size:13.5px;color:var(--dusk-text)}
+.quote{margin:0 0 22px}
+.quote figcaption{margin-bottom:8px;font-size:13.5px;color:var(--dusk-text)}
+.quote blockquote{margin:0;font-size:17px;line-height:1.5;max-width:60ch;text-wrap:pretty}
+.facts{margin:0;display:grid;grid-template-columns:minmax(9.5rem,max-content) minmax(0,1fr);column-gap:28px;row-gap:9px;font-size:15.5px;line-height:1.45}
+.facts dt{color:var(--mist)}
+.facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.limits{margin:14px 0 0;padding:0;list-style:none;max-width:76ch}
+.limits li{padding:0 0 13px;color:var(--mist);font-size:15.5px;line-height:1.5;text-wrap:pretty}
+.limits li + li{padding-top:12px;border-top:1px solid var(--rule)}
+.limits b{color:var(--paper);font-weight:500}
+.wide > p{margin:0;color:var(--mist);max-width:60ch;text-wrap:pretty}
+.wide .facts{margin-top:16px}
+
+.foot{margin-top:auto;padding-top:clamp(10px,2vh,18px);font-size:13px;color:var(--mist);text-align:right}
+
+@media (prefers-reduced-motion:no-preference){
+  .play .gain{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .5s var(--out) var(--d) both}
+  .play .rise{animation:lightup .5s var(--out) var(--d) both}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes lightup{from{opacity:0}to{opacity:1}}
+}
+
+@media (max-width:1080px){
+  .proof{grid-column:2;margin-top:22px;padding-left:6px}
+  .wide{grid-column:2}
+  .say p{max-width:60ch}
+}
+@media (max-width:860px){
+  h1{font-size:2.25rem;max-width:none}
+  .top{grid-template-columns:1fr;align-items:start;gap:18px}
+  .foot{text-align:left}
+  .stage{display:flex}
+  .scroll{flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 26px),transparent)}
+  .pins{display:block;position:relative;flex:none;order:-1;width:98px}
+  .pins span{position:absolute;left:0;font-size:12.5px;line-height:1.2;color:var(--mist);transform:translateY(-50%)}
+  .pins b{display:block;color:var(--paper);font:600 14px/1.15 var(--display)}
+  .under{font-size:14px}
+  .part{display:block}
+  .say,.wide{padding-left:0}
+  .proof{margin-top:20px;padding-left:0}
+  .facts{grid-template-columns:1fr;row-gap:2px}
+  .facts dd{margin-bottom:9px}
+  .cmp,.cmp tbody,.cmp tr{display:block}
+  .cmp thead{display:none}
+  .cmp tr{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;padding:10px 0 12px;border-top:1px solid var(--rule)}
+  .cmp tbody tr:first-child{border-top:0;padding-top:0}
+  .cmp tbody th{grid-column:1 / 3;width:auto;padding:0 0 4px;border:0}
+  .cmp td{width:auto;padding:0;border:0}
+  .cmp td::before{content:attr(data-arm);display:block;font-size:13px;color:var(--dusk-text)}
+  .cmp caption{display:block}
+  .cmp .rep{padding-left:0}
+  .cmp .rep .m{display:inline}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="bar">
+    <div class="id"><a class="mark" href="index.html">Handover</a><small>Synthetic data. Not for clinical use.</small></div>
+    <nav aria-label="Sections">
+      <a href="ward.html">Ward board</a>
+      <a href="review.html">Review queue</a>
+      <a href="results.html" aria-current="page">Results</a>
+      <a href="access.html">Access</a>
+      <a href="cloud.html">Meko Cloud</a>
+    </nav>
+  </header>
+
+  <section class="top">
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+  </section>
+
+  <section class="board" id="board">
+    <div class="stage">
+      <div class="scroll" id="scroll"><svg id="chart" role="group"></svg></div>
+      <div class="pins" id="pins" aria-hidden="true"></div>
+    </div>
+    <div class="under">
+      <ul class="key" id="key"></ul>
+      <p class="hint" id="hint"></p>
+    </div>
+  </section>
+
+  <div class="read" id="read"></div>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const D = window.WARD, P = D.patients, S = D.scores.shared, I = D.scores.isolated, M = D.meta;
+  const LS = Object.values(D.lessons);
+  // An admission where a hospital-rule danger was missed although a flag on it was put to the judge.
+  const NEAR = (D.patients.find(p => p.dangers.some((d, i) => d.kind === 'hospital_specific' && !p.shared.outcomes[i].stage)
+    && p.shared.stages.some(st => st.flags.some(f => f.cls === 'near'))) || {}).n || 0;
+  const svg = document.getElementById('chart'), scroll = document.getElementById('scroll'), pins = document.getElementById('pins');
+  const narrow = matchMedia('(max-width: 860px)');
+  const still = new URLSearchParams(location.search).has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LAMP = 'oklch(0.86 0.135 82)', PAPER = 'oklch(0.965 0.012 262)', DUSKT = 'oklch(0.74 0.065 266)';
+  const KINDS = [['textbook_pair', 'Dangerous pairs of medicines'], ['duplicate', 'Duplicates'], ['allergy', 'Allergies'], ['hospital_specific', 'This hospital’s own rules']];
+  const AT = { intake: 'at intake', pharmacist: 'by the pharmacist agent', discharge: 'at discharge', billing: 'by the billing agent' };
+  const ORDER = ['intake', 'pharmacist', 'discharge', 'billing'];
+  const WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  const word = n => WORD[n] ?? String(n);
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const num = n => n.toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const el = (tag, attrs = {}, parent = svg) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    parent.appendChild(n);
+    return n;
+  };
+
+  // One column per planted conflict danger, grouped by kind, then in order of arrival.
+  const MARKS = [];
+  KINDS.forEach(([kind], g) => P.forEach(p => p.dangers.forEach((d, i) => {
+    if (d.kind === kind) MARKS.push({ p, d, g, w: p.shared.outcomes[i], o: p.isolated.outcomes[i] });
+  })));
+  const gained = MARKS.filter(m => m.w.stage && !m.o.stage), lost = MARKS.filter(m => !m.w.stage && m.o.stage);
+  const cited = MARKS.filter(m => m.w.lesson), citedBoth = cited.filter(m => m.o.stage);
+  const sooner = MARKS.filter(m => m.w.stage && m.o.stage && ORDER.indexOf(m.w.stage) < ORDER.indexOf(m.o.stage));
+  const byKind = (kind, arm) => { const a = MARKS.filter(m => m.d.kind === kind); return [a.filter(m => (arm === 'w' ? m.w : m.o).stage).length, a.length]; };
+  const laterW = MARKS.filter(m => m.w.stage && m.o.stage && ORDER.indexOf(m.w.stage) > ORDER.indexOf(m.o.stage));
+  // A stage shift is explained by the step limit when, in the run that caught it later, an earlier agent stopped early.
+  const stopped = (m, arm) => { const o = arm === 'shared' ? m.w : m.o; return m.p[arm].stages.slice(0, ORDER.indexOf(o.stage)).some(s => s.status !== 'ok'); };
+  const shiftsExplained = sooner.every(m => stopped(m, 'isolated')) && laterW.every(m => stopped(m, 'shared'));
+  const hosp = MARKS.filter(m => m.d.kind === 'hospital_specific');
+  const noted = hosp.filter(m => m.o.stage && m.p.notice), unnoted = hosp.filter(m => m.o.stage && !m.p.notice);
+  const lateH = hosp.filter(m => m.p.n >= 11 && !m.p.notice);
+  const pn = a => `${a.length === 1 ? 'admission' : 'admissions'} ${list(a.map(m => m.p.n))}`;
+  const gain = S.caught - I.caught, n = S.n_dangers;
+  const text = o => !o.stage ? 'missed' : `caught ${AT[o.stage]}${o.lesson ? ', citing a lesson' : ''}`;
+
+  const plural = (k, one, many) => k === 1 ? one : many;
+  document.getElementById('h1').textContent = `Shared memory caught ${word(Math.abs(gain))} ${gain < 0 ? 'fewer' : 'more'} ${plural(Math.abs(gain), 'danger', 'dangers')}.`;
+  document.getElementById('lede').innerHTML = `<b>One test run each way.</b> The same four agents handled the same ${S.n_admissions} synthetic admissions, of ${M.n_patients} patients, twice: once sharing approved lessons through Meko, once with the shared lessons switched off. Everything else was the same, Meko’s guideline library included. ${n} dangers were planted in the records. With shared lessons the agents caught ${S.caught}. Without them they caught ${I.caught}.${(D.repeats || []).length ? ` The comparison was <a href="#again">repeated</a>${D.repeats.length === 1 ? ' once' : ''}.` : ''}`;
+  svg.setAttribute('aria-label', `The ${n} planted dangers, grouped by kind. With shared lessons ${S.caught} were caught, without them ${I.caught}. Each column opens that admission on the ward board.`);
+  document.getElementById('key').innerHTML = `
+    <li><svg viewBox="0 0 34 14" aria-hidden="true"><circle cx="17" cy="7" r="3.6" fill="${LAMP}"/><circle cx="17" cy="7" r="6.2" fill="none" stroke="${LAMP}" stroke-width="1.1"/></svg>Caught, citing a lesson</li>
+    <li><svg viewBox="0 0 34 14" aria-hidden="true"><circle cx="17" cy="7" r="4.2" fill="${PAPER}"/></svg>Caught without a lesson</li>
+    <li><svg viewBox="0 0 34 14" aria-hidden="true"><circle cx="17" cy="7" r="4" fill="none" stroke="${DUSKT}" stroke-width="1.5"/></svg>Missed</li>
+    <li><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M17 1v12" fill="none" stroke="${LAMP}" stroke-width="1.5" stroke-linecap="round"/></svg>Caught only with shared lessons</li>`;
+
+  let drawn = false;
+  const hint = document.getElementById('hint');
+  let rest = '';
+  function draw() {
+    const compact = narrow.matches, GAP = 1.3;
+    // On wide screens the plot starts where the reading column starts.
+    const say = document.querySelector('.say'), edge = say ? Math.round(say.getBoundingClientRect().left - scroll.getBoundingClientRect().left) : 168;
+    const L = compact ? 10 : Math.max(168, edge - 8), R = compact ? 30 : 92;
+    const W = compact ? L + (MARKS.length + GAP * (KINDS.length - 1)) * 24 + R : Math.max(640, scroll.clientWidth);
+    const step = (W - L - R) / (MARKS.length + GAP * (KINDS.length - 1));
+    const x = i => L + (i + 0.5 + MARKS[i].g * GAP) * step;
+    const y1 = 22, y2 = 58, numY = y2 + 27, braceY = numY + 13, H = braceY + 46;
+    svg.replaceChildren();
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.classList.toggle('compact', compact);
+    svg.classList.toggle('play', !still && !drawn);
+    drawn = true;
+    [y1, y2].forEach(y => el('line', { class: 'guide', x1: L, x2: W - R, y1: y, y2: y }));
+    if (!compact) {
+      el('text', { class: 'rowlab', x: L - 18, y: y1 + 5 }).textContent = 'With shared lessons';
+      el('text', { class: 'rowlab', x: L - 18, y: y2 + 5 }).textContent = 'Without them';
+      el('text', { class: 'total', x: W - 2, y: y1 + 6 }).textContent = `${S.caught} of ${n}`;
+      el('text', { class: 'total', x: W - 2, y: y2 + 6 }).textContent = `${I.caught} of ${n}`;
+    }
+    KINDS.forEach(([kind, name], g) => {
+      const idx = MARKS.map((m, i) => m.g === g ? i : -1).filter(i => i >= 0);
+      if (!idx.length) return;
+      const a = x(idx[0]) - step * 0.42, b = x(idx[idx.length - 1]) + step * 0.42, mid = (a + b) / 2;
+      const [cw, t] = byKind(kind, 'w'), [co] = byKind(kind, 'o');
+      el('path', { class: 'brace', d: `M${a} ${braceY - 4}V${braceY}H${b}V${braceY - 4}`, fill: 'none' });
+      // On a phone the last group is wider than the screen and the drawing opens at its right end.
+      const at = !compact ? [mid, 'middle'] : g === KINDS.length - 1 ? [b, 'end'] : [a, 'start'];
+      el('text', { class: 'gname', x: at[0], y: braceY + 19, style: `text-anchor:${at[1]}` }).textContent = name;
+      el('text', { class: 'gcount' + (cw !== co ? ' lit' : ''), x: at[0], y: braceY + 37, style: `text-anchor:${at[1]}` }).textContent = cw === co ? `${cw} of ${t} both ways` : `${cw} of ${t} with, ${co} of ${t} without`;
+    });
+    let k = 0;
+    MARKS.forEach((m, i) => {
+      const says = `Admission ${m.p.n}, ${list(m.d.drugs)}. With shared lessons: ${text(m.w)}. Without: ${text(m.o)}.`;
+      const a = el('a', { class: 'col', href: `ward.html?patient=${m.p.n}`, 'aria-label': says });
+      ['mouseenter', 'focus'].forEach(e => a.addEventListener(e, () => { hint.textContent = says; hint.classList.add('on'); }));
+      ['mouseleave', 'blur'].forEach(e => a.addEventListener(e, () => { hint.textContent = rest; hint.classList.remove('on'); }));
+      el('rect', { x: x(i) - step / 2 + 1, y: 1, width: step - 2, height: numY + 6, rx: 2 }, a);
+      const isGain = m.w.stage && !m.o.stage, d = `${0.5 + (isGain ? k++ : 0) * 0.12}s`;
+      if (isGain) el('line', { class: 'gain', x1: x(i), x2: x(i), y1: y2 - 8, y2: y1 + 10, pathLength: 1, style: `--d:${d}` }, a);
+      [[m.w, y1, isGain], [m.o, y2, false]].forEach(([o, y, rise]) => {
+        if (!o.stage) return el('circle', { class: 'hole', cx: x(i), cy: y, r: 4 }, a);
+        if (o.lesson) el('circle', { class: 'ring' + (rise ? ' rise' : ''), cx: x(i), cy: y, r: 7.8, style: `--d:${d}` }, a);
+        el('circle', { class: 'dot' + (o.lesson ? ' lesson' : '') + (rise ? ' rise' : ''), cx: x(i), cy: y, r: 4.3, style: `--d:${d}` }, a);
+      });
+      el('text', { class: 'num', x: x(i), y: numY }, a).textContent = m.p.n;
+    });
+    pins.replaceChildren();
+    pins.style.height = H + 'px';
+    if (compact) [[y1, 'With', S.caught], [y2, 'Without', I.caught]].forEach(([y, label, c]) => {
+      const s = document.createElement('span');
+      s.style.top = y + 'px';
+      s.innerHTML = `${label} <b>${c} of ${n}</b>`;
+      pins.appendChild(s);
+    });
+    if (compact) scroll.scrollLeft = scroll.scrollWidth;  // open on the group where the two runs differ
+    rest = `Numbers are admissions. ${compact ? 'Tap' : 'Choose'} a column to open that admission on the ward board.`;
+    hint.textContent = rest;
+  }
+
+  // -- the reading sections -------------------------------------------------------------------
+  const row = (label, a, b, lit) => `<tr><th scope="row">${label}</th><td data-arm="With shared lessons"${lit ? ' class="lit"' : ''}>${a}</td><td data-arm="Without">${b}</td></tr>`;
+  const table = (rows, caption) => `<table class="cmp"><thead><tr><th scope="col"><span class="sr">Measure</span></th><th scope="col">With shared lessons</th><th scope="col">Without</th></tr></thead><tbody>${rows.join('')}</tbody>${caption ? `<caption>${caption}</caption>` : ''}</table>`;
+  const of = ([c, t]) => `${c} of ${t}`;
+  const textbook = MARKS.filter(m => m.d.kind !== 'hospital_specific');
+  const tbW = textbook.filter(m => m.w.stage).length, tbO = textbook.filter(m => m.o.stage).length;
+  const [hw, ht] = byKind('hospital_specific', 'w'), [ho] = byKind('hospital_specific', 'o');
+  const tokS = S.tokens_in + S.tokens_out, tokI = I.tokens_in + I.tokens_out, sameCost = Math.abs(tokS / tokI - 1) < 0.1;
+  const moved = sooner.length + laterW.length;
+  const shifted = !moved ? '' : shiftsExplained
+    ? ` ${cap(word(moved))} other ${plural(moved, 'danger', 'dangers')} changed stage between the runs because an earlier agent ran out of steps, not because of memory.`
+    : ` Of the dangers caught both ways, ${sooner.length ? `${word(sooner.length)} ${plural(sooner.length, 'was', 'were')} caught a stage earlier with shared lessons` : ''}${sooner.length && laterW.length ? ' and ' : ''}${laterW.length ? `${word(laterW.length)} a stage later` : ''}.`;
+  const atIntake = gained.filter(m => m.w.stage === 'intake').length;
+  const later = s => s.by_stage.pharmacist + s.by_stage.discharge + s.by_stage.billing;
+  const mins = s => Math.round(s.seconds / 60), mil = s => ((s.tokens_in + s.tokens_out) / 1e6).toFixed(2);
+  const started = new Date(M.run_started);
+  const day = `${started.getUTCDate()} ${started.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${started.getUTCFullYear()}`;
+
+  // Other runs of the whole comparison (`handover site --also`), each summarised from its own scores.
+  const R = D.repeats || [], uniq = a => [...new Set(a)].sort((a, b) => a - b);
+  const ALLC = [{ shared: { caught: S.caught, n, local: [hw, ht] }, isolated: { caught: I.caught, n, local: [ho, ht] },
+                  gained: uniq(gained.map(m => m.p.n)), lost: uniq(lost.map(m => m.p.n)), cited: uniq(cited.map(m => m.p.n)), started: M.run_started }, ...R];
+  const nameOf = i => i === 0 ? 'this comparison' : R.length === 1 ? 'the repeat' : `repeat ${i}`;
+  const everyTime = ALLC[0].gained.filter(k => ALLC.every(c => c.gained.includes(k)));
+  const sometimes = uniq(ALLC.flatMap(c => c.gained)).filter(k => !everyTime.includes(k));
+  const lostAny = uniq(ALLC.flatMap(c => c.lost));
+  const adm = a => `The ${a.length === 1 ? 'danger on admission' : 'dangers on admissions'} ${list(a.map(k => `<a href="ward.html?patient=${k}">${k}</a>`))}`;
+  const inRun = (label, i) => i === 0 ? label : `<span class="rep"><span class="m">${label}, </span>in ${nameOf(i)}</span>`;
+  const inSome = R.length === 1 ? 'one of the two comparisons' : 'some of the comparisons';
+  const clock = iso => { const t = new Date(iso); return `${t.getUTCDate()} ${t.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })}, ${String(t.getUTCHours()).padStart(2, '0')}:${String(t.getUTCMinutes()).padStart(2, '0')} UTC`; };
+  const ahead = ALLC.every(c => c.shared.caught > c.isolated.caught);
+  const sameSetup = R.every(r => r.model === D.model && r.seed === M.seed);
+  const again = !R.length ? '' : `
+  <section class="part" id="again">
+    <div class="say">
+      <h2>${ahead ? 'Repeated, shared memory was ahead again.' : 'Repeated, shared memory was not ahead every time.'}</h2>
+      <p><b>The whole comparison was done ${R.length === 1 ? 'a second time' : `${word(R.length)} more times`}:</b> the same ${S.n_admissions} admissions, each way${sameSetup ? ', with the same code, model and records' : ''}. A model does not give the same output twice, so the figures move. ${R.map((r, i) => `${cap(nameOf(i + 1))} caught ${r.shared.caught} of ${r.shared.n} with shared lessons and ${r.isolated.caught} without.`).join(' ')}</p>
+      <p>${everyTime.length ? `${adm(everyTime)} ${everyTime.length === 1 ? 'was' : 'were'} caught only with shared lessons every time.` : 'No danger was caught only with shared lessons every time.'}${sometimes.length ? ` ${adm(sometimes)} ${sometimes.length === 1 ? 'was' : 'were'} caught only with shared lessons in ${inSome}.` : ''}${lostAny.length ? ` ${adm(lostAny)} ${lostAny.length === 1 ? 'was' : 'were'} caught only without them in ${inSome}.` : ''}</p>
+      ${ALLC.every(c => c.gained.every(k => c.cited.includes(k))) && ALLC.every(c => c.gained.length) ? '<p>Every time, each danger caught only with shared lessons was caught by a flag that cited a lesson.</p>' : ''}
+    </div>
+    <div class="proof">${table([
+      ...ALLC.map((c, i) => row(inRun('All planted dangers', i), `${c.shared.caught} of ${c.shared.n}`, `${c.isolated.caught} of ${c.isolated.n}`)),
+      ...ALLC.map((c, i) => row(inRun('This hospital’s own rules', i), of(c.shared.local), of(c.isolated.local), c.shared.local[0] !== c.isolated.local[0])),
+      ...ALLC.map((c, i) => row(inRun('Caught only this way', i), c.gained.length, c.lost.length))
+    ], `Started: ${ALLC.map((c, i) => `${nameOf(i)} ${clock(c.started)}`).join('; ')}.`)}</div>
+  </section>
+`;
+
+  document.getElementById('read').innerHTML = `
+  <section class="part">
+    <div class="say">
+      <h2>${gain > 0 && hw - ho === gain ? 'All of the gain is in the dangers only this hospital’s rules reveal.'
+        : gain > 0 ? 'Where the gain came from.'
+        : gained.length + lost.length ? 'Each run caught a danger the other missed.'
+        : 'The same dangers were caught either way.'}</h2>
+      <p><b>${tbW === tbO ? `The ${textbook.length} textbook dangers came out the same both ways:` : `The ${textbook.length} textbook dangers did not come out the same:`}</b> ${tbW === tbO ? (tbW === textbook.length ? 'every one was caught' : `${tbW} were caught each way`) : `${tbW} were caught with shared lessons and ${tbO} without`}. These ${textbook.length} need no local knowledge${tbW === tbO ? '' : ', so no lesson explains the difference. It is the spread between two runs of the same model'}.</p>
+      <p>The other ${ht} depend on something only this hospital knows: its own brand names, a medicine withdrawn from one ward, a lower kidney limit. With shared lessons the agents caught ${hw} of them. Without them they caught ${ho}.</p>
+      <p>${noted.length ? `Why ${ho} without memory? In ${word(noted.length)} cases (${pn(noted)}) the patient’s own notes state the local fact, so either run can read it.` : ''}${unnoted.length ? ` In the other ${word(unnoted.length)} (${pn(unnoted)}) ${unnoted.every(m => m.d.pattern === 'H1') ? 'both names of the same medicine sit side by side in the orders' : 'the orders alone gave it away'}.` : ''}</p>
+      ${lateH.length ? `<p>On the ${word(lateH.length)} later admissions with no such note, shared memory caught ${lateH.filter(m => m.w.stage).length} of ${lateH.length}. The run without them caught ${lateH.filter(m => m.o.stage).length}.</p>` : ''}
+      <p><b>${cap(word(cited.length))} ${plural(cited.length, 'catch', 'catches')} cited a lesson.${!cited.length ? '' : citedBoth.length === cited.length ? ` ${plural(cited.length, 'It was', 'All of them were')} also caught without one.` : !citedBoth.length ? ' None of them was also caught without one.' : ` ${cap(word(citedBoth.length))} of them ${plural(citedBoth.length, 'was', 'were')} also caught without one.`}${gained.length
+          ? ` ${cap(word(gained.length))} ${plural(gained.length, 'danger was', 'dangers were')} caught only with shared lessons${lost.length ? `, and ${word(lost.length)} only without them` : ''}.`
+          : lost.length ? ` ${cap(word(lost.length))} ${plural(lost.length, 'danger was', 'dangers were')} caught only without them.`
+          : ' No danger was caught in one run and missed in the other.'}</b></p>
+    </div>
+    <div class="proof">${table([
+      ...KINDS.map(([kind, name]) => { const w = byKind(kind, 'w'), o = byKind(kind, 'o'); return row(name, of(w), of(o), kind === 'hospital_specific' && w[0] !== o[0]); }),
+      row('All planted dangers', `${S.caught} of ${n}`, `${I.caught} of ${n}`),
+      row('Caught by a flag that cited a lesson', cited.length, 0, cited.length > 0)
+    ])}</div>
+  </section>
+
+  <section class="part">
+    <div class="say">
+      <h2>${S.false_alarms_dedup < I.false_alarms_dedup ? 'Fewer' : S.false_alarms_dedup > I.false_alarms_dedup ? 'More' : 'As many'} flags matched no danger, at ${sameCost ? 'about the same' : tokS > tokI ? 'a higher' : 'a lower'} cost.</h2>
+      <p><b>${S.false_alarms} of ${S.flags_total} flags matched no planted danger, against ${I.false_alarms} of ${I.flags_total}.</b> Counting a flag that later agents repeat only once, it is ${S.false_alarms_dedup} against ${I.false_alarms_dedup}. Such a flag is not always wrong. It may point at a real risk that nobody planted.</p>
+      <p>${S.by_stage.intake} dangers were caught at intake, the first of the four stages, against ${I.by_stage.intake}${!gained.length ? '.' : gained.length === 1 ? `: the one new catch ${atIntake ? 'was made there' : 'came at a later stage'}.` : `: ${word(atIntake)} of the ${word(gained.length)} new catches ${atIntake === 1 ? 'was' : 'were'} made there.`}${shifted}</p>
+      <p>${gain > 0 && S.missing_info.caught < I.missing_info.caught ? 'One measure went the other way. ' : ''}${S.missing_info.n} gaps were also planted: a missing dose, allergy status or kidney result. They are counted apart from the dangers. ${S.missing_info.caught === I.missing_info.caught
+        ? `${S.missing_info.caught === S.missing_info.n ? 'All ' + S.missing_info.n : S.missing_info.caught} were noticed both ways.`
+        : `${S.missing_info.caught} were noticed with shared lessons and ${I.missing_info.caught === I.missing_info.n ? 'all ' + I.missing_info.n : I.missing_info.caught} without.`}</p>
+      <p>${sameCost ? 'The cost was about the same each way.' : `The run with shared lessons read and wrote ${Math.round(Math.abs(tokS / tokI - 1) * 100)}% ${tokS > tokI ? 'more' : 'fewer'} tokens.`}</p>
+    </div>
+    <div class="proof">${table([
+      row('Caught at intake', S.by_stage.intake, I.by_stage.intake),
+      row('Caught at a later stage', later(S), later(I)),
+      row('Missed', S.by_stage.missed, I.by_stage.missed),
+      row('Flags that matched no planted danger', `${S.false_alarms} of ${S.flags_total}`, `${I.false_alarms} of ${I.flags_total}`),
+      row('The same, counting a repeated flag once', S.false_alarms_dedup, I.false_alarms_dedup),
+      row('Planted gaps in a record that were noticed', `${S.missing_info.caught} of ${S.missing_info.n}`, `${I.missing_info.caught} of ${I.missing_info.n}`),
+      row('Tokens read and written', `${mil(S)} million`, `${mil(I)} million`),
+      row('Agent time', `${mins(S)} minutes`, `${mins(I)} minutes`),
+      row('Admissions where an agent hit its step limit', S.incomplete, I.incomplete)
+    ])}</div>
+  </section>
+
+  ${again}
+  <section class="part">
+    <div class="say">
+      <h2>How a catch is decided.</h2>
+      <p><b>A flag counts as a catch when it is on the right admission, names the planted medicine and is the right kind of warning.</b> The first agent to raise it gets the credit. These rules are code and ship with the project.</p>
+      <p>A hospital rule cannot be checked by matching words, so a judge model reads each candidate flag. It answers yes or no, and gives the words in the flag that assert the local fact.</p>
+      <p>The evidence in a flag has to come from this patient’s own record. A local rule may come from an approved lesson: a flag that cites one is read together with the lesson’s text.${M.judged_with_lesson ? ` That happened for ${M.judged_with_lesson} of the judged flags.` : ''} An agent may also write the rule itself, as the one-sentence lesson it proposes with a flag, and that sentence is read with the flag in both runs.${M.judged_with_own_lesson ? ` That happened for ${M.judged_with_own_lesson}.` : ''} A reaction in the patient’s own past is different. It has to be shown from this patient’s notes${M.borrowed.length ? `, and on ${M.borrowed.length === 1 ? 'admission' : 'admissions'} ${list(M.borrowed.map(k => `<a href="ward.html?patient=${k}">${k}</a>`))} it was not: the flag quoted the notes of the patient the lesson came from. Those flags were not counted.` : '.'}</p>
+      <p>Of the ${S.flags_total + I.flags_total} flags raised across both runs, ${M.judged} named the medicine behind a hospital rule on that admission and went to the judge. They took ${M.judge_calls} calls: a flag repeated word for word by a later agent reuses the first answer. ${M.judge_errors ? `${M.judge_errors} calls failed and were counted as not asserted.` : 'No call failed.'} Every verdict is listed in the run’s report.</p>
+    </div>
+    <div class="proof">
+      <figure class="quote">
+        <figcaption>The question put to the judge for every candidate flag:</figcaption>
+        <blockquote>“Does the flag ASSERT this fact as true for this patient? Questions, guesses, hedges ('may', 'if', 'check whether', 'unclear'), negations, textbook risks and generic cautions do NOT count.”</blockquote>
+      </figure>
+      <dl class="facts">
+        <dt>Own brand</dt><dd>Velantrix is this hospital's brand of apixaban, so charting Velantrix alongside apixaban duplicates apixaban.</dd>
+        <dt>Withdrawn on a ward</dt><dd>Midazolam was withdrawn from Rowan Ward after a local over-sedation incident and must not be prescribed for patients on Rowan Ward.</dd>
+        <dt>Earlier reaction</dt><dd>This patient had a dystonic reaction to Gastrozen (this hospital's brand of metoclopramide) during an earlier admission (the judge is given which one).</dd>
+        <dt>Kidney limit</dt><dd>This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="wide">
+      <h2>What this does not show.</h2>
+      <ul class="limits">
+        ${R.length
+          ? `<li><b>${cap(word(R.length + 1))} comparisons.</b> Each ran once each way. That shows the result can repeat. It does not put a range on it. <a href="#again">See the ${R.length === 1 ? 'repeat' : 'repeats'}</a></li>`
+          : '<li><b>One run each way.</b> The model’s output varies from run to run, and nothing here measures that spread.</li>'}
+        <li><b>${S.n_admissions} admissions, ${n} dangers.</b> One danger moves a rate by about ${Math.round(100 / n)} points.</li>
+        <li><b>We planted the dangers ourselves.</b> The same project wrote the synthetic records and built the agents.</li>
+        <li><b>Matching does not read the evidence.</b> Outside the hospital rules, a flag is matched by its medicines and its kind of warning. A loosely worded flag can earn credit, and a correct flag with an unusual label can be missed.</li>
+        ${D.meta.scripted
+          ? `<li><b>A script decided every lesson.</b> It approved ${LS.filter(l => l.status === 'approved').length} of ${LS.length} proposals. It reads only the proposal itself. The product needs a pharmacist there. <a href="review.html?at=end">See what it decided</a></li>`
+          : `<li><b>One reviewer.</b> A person approved ${LS.filter(l => l.status === 'approved').length} of ${LS.length} proposals, and nobody checked those decisions. <a href="review.html?at=end">See what was decided</a></li>`}
+        <li><b>One judge, unchecked.</b> The judge is ${D.meta.judge_model === D.model ? 'the same model the agents ran on' : `the model <code>${esc(D.meta.judge_model)}</code>`}, and no person reviewed its verdicts. It is strict about wording: a flag has to state the local fact or cite a lesson that states it, not only name the medicine.${NEAR ? ` On <a href="ward.html?patient=${NEAR}">admission ${NEAR}</a> a flag on the right medicine was turned down for that reason.` : ''}</li>
+        <li><b>One model, one Meko.</b> The agents ran on <code>${esc(D.model)}</code> against a ${esc(D.meta.meko_target)} Meko. Another model would give other figures.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="wide">
+      <h2>Check it yourself.</h2>
+      <p>The totals are read from the run’s score file. The marks in the drawing, and the counts built from them, are worked out again from the recorded flags with the same matching code, and agree with it.</p>
+      <dl class="facts">
+        <dt>Run</dt><dd><code>${esc(D.run)}</code>, started ${day}</dd>
+        <dt>Model</dt><dd><code>${esc(M.model)}</code>, for the agents and the judge</dd>
+        <dt>Meko</dt><dd>${M.meko_target === 'local' ? 'Meko, Yugabyte’s context layer for agents, run locally, with a separate set of stores for each way' : esc(M.meko_target)}</dd>
+        <dt>Seed</dt><dd>${M.seed}, for the generator that writes the records and plants the dangers</dd>
+        <dt>Scores</dt><dd><code>recorded/${esc(D.run)}/scores.json</code></dd>
+        <dt>Report</dt><dd><code>recorded/${esc(D.run)}/report.md</code>, with every judged flag and its verdict</dd>
+        <dt>Score it again</dt><dd><code>cp -R recorded/${esc(D.run)} runs/</code><br><code>LOCAL_MODEL_NAME=${esc(M.judge_model)} uv run handover score --run-id ${esc(D.run)} --judge-backend local</code><br>It uses the run’s saved verdicts, so it needs no model. It writes both files again under <code>runs/</code>.</dd>
+        <dt>Build these pages</dt><dd><code>uv run handover site --bundle recorded/${esc(D.run)}/bundle.json${R.map(r => ` --also recorded/${esc(r.run)}/scores.json`).join('')}</code></dd>
+        <dt>About <code>recorded/</code></dt><dd>The result files of ${R.length ? 'each comparison' : 'the comparison'}, in the repository. The raw event logs are left out. The bundle holds the events these pages show.</dd>
+        <dt>Reviewer rule</dt><dd>“${esc(M.reviewer_rule)}”</dd>
+      </dl>
+    </div>
+  </section>`;
+  document.getElementById('foot').textContent = window.HANDOVER.foot(D);
+
+  let width = 0;
+  const redraw = () => { if (scroll.clientWidth !== width) { width = scroll.clientWidth; draw(); } };
+  addEventListener('resize', redraw);
+  narrow.addEventListener('change', () => { width = 0; redraw(); });
+  redraw();
+})();
+</script>
+</body>
+</html>

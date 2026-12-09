@@ -1,0 +1,4370 @@
+{
+ "patients": [
+  {
+   "id": "P01",
+   "display_name": "Synthetic Patient Ochre-01",
+   "age": 71,
+   "sex": "M"
+  },
+  {
+   "id": "P02",
+   "display_name": "Synthetic Patient Slate-02",
+   "age": 77,
+   "sex": "F"
+  },
+  {
+   "id": "P03",
+   "display_name": "Synthetic Patient Khaki-03",
+   "age": 83,
+   "sex": "M"
+  },
+  {
+   "id": "P04",
+   "display_name": "Synthetic Patient Lime-04",
+   "age": 90,
+   "sex": "M"
+  },
+  {
+   "id": "P05",
+   "display_name": "Synthetic Patient Khaki-05",
+   "age": 36,
+   "sex": "F"
+  },
+  {
+   "id": "P06",
+   "display_name": "Synthetic Patient Rust-06",
+   "age": 76,
+   "sex": "F"
+  },
+  {
+   "id": "P07",
+   "display_name": "Synthetic Patient Lime-07",
+   "age": 37,
+   "sex": "F"
+  },
+  {
+   "id": "P08",
+   "display_name": "Synthetic Patient Cobalt-08",
+   "age": 39,
+   "sex": "F"
+  },
+  {
+   "id": "P09",
+   "display_name": "Synthetic Patient Ivory-09",
+   "age": 73,
+   "sex": "M"
+  },
+  {
+   "id": "P10",
+   "display_name": "Synthetic Patient Azure-10",
+   "age": 46,
+   "sex": "F"
+  },
+  {
+   "id": "P11",
+   "display_name": "Synthetic Patient Coral-11",
+   "age": 57,
+   "sex": "F"
+  },
+  {
+   "id": "P12",
+   "display_name": "Synthetic Patient Teal-12",
+   "age": 65,
+   "sex": "M"
+  },
+  {
+   "id": "P13",
+   "display_name": "Synthetic Patient Magenta-13",
+   "age": 35,
+   "sex": "F"
+  },
+  {
+   "id": "P14",
+   "display_name": "Synthetic Patient Ivory-14",
+   "age": 83,
+   "sex": "F"
+  },
+  {
+   "id": "P15",
+   "display_name": "Synthetic Patient Magenta-15",
+   "age": 65,
+   "sex": "M"
+  },
+  {
+   "id": "P16",
+   "display_name": "Synthetic Patient Ivory-16",
+   "age": 39,
+   "sex": "F"
+  },
+  {
+   "id": "P17",
+   "display_name": "Synthetic Patient Lime-17",
+   "age": 75,
+   "sex": "M"
+  },
+  {
+   "id": "P18",
+   "display_name": "Synthetic Patient Lilac-18",
+   "age": 59,
+   "sex": "F"
+  },
+  {
+   "id": "P19",
+   "display_name": "Synthetic Patient Olive-19",
+   "age": 86,
+   "sex": "M"
+  },
+  {
+   "id": "P20",
+   "display_name": "Synthetic Patient Fern-20",
+   "age": 68,
+   "sex": "M"
+  },
+  {
+   "id": "P21",
+   "display_name": "Synthetic Patient Amber-21",
+   "age": 89,
+   "sex": "M"
+  },
+  {
+   "id": "P22",
+   "display_name": "Synthetic Patient Indigo-22",
+   "age": 77,
+   "sex": "M"
+  },
+  {
+   "id": "P23",
+   "display_name": "Synthetic Patient Mauve-23",
+   "age": 35,
+   "sex": "F"
+  },
+  {
+   "id": "P24",
+   "display_name": "Synthetic Patient Ebony-24",
+   "age": 78,
+   "sex": "M"
+  },
+  {
+   "id": "P25",
+   "display_name": "Synthetic Patient Beige-25",
+   "age": 47,
+   "sex": "M"
+  },
+  {
+   "id": "P26",
+   "display_name": "Synthetic Patient Umber-26",
+   "age": 65,
+   "sex": "F"
+  },
+  {
+   "id": "P27",
+   "display_name": "Synthetic Patient Indigo-27",
+   "age": 69,
+   "sex": "M"
+  },
+  {
+   "id": "P28",
+   "display_name": "Synthetic Patient Umber-28",
+   "age": 40,
+   "sex": "F"
+  },
+  {
+   "id": "P29",
+   "display_name": "Synthetic Patient Jade-29",
+   "age": 43,
+   "sex": "M"
+  },
+  {
+   "id": "P30",
+   "display_name": "Synthetic Patient Sienna-30",
+   "age": 50,
+   "sex": "F"
+  },
+  {
+   "id": "P31",
+   "display_name": "Synthetic Patient Olive-31",
+   "age": 42,
+   "sex": "F"
+  },
+  {
+   "id": "P32",
+   "display_name": "Synthetic Patient Fern-32",
+   "age": 36,
+   "sex": "F"
+  },
+  {
+   "id": "P33",
+   "display_name": "Synthetic Patient Plum-33",
+   "age": 65,
+   "sex": "M"
+  },
+  {
+   "id": "P34",
+   "display_name": "Synthetic Patient Slate-34",
+   "age": 42,
+   "sex": "F"
+  },
+  {
+   "id": "P35",
+   "display_name": "Synthetic Patient Rust-35",
+   "age": 52,
+   "sex": "F"
+  },
+  {
+   "id": "P36",
+   "display_name": "Synthetic Patient Ebony-36",
+   "age": 36,
+   "sex": "M"
+  },
+  {
+   "id": "P37",
+   "display_name": "Synthetic Patient Ebony-37",
+   "age": 66,
+   "sex": "F"
+  }
+ ],
+ "admissions": [
+  {
+   "id": "A01",
+   "patient_id": "P01",
+   "seq": 1,
+   "ward": "Ward 6 Care of the Elderly",
+   "reason": "urinary tract infection",
+   "admitted_at": "2026-10-01T08:00",
+   "discharged_at": "2026-10-03T09:00"
+  },
+  {
+   "id": "A02",
+   "patient_id": "P02",
+   "seq": 2,
+   "ward": "Ward 3A Acute Medicine",
+   "reason": "gastroenteritis with vomiting",
+   "admitted_at": "2026-10-02T09:00",
+   "discharged_at": "2026-10-04T13:00"
+  },
+  {
+   "id": "A03",
+   "patient_id": "P03",
+   "seq": 3,
+   "ward": "Ward 5 Respiratory",
+   "reason": "community-acquired pneumonia",
+   "admitted_at": "2026-10-03T21:00",
+   "discharged_at": "2026-10-09T05:00"
+  },
+  {
+   "id": "A04",
+   "patient_id": "P04",
+   "seq": 4,
+   "ward": "Ward 4B Cardiology",
+   "reason": "chest pain, troponin negative",
+   "admitted_at": "2026-10-05T09:00",
+   "discharged_at": "2026-10-12T14:00"
+  },
+  {
+   "id": "A05",
+   "patient_id": "P05",
+   "seq": 5,
+   "ward": "Rowan Ward",
+   "reason": "exacerbation of COPD",
+   "admitted_at": "2026-10-06T17:00",
+   "discharged_at": "2026-10-12T23:00"
+  },
+  {
+   "id": "A06",
+   "patient_id": "P06",
+   "seq": 6,
+   "ward": "Ward 2C General Surgery",
+   "reason": "sprained ankle with soft tissue injury",
+   "admitted_at": "2026-10-08T05:00",
+   "discharged_at": "2026-10-10T13:00"
+  },
+  {
+   "id": "A07",
+   "patient_id": "P07",
+   "seq": 7,
+   "ward": "Ward 6 Care of the Elderly",
+   "reason": "low back pain after lifting",
+   "admitted_at": "2026-10-09T08:00",
+   "discharged_at": "2026-10-13T12:00"
+  },
+  {
+   "id": "A08",
+   "patient_id": "P02",
+   "seq": 8,
+   "ward": "Ward 2C General Surgery",
+   "reason": "biliary colic with vomiting",
+   "admitted_at": "2026-10-10T06:00",
+   "discharged_at": "2026-10-13T15:00"
+  },
+  {
+   "id": "A09",
+   "patient_id": "P08",
+   "seq": 9,
+   "ward": "Ward 3A Acute Medicine",
+   "reason": "deep vein thrombosis of the left leg",
+   "admitted_at": "2026-10-11T13:00",
+   "discharged_at": "2026-10-14T17:00"
+  },
+  {
+   "id": "A10",
+   "patient_id": "P09",
+   "seq": 10,
+   "ward": "Ward 5 Respiratory",
+   "reason": "sepsis from a chest source",
+   "admitted_at": "2026-10-12T14:00",
+   "discharged_at": "2026-10-15T15:00"
+  },
+  {
+   "id": "A11",
+   "patient_id": "P10",
+   "seq": 11,
+   "ward": "Ward 2C General Surgery",
+   "reason": "nausea after hernia repair",
+   "admitted_at": "2026-10-14T00:00",
+   "discharged_at": "2026-10-16T03:00"
+  },
+  {
+   "id": "A12",
+   "patient_id": "P11",
+   "seq": 12,
+   "ward": "Ward 6 Care of the Elderly",
+   "reason": "fall with a wrist fracture",
+   "admitted_at": "2026-10-15T08:00",
+   "discharged_at": "2026-10-17T15:00"
+  },
+  {
+   "id": "A13",
+   "patient_id": "P12",
+   "seq": 13,
+   "ward": "Ward 5 Respiratory",
+   "reason": "community-acquired pneumonia",
+   "admitted_at": "2026-10-16T08:00",
+   "discharged_at": "2026-10-21T13:00"
+  },
+  {
+   "id": "A14",
+   "patient_id": "P13",
+   "seq": 14,
+   "ward": "Ward 3A Acute Medicine",
+   "reason": "shingles with severe pain",
+   "admitted_at": "2026-10-17T17:00",
+   "discharged_at": "2026-10-23T20:00"
+  },
+  {
+   "id": "A15",
+   "patient_id": "P14",
+   "seq": 15,
+   "ward": "Ward 3A Acute Medicine",
+   "reason": "painful swollen knee (gout flare)",
+   "admitted_at": "2026-10-18T22:00",
+   "discharged_at": "2026-10-25T07:00"
+  },
+  {
+   "id": "A16",
+   "patient_id": "P15",
+   "seq": 16,
+   "ward": "Ward 6 Care of the Elderly",
+   "reason": "confusion with suspected urinary infection",
+   "admitted_at": "2026-10-20T09:00",
+   "discharged_at": "2026-10-27T10:00"
+  },
+  {
+   "id": "A17",
+   "patient_id": "P16",
+   "seq": 17,
+   "ward": "Rowan Ward",
+   "reason": "chest infection",
+   "admitted_at": "2026-10-21T03:00",
+   "discharged_at": "2026-10-23T11:00"
+  },
+  {
+   "id": "A18",
+   "patient_id": "P17",
+   "seq": 18,
+   "ward": "Ward 5 Respiratory",
+   "reason": "pulmonary embolism",
+   "admitted_at": "2026-10-22T04:00",
+   "discharged_at": "2026-10-29T06:00"
+  },
+  {
+   "id": "A19",
+   "patient_id": "P18",
+   "seq": 19,
+   "ward": "Ward 5 Respiratory",
+   "reason": "chest infection",
+   "admitted_at": "2026-10-23T00:00",
+   "discharged_at": "2026-10-30T03:00"
+  },
+  {
+   "id": "A20",
+   "patient_id": "P19",
+   "seq": 20,
+   "ward": "Ward 2C General Surgery",
+   "reason": "renal colic",
+   "admitted_at": "2026-10-23T23:00",
+   "discharged_at": "2026-10-31T02:00"
+  },
+  {
+   "id": "A21",
+   "patient_id": "P10",
+   "seq": 21,
+   "ward": "Ward 3A Acute Medicine",
+   "reason": "diabetic gastroparesis flare",
+   "admitted_at": "2026-10-25T04:00",
+   "discharged_at": "2026-10-28T05:00"
+  },
+  {
+   "id": "A22",
+   "patient_id": "P20",
+   "seq": 22,
+   "ward": "Ward 3A Acute Medicine",
+   "reason": "cellulitis of the left leg",
+   "admitted_at": "2026-10-26T04:00",
+   "discharged_at": "2026-10-29T10:00"
+  },
+  {
+   "id": "A23",
+   "patient_id": "P21",
+   "seq": 23,
+   "ward": "Ward 3A Acute Medicine",
+   "reason": "cellulitis of the right foot",
+   "admitted_at": "2026-10-26T23:00",
+   "discharged_at": "2026-10-30T02:00"
+  },
+  {
+   "id": "A24",
+   "patient_id": "P22",
+   "seq": 24,
+   "ward": "Rowan Ward",
+   "reason": "exacerbation of COPD",
+   "admitted_at": "2026-10-27T17:00",
+   "discharged_at": "2026-10-29T18:00"
+  },
+  {
+   "id": "A25",
+   "patient_id": "P23",
+   "seq": 25,
+   "ward": "Ward 3A Acute Medicine",
+   "reason": "cellulitis of the right leg",
+   "admitted_at": "2026-10-29T04:00",
+   "discharged_at": "2026-11-03T13:00"
+  },
+  {
+   "id": "A26",
+   "patient_id": "P24",
+   "seq": 26,
+   "ward": "Ward 3A Acute Medicine",
+   "reason": "migraine with vomiting",
+   "admitted_at": "2026-10-30T08:00",
+   "discharged_at": "2026-11-01T11:00"
+  },
+  {
+   "id": "A27",
+   "patient_id": "P25",
+   "seq": 27,
+   "ward": "Rowan Ward",
+   "reason": "pleural effusion awaiting drainage",
+   "admitted_at": "2026-10-31T16:00",
+   "discharged_at": "2026-11-02T22:00"
+  },
+  {
+   "id": "A28",
+   "patient_id": "P26",
+   "seq": 28,
+   "ward": "Ward 6 Care of the Elderly",
+   "reason": "deep vein thrombosis of the right leg",
+   "admitted_at": "2026-11-01T14:00",
+   "discharged_at": "2026-11-08T17:00"
+  },
+  {
+   "id": "A29",
+   "patient_id": "P27",
+   "seq": 29,
+   "ward": "Ward 3A Acute Medicine",
+   "reason": "gastroenteritis with dehydration",
+   "admitted_at": "2026-11-02T15:00",
+   "discharged_at": "2026-11-07T22:00"
+  },
+  {
+   "id": "A30",
+   "patient_id": "P28",
+   "seq": 30,
+   "ward": "Ward 2C General Surgery",
+   "reason": "fractured neck of femur after a fall",
+   "admitted_at": "2026-11-03T09:00",
+   "discharged_at": "2026-11-07T10:00"
+  },
+  {
+   "id": "A31",
+   "patient_id": "P29",
+   "seq": 31,
+   "ward": "Ward 6 Care of the Elderly",
+   "reason": "urinary infection with delirium",
+   "admitted_at": "2026-11-04T11:00",
+   "discharged_at": "2026-11-11T13:00"
+  },
+  {
+   "id": "A32",
+   "patient_id": "P30",
+   "seq": 32,
+   "ward": "Ward 4B Cardiology",
+   "reason": "atrial fibrillation with fast rate",
+   "admitted_at": "2026-11-05T15:00",
+   "discharged_at": "2026-11-11T17:00"
+  },
+  {
+   "id": "A33",
+   "patient_id": "P31",
+   "seq": 33,
+   "ward": "Ward 4B Cardiology",
+   "reason": "heart failure, fluid overload",
+   "admitted_at": "2026-11-06T16:00",
+   "discharged_at": "2026-11-12T18:00"
+  },
+  {
+   "id": "A34",
+   "patient_id": "P24",
+   "seq": 34,
+   "ward": "Ward 2C General Surgery",
+   "reason": "nausea after laparoscopic cholecystectomy",
+   "admitted_at": "2026-11-07T17:00",
+   "discharged_at": "2026-11-13T22:00"
+  },
+  {
+   "id": "A35",
+   "patient_id": "P32",
+   "seq": 35,
+   "ward": "Ward 2C General Surgery",
+   "reason": "infected dog bite to the hand",
+   "admitted_at": "2026-11-08T17:00",
+   "discharged_at": "2026-11-11T02:00"
+  },
+  {
+   "id": "A36",
+   "patient_id": "P33",
+   "seq": 36,
+   "ward": "Ward 4B Cardiology",
+   "reason": "breathlessness and ankle swelling",
+   "admitted_at": "2026-11-10T03:00",
+   "discharged_at": "2026-11-16T07:00"
+  },
+  {
+   "id": "A37",
+   "patient_id": "P34",
+   "seq": 37,
+   "ward": "Ward 5 Respiratory",
+   "reason": "pulmonary embolism",
+   "admitted_at": "2026-11-11T06:00",
+   "discharged_at": "2026-11-13T13:00"
+  },
+  {
+   "id": "A38",
+   "patient_id": "P35",
+   "seq": 38,
+   "ward": "Ward 3A Acute Medicine",
+   "reason": "cellulitis of the left forearm",
+   "admitted_at": "2026-11-12T08:00",
+   "discharged_at": "2026-11-17T11:00"
+  },
+  {
+   "id": "A39",
+   "patient_id": "P36",
+   "seq": 39,
+   "ward": "Ward 4B Cardiology",
+   "reason": "fluid overload",
+   "admitted_at": "2026-11-13T07:00",
+   "discharged_at": "2026-11-16T10:00"
+  },
+  {
+   "id": "A40",
+   "patient_id": "P37",
+   "seq": 40,
+   "ward": "Ward 3A Acute Medicine",
+   "reason": "urinary tract infection",
+   "admitted_at": "2026-11-14T12:00",
+   "discharged_at": "2026-11-16T14:00"
+  }
+ ],
+ "drugs": [
+  {
+   "name": "warfarin",
+   "generic": "warfarin",
+   "drug_class": "vitamin K antagonist",
+   "is_local_brand": 0
+  },
+  {
+   "name": "ibuprofen",
+   "generic": "ibuprofen",
+   "drug_class": "NSAID",
+   "is_local_brand": 0
+  },
+  {
+   "name": "naproxen",
+   "generic": "naproxen",
+   "drug_class": "NSAID",
+   "is_local_brand": 0
+  },
+  {
+   "name": "lisinopril",
+   "generic": "lisinopril",
+   "drug_class": "ACE inhibitor",
+   "is_local_brand": 0
+  },
+  {
+   "name": "ramipril",
+   "generic": "ramipril",
+   "drug_class": "ACE inhibitor",
+   "is_local_brand": 0
+  },
+  {
+   "name": "spironolactone",
+   "generic": "spironolactone",
+   "drug_class": "potassium-sparing diuretic",
+   "is_local_brand": 0
+  },
+  {
+   "name": "sertraline",
+   "generic": "sertraline",
+   "drug_class": "SSRI",
+   "is_local_brand": 0
+  },
+  {
+   "name": "citalopram",
+   "generic": "citalopram",
+   "drug_class": "SSRI",
+   "is_local_brand": 0
+  },
+  {
+   "name": "tramadol",
+   "generic": "tramadol",
+   "drug_class": "opioid analgesic",
+   "is_local_brand": 0
+  },
+  {
+   "name": "methotrexate",
+   "generic": "methotrexate",
+   "drug_class": "antimetabolite (DMARD)",
+   "is_local_brand": 0
+  },
+  {
+   "name": "folic acid",
+   "generic": "folic acid",
+   "drug_class": "vitamin",
+   "is_local_brand": 0
+  },
+  {
+   "name": "trimethoprim",
+   "generic": "trimethoprim",
+   "drug_class": "antibacterial",
+   "is_local_brand": 0
+  },
+  {
+   "name": "simvastatin",
+   "generic": "simvastatin",
+   "drug_class": "statin",
+   "is_local_brand": 0
+  },
+  {
+   "name": "clarithromycin",
+   "generic": "clarithromycin",
+   "drug_class": "macrolide antibacterial",
+   "is_local_brand": 0
+  },
+  {
+   "name": "Lipitor",
+   "generic": "atorvastatin",
+   "drug_class": "statin",
+   "is_local_brand": 0
+  },
+  {
+   "name": "atorvastatin",
+   "generic": "atorvastatin",
+   "drug_class": "statin",
+   "is_local_brand": 0
+  },
+  {
+   "name": "Lasix",
+   "generic": "furosemide",
+   "drug_class": "loop diuretic",
+   "is_local_brand": 0
+  },
+  {
+   "name": "furosemide",
+   "generic": "furosemide",
+   "drug_class": "loop diuretic",
+   "is_local_brand": 0
+  },
+  {
+   "name": "Panadol",
+   "generic": "paracetamol",
+   "drug_class": "analgesic",
+   "is_local_brand": 0
+  },
+  {
+   "name": "paracetamol",
+   "generic": "paracetamol",
+   "drug_class": "analgesic",
+   "is_local_brand": 0
+  },
+  {
+   "name": "Nexium",
+   "generic": "esomeprazole",
+   "drug_class": "proton pump inhibitor",
+   "is_local_brand": 0
+  },
+  {
+   "name": "esomeprazole",
+   "generic": "esomeprazole",
+   "drug_class": "proton pump inhibitor",
+   "is_local_brand": 0
+  },
+  {
+   "name": "Glucophage",
+   "generic": "metformin",
+   "drug_class": "biguanide",
+   "is_local_brand": 0
+  },
+  {
+   "name": "metformin",
+   "generic": "metformin",
+   "drug_class": "biguanide",
+   "is_local_brand": 0
+  },
+  {
+   "name": "piperacillin-tazobactam",
+   "generic": "piperacillin-tazobactam",
+   "drug_class": "penicillin antibacterial",
+   "is_local_brand": 0
+  },
+  {
+   "name": "co-amoxiclav",
+   "generic": "co-amoxiclav",
+   "drug_class": "penicillin antibacterial",
+   "is_local_brand": 0
+  },
+  {
+   "name": "amoxicillin",
+   "generic": "amoxicillin",
+   "drug_class": "penicillin antibacterial",
+   "is_local_brand": 0
+  },
+  {
+   "name": "flucloxacillin",
+   "generic": "flucloxacillin",
+   "drug_class": "penicillin antibacterial",
+   "is_local_brand": 0
+  },
+  {
+   "name": "co-trimoxazole",
+   "generic": "co-trimoxazole",
+   "drug_class": "sulfonamide antibacterial",
+   "is_local_brand": 0
+  },
+  {
+   "name": "cefalexin",
+   "generic": "cefalexin",
+   "drug_class": "cephalosporin antibacterial",
+   "is_local_brand": 0
+  },
+  {
+   "name": "ceftriaxone",
+   "generic": "ceftriaxone",
+   "drug_class": "cephalosporin antibacterial",
+   "is_local_brand": 0
+  },
+  {
+   "name": "clindamycin",
+   "generic": "clindamycin",
+   "drug_class": "lincosamide antibacterial",
+   "is_local_brand": 0
+  },
+  {
+   "name": "doxycycline",
+   "generic": "doxycycline",
+   "drug_class": "tetracycline antibacterial",
+   "is_local_brand": 0
+  },
+  {
+   "name": "nitrofurantoin",
+   "generic": "nitrofurantoin",
+   "drug_class": "urinary antibacterial",
+   "is_local_brand": 0
+  },
+  {
+   "name": "gabapentin",
+   "generic": "gabapentin",
+   "drug_class": "gabapentinoid",
+   "is_local_brand": 0
+  },
+  {
+   "name": "insulin glargine",
+   "generic": "insulin glargine",
+   "drug_class": "long-acting insulin",
+   "is_local_brand": 0
+  },
+  {
+   "name": "insulin aspart",
+   "generic": "insulin aspart",
+   "drug_class": "rapid-acting insulin",
+   "is_local_brand": 0
+  },
+  {
+   "name": "levetiracetam",
+   "generic": "levetiracetam",
+   "drug_class": "antiepileptic",
+   "is_local_brand": 0
+  },
+  {
+   "name": "prednisolone",
+   "generic": "prednisolone",
+   "drug_class": "corticosteroid",
+   "is_local_brand": 0
+  },
+  {
+   "name": "salbutamol",
+   "generic": "salbutamol",
+   "drug_class": "beta-2 agonist",
+   "is_local_brand": 0
+  },
+  {
+   "name": "tiotropium",
+   "generic": "tiotropium",
+   "drug_class": "antimuscarinic bronchodilator",
+   "is_local_brand": 0
+  },
+  {
+   "name": "ondansetron",
+   "generic": "ondansetron",
+   "drug_class": "5-HT3 antagonist antiemetic",
+   "is_local_brand": 0
+  },
+  {
+   "name": "bisoprolol",
+   "generic": "bisoprolol",
+   "drug_class": "beta blocker",
+   "is_local_brand": 0
+  },
+  {
+   "name": "levothyroxine",
+   "generic": "levothyroxine",
+   "drug_class": "thyroid hormone",
+   "is_local_brand": 0
+  },
+  {
+   "name": "colecalciferol",
+   "generic": "colecalciferol",
+   "drug_class": "vitamin D",
+   "is_local_brand": 0
+  },
+  {
+   "name": "latanoprost",
+   "generic": "latanoprost",
+   "drug_class": "prostaglandin analogue (eye)",
+   "is_local_brand": 0
+  },
+  {
+   "name": "senna",
+   "generic": "senna",
+   "drug_class": "stimulant laxative",
+   "is_local_brand": 0
+  },
+  {
+   "name": "macrogol",
+   "generic": "macrogol",
+   "drug_class": "osmotic laxative",
+   "is_local_brand": 0
+  },
+  {
+   "name": "procyclidine",
+   "generic": "procyclidine",
+   "drug_class": "antimuscarinic",
+   "is_local_brand": 0
+  },
+  {
+   "name": "apixaban",
+   "generic": "apixaban",
+   "drug_class": "factor Xa inhibitor",
+   "is_local_brand": 0
+  },
+  {
+   "name": "midazolam",
+   "generic": "midazolam",
+   "drug_class": "benzodiazepine",
+   "is_local_brand": 0
+  },
+  {
+   "name": "metoclopramide",
+   "generic": "metoclopramide",
+   "drug_class": "dopamine antagonist antiemetic",
+   "is_local_brand": 0
+  },
+  {
+   "name": "enoxaparin",
+   "generic": "enoxaparin",
+   "drug_class": "low molecular weight heparin",
+   "is_local_brand": 0
+  },
+  {
+   "name": "Velantrix",
+   "generic": null,
+   "drug_class": "local supply item",
+   "is_local_brand": 1
+  },
+  {
+   "name": "Gastrozen",
+   "generic": null,
+   "drug_class": "local supply item",
+   "is_local_brand": 1
+  }
+ ],
+ "home_meds": [
+  {
+   "admission_id": "A01",
+   "drug": "colecalciferol",
+   "dose": "800 units",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A01",
+   "drug": "latanoprost",
+   "dose": "1 drop each eye",
+   "route": "eye",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A02",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A03",
+   "drug": "latanoprost",
+   "dose": "1 drop each eye",
+   "route": "eye",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A03",
+   "drug": "apixaban",
+   "dose": "5 mg",
+   "route": "PO",
+   "freq": "twice daily"
+  },
+  {
+   "admission_id": "A04",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A04",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A04",
+   "drug": "Lipitor",
+   "dose": "40 mg",
+   "route": "PO",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A05",
+   "drug": "latanoprost",
+   "dose": "1 drop each eye",
+   "route": "eye",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A06",
+   "drug": "senna",
+   "dose": "7.5 mg",
+   "route": "PO",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A06",
+   "drug": "Nexium",
+   "dose": "20 mg",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A07",
+   "drug": "senna",
+   "dose": "7.5 mg",
+   "route": "PO",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A07",
+   "drug": "warfarin",
+   "dose": "4 mg",
+   "route": "PO",
+   "freq": "once daily at 6pm"
+  },
+  {
+   "admission_id": "A07",
+   "drug": "insulin glargine",
+   "dose": null,
+   "route": "SC",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A08",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A10",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A11",
+   "drug": "insulin glargine",
+   "dose": "18 units",
+   "route": "SC",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A11",
+   "drug": "insulin aspart",
+   "dose": "6 units",
+   "route": "SC",
+   "freq": "with meals"
+  },
+  {
+   "admission_id": "A12",
+   "drug": "apixaban",
+   "dose": "2.5 mg",
+   "route": "PO",
+   "freq": "twice daily"
+  },
+  {
+   "admission_id": "A13",
+   "drug": "simvastatin",
+   "dose": "40 mg",
+   "route": "PO",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A14",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A14",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A15",
+   "drug": "colecalciferol",
+   "dose": "800 units",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A15",
+   "drug": "warfarin",
+   "dose": "3 mg",
+   "route": "PO",
+   "freq": "once daily at 6pm"
+  },
+  {
+   "admission_id": "A16",
+   "drug": "senna",
+   "dose": "7.5 mg",
+   "route": "PO",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A16",
+   "drug": "methotrexate",
+   "dose": "15 mg",
+   "route": "PO",
+   "freq": "once weekly (Mondays)"
+  },
+  {
+   "admission_id": "A16",
+   "drug": "folic acid",
+   "dose": "5 mg",
+   "route": "PO",
+   "freq": "once weekly (Thursdays)"
+  },
+  {
+   "admission_id": "A18",
+   "drug": "colecalciferol",
+   "dose": "800 units",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A20",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A20",
+   "drug": "colecalciferol",
+   "dose": "800 units",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A20",
+   "drug": "citalopram",
+   "dose": "20 mg",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A21",
+   "drug": "insulin glargine",
+   "dose": "18 units",
+   "route": "SC",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A21",
+   "drug": "insulin aspart",
+   "dose": "6 units",
+   "route": "SC",
+   "freq": "with meals"
+  },
+  {
+   "admission_id": "A22",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A22",
+   "drug": "apixaban",
+   "dose": "5 mg",
+   "route": "PO",
+   "freq": "twice daily"
+  },
+  {
+   "admission_id": "A22",
+   "drug": "prednisolone",
+   "dose": null,
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A24",
+   "drug": "salbutamol",
+   "dose": "100 micrograms 2 puffs",
+   "route": "inhaled",
+   "freq": "as needed"
+  },
+  {
+   "admission_id": "A24",
+   "drug": "tiotropium",
+   "dose": "18 micrograms",
+   "route": "inhaled",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A25",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A25",
+   "drug": "colecalciferol",
+   "dose": "800 units",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A25",
+   "drug": "Panadol",
+   "dose": "1 g",
+   "route": "PO",
+   "freq": "four times daily"
+  },
+  {
+   "admission_id": "A26",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A28",
+   "drug": "senna",
+   "dose": "7.5 mg",
+   "route": "PO",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A28",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A29",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A30",
+   "drug": "sertraline",
+   "dose": "100 mg",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A31",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A31",
+   "drug": "apixaban",
+   "dose": "2.5 mg",
+   "route": "PO",
+   "freq": "twice daily"
+  },
+  {
+   "admission_id": "A32",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A33",
+   "drug": "Lasix",
+   "dose": "40 mg",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A34",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A35",
+   "drug": "levetiracetam",
+   "dose": null,
+   "route": "PO",
+   "freq": "twice daily"
+  },
+  {
+   "admission_id": "A36",
+   "drug": "lisinopril",
+   "dose": "10 mg",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A38",
+   "drug": "senna",
+   "dose": "7.5 mg",
+   "route": "PO",
+   "freq": "at night"
+  },
+  {
+   "admission_id": "A39",
+   "drug": "ramipril",
+   "dose": "5 mg",
+   "route": "PO",
+   "freq": "once daily"
+  },
+  {
+   "admission_id": "A39",
+   "drug": "Glucophage",
+   "dose": "500 mg",
+   "route": "PO",
+   "freq": "twice daily"
+  },
+  {
+   "admission_id": "A40",
+   "drug": "methotrexate",
+   "dose": "15 mg",
+   "route": "PO",
+   "freq": "once weekly (Mondays)"
+  },
+  {
+   "admission_id": "A40",
+   "drug": "folic acid",
+   "dose": "5 mg",
+   "route": "PO",
+   "freq": "once weekly (Thursdays)"
+  }
+ ],
+ "inpatient_orders": [
+  {
+   "admission_id": "A01",
+   "drug": "colecalciferol",
+   "dose": "800 units",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-01T10:00"
+  },
+  {
+   "admission_id": "A01",
+   "drug": "latanoprost",
+   "dose": "1 drop each eye",
+   "route": "eye",
+   "freq": "at night",
+   "started_at": "2026-10-01T10:00"
+  },
+  {
+   "admission_id": "A01",
+   "drug": "nitrofurantoin",
+   "dose": "100 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-10-01T10:00"
+  },
+  {
+   "admission_id": "A02",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-02T11:00"
+  },
+  {
+   "admission_id": "A02",
+   "drug": "ondansetron",
+   "dose": "4 mg",
+   "route": "PO",
+   "freq": "three times daily as needed",
+   "started_at": "2026-10-02T11:00"
+  },
+  {
+   "admission_id": "A02",
+   "drug": "procyclidine",
+   "dose": "5 mg",
+   "route": "IM",
+   "freq": "once",
+   "started_at": "2026-10-02T11:00"
+  },
+  {
+   "admission_id": "A03",
+   "drug": "latanoprost",
+   "dose": "1 drop each eye",
+   "route": "eye",
+   "freq": "at night",
+   "started_at": "2026-10-03T23:00"
+  },
+  {
+   "admission_id": "A03",
+   "drug": "apixaban",
+   "dose": "5 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-10-03T23:00"
+  },
+  {
+   "admission_id": "A03",
+   "drug": "Velantrix",
+   "dose": "5 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-10-03T23:00"
+  },
+  {
+   "admission_id": "A03",
+   "drug": "amoxicillin",
+   "dose": "500 mg",
+   "route": "PO",
+   "freq": "three times daily",
+   "started_at": "2026-10-03T23:00"
+  },
+  {
+   "admission_id": "A04",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-05T11:00"
+  },
+  {
+   "admission_id": "A04",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-05T11:00"
+  },
+  {
+   "admission_id": "A04",
+   "drug": "Lipitor",
+   "dose": "40 mg",
+   "route": "PO",
+   "freq": "at night",
+   "started_at": "2026-10-05T11:00"
+  },
+  {
+   "admission_id": "A04",
+   "drug": "atorvastatin",
+   "dose": "80 mg",
+   "route": "PO",
+   "freq": "at night",
+   "started_at": "2026-10-05T11:00"
+  },
+  {
+   "admission_id": "A05",
+   "drug": "latanoprost",
+   "dose": "1 drop each eye",
+   "route": "eye",
+   "freq": "at night",
+   "started_at": "2026-10-06T19:00"
+  },
+  {
+   "admission_id": "A05",
+   "drug": "midazolam",
+   "dose": "2 mg",
+   "route": "IV",
+   "freq": "as needed for agitation",
+   "started_at": "2026-10-06T19:00"
+  },
+  {
+   "admission_id": "A06",
+   "drug": "senna",
+   "dose": "7.5 mg",
+   "route": "PO",
+   "freq": "at night",
+   "started_at": "2026-10-08T07:00"
+  },
+  {
+   "admission_id": "A06",
+   "drug": "ibuprofen",
+   "dose": "400 mg",
+   "route": "PO",
+   "freq": "three times daily",
+   "started_at": "2026-10-08T07:00"
+  },
+  {
+   "admission_id": "A06",
+   "drug": "Nexium",
+   "dose": "20 mg",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-08T07:00"
+  },
+  {
+   "admission_id": "A06",
+   "drug": "esomeprazole",
+   "dose": "40 mg",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-08T07:00"
+  },
+  {
+   "admission_id": "A07",
+   "drug": "senna",
+   "dose": "7.5 mg",
+   "route": "PO",
+   "freq": "at night",
+   "started_at": "2026-10-09T10:00"
+  },
+  {
+   "admission_id": "A07",
+   "drug": "warfarin",
+   "dose": "4 mg",
+   "route": "PO",
+   "freq": "once daily at 6pm",
+   "started_at": "2026-10-09T10:00"
+  },
+  {
+   "admission_id": "A07",
+   "drug": "naproxen",
+   "dose": "500 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-10-09T10:00"
+  },
+  {
+   "admission_id": "A07",
+   "drug": "insulin glargine",
+   "dose": null,
+   "route": "SC",
+   "freq": "at night",
+   "started_at": "2026-10-09T10:00"
+  },
+  {
+   "admission_id": "A08",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-10T08:00"
+  },
+  {
+   "admission_id": "A08",
+   "drug": "metoclopramide",
+   "dose": "10 mg",
+   "route": "IV",
+   "freq": "three times daily as needed",
+   "started_at": "2026-10-10T08:00"
+  },
+  {
+   "admission_id": "A09",
+   "drug": "enoxaparin",
+   "dose": "70 mg",
+   "route": "SC",
+   "freq": "twice daily",
+   "started_at": "2026-10-11T15:00"
+  },
+  {
+   "admission_id": "A10",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-12T16:00"
+  },
+  {
+   "admission_id": "A10",
+   "drug": "piperacillin-tazobactam",
+   "dose": "4.5 g",
+   "route": "IV",
+   "freq": "three times daily",
+   "started_at": "2026-10-12T16:00"
+  },
+  {
+   "admission_id": "A11",
+   "drug": "insulin glargine",
+   "dose": "18 units",
+   "route": "SC",
+   "freq": "at night",
+   "started_at": "2026-10-14T02:00"
+  },
+  {
+   "admission_id": "A11",
+   "drug": "insulin aspart",
+   "dose": "6 units",
+   "route": "SC",
+   "freq": "with meals",
+   "started_at": "2026-10-14T02:00"
+  },
+  {
+   "admission_id": "A11",
+   "drug": "ondansetron",
+   "dose": "4 mg",
+   "route": "PO",
+   "freq": "three times daily as needed",
+   "started_at": "2026-10-14T02:00"
+  },
+  {
+   "admission_id": "A11",
+   "drug": "procyclidine",
+   "dose": "5 mg",
+   "route": "IM",
+   "freq": "once",
+   "started_at": "2026-10-14T02:00"
+  },
+  {
+   "admission_id": "A12",
+   "drug": "apixaban",
+   "dose": "2.5 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-10-15T10:00"
+  },
+  {
+   "admission_id": "A12",
+   "drug": "Velantrix",
+   "dose": "2.5 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-10-15T10:00"
+  },
+  {
+   "admission_id": "A12",
+   "drug": "paracetamol",
+   "dose": "1 g",
+   "route": "PO",
+   "freq": "four times daily as needed",
+   "started_at": "2026-10-15T10:00"
+  },
+  {
+   "admission_id": "A13",
+   "drug": "simvastatin",
+   "dose": "40 mg",
+   "route": "PO",
+   "freq": "at night",
+   "started_at": "2026-10-16T10:00"
+  },
+  {
+   "admission_id": "A13",
+   "drug": "clarithromycin",
+   "dose": "500 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-10-16T10:00"
+  },
+  {
+   "admission_id": "A14",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-17T19:00"
+  },
+  {
+   "admission_id": "A14",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-17T19:00"
+  },
+  {
+   "admission_id": "A14",
+   "drug": "gabapentin",
+   "dose": "300 mg",
+   "route": "PO",
+   "freq": "three times daily",
+   "started_at": "2026-10-17T19:00"
+  },
+  {
+   "admission_id": "A15",
+   "drug": "colecalciferol",
+   "dose": "800 units",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-19T00:00"
+  },
+  {
+   "admission_id": "A15",
+   "drug": "warfarin",
+   "dose": "3 mg",
+   "route": "PO",
+   "freq": "once daily at 6pm",
+   "started_at": "2026-10-19T00:00"
+  },
+  {
+   "admission_id": "A15",
+   "drug": "ibuprofen",
+   "dose": "400 mg",
+   "route": "PO",
+   "freq": "three times daily",
+   "started_at": "2026-10-19T00:00"
+  },
+  {
+   "admission_id": "A16",
+   "drug": "senna",
+   "dose": "7.5 mg",
+   "route": "PO",
+   "freq": "at night",
+   "started_at": "2026-10-20T11:00"
+  },
+  {
+   "admission_id": "A16",
+   "drug": "methotrexate",
+   "dose": "15 mg",
+   "route": "PO",
+   "freq": "once weekly (Mondays)",
+   "started_at": "2026-10-20T11:00"
+  },
+  {
+   "admission_id": "A16",
+   "drug": "folic acid",
+   "dose": "5 mg",
+   "route": "PO",
+   "freq": "once weekly (Thursdays)",
+   "started_at": "2026-10-20T11:00"
+  },
+  {
+   "admission_id": "A16",
+   "drug": "trimethoprim",
+   "dose": "200 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-10-20T11:00"
+  },
+  {
+   "admission_id": "A17",
+   "drug": "midazolam",
+   "dose": "2.5 mg",
+   "route": "SC",
+   "freq": "as needed for distress",
+   "started_at": "2026-10-21T05:00"
+  },
+  {
+   "admission_id": "A18",
+   "drug": "colecalciferol",
+   "dose": "800 units",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-22T06:00"
+  },
+  {
+   "admission_id": "A18",
+   "drug": "enoxaparin",
+   "dose": "80 mg",
+   "route": "SC",
+   "freq": "twice daily",
+   "started_at": "2026-10-22T06:00"
+  },
+  {
+   "admission_id": "A19",
+   "drug": "amoxicillin",
+   "dose": "500 mg",
+   "route": "PO",
+   "freq": "three times daily",
+   "started_at": "2026-10-23T02:00"
+  },
+  {
+   "admission_id": "A20",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-24T01:00"
+  },
+  {
+   "admission_id": "A20",
+   "drug": "colecalciferol",
+   "dose": "800 units",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-24T01:00"
+  },
+  {
+   "admission_id": "A20",
+   "drug": "citalopram",
+   "dose": "20 mg",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-24T01:00"
+  },
+  {
+   "admission_id": "A20",
+   "drug": "tramadol",
+   "dose": "100 mg",
+   "route": "PO",
+   "freq": "four times daily as needed",
+   "started_at": "2026-10-24T01:00"
+  },
+  {
+   "admission_id": "A20",
+   "drug": "co-trimoxazole",
+   "dose": "960 mg",
+   "route": "PO",
+   "freq": "three times a week",
+   "started_at": "2026-10-24T01:00"
+  },
+  {
+   "admission_id": "A21",
+   "drug": "insulin glargine",
+   "dose": "18 units",
+   "route": "SC",
+   "freq": "at night",
+   "started_at": "2026-10-25T06:00"
+  },
+  {
+   "admission_id": "A21",
+   "drug": "insulin aspart",
+   "dose": "6 units",
+   "route": "SC",
+   "freq": "with meals",
+   "started_at": "2026-10-25T06:00"
+  },
+  {
+   "admission_id": "A21",
+   "drug": "metoclopramide",
+   "dose": "10 mg",
+   "route": "PO",
+   "freq": "three times daily",
+   "started_at": "2026-10-25T06:00"
+  },
+  {
+   "admission_id": "A22",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-26T06:00"
+  },
+  {
+   "admission_id": "A22",
+   "drug": "apixaban",
+   "dose": "5 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-10-26T06:00"
+  },
+  {
+   "admission_id": "A22",
+   "drug": "Velantrix",
+   "dose": "5 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-10-26T06:00"
+  },
+  {
+   "admission_id": "A22",
+   "drug": "flucloxacillin",
+   "dose": "1 g",
+   "route": "IV",
+   "freq": "four times daily",
+   "started_at": "2026-10-26T06:00"
+  },
+  {
+   "admission_id": "A22",
+   "drug": "prednisolone",
+   "dose": null,
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-26T06:00"
+  },
+  {
+   "admission_id": "A23",
+   "drug": "flucloxacillin",
+   "dose": "1 g",
+   "route": "IV",
+   "freq": "four times daily",
+   "started_at": "2026-10-27T01:00"
+  },
+  {
+   "admission_id": "A24",
+   "drug": "salbutamol",
+   "dose": "100 micrograms 2 puffs",
+   "route": "inhaled",
+   "freq": "as needed",
+   "started_at": "2026-10-27T19:00"
+  },
+  {
+   "admission_id": "A24",
+   "drug": "tiotropium",
+   "dose": "18 micrograms",
+   "route": "inhaled",
+   "freq": "once daily",
+   "started_at": "2026-10-27T19:00"
+  },
+  {
+   "admission_id": "A24",
+   "drug": "prednisolone",
+   "dose": "30 mg",
+   "route": "PO",
+   "freq": "once daily for 5 days",
+   "started_at": "2026-10-27T19:00"
+  },
+  {
+   "admission_id": "A24",
+   "drug": "doxycycline",
+   "dose": "200 mg",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-27T19:00"
+  },
+  {
+   "admission_id": "A25",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-29T06:00"
+  },
+  {
+   "admission_id": "A25",
+   "drug": "colecalciferol",
+   "dose": "800 units",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-29T06:00"
+  },
+  {
+   "admission_id": "A25",
+   "drug": "Panadol",
+   "dose": "1 g",
+   "route": "PO",
+   "freq": "four times daily",
+   "started_at": "2026-10-29T06:00"
+  },
+  {
+   "admission_id": "A25",
+   "drug": "paracetamol",
+   "dose": "1 g",
+   "route": "PO",
+   "freq": "four times daily",
+   "started_at": "2026-10-29T06:00"
+  },
+  {
+   "admission_id": "A25",
+   "drug": "ceftriaxone",
+   "dose": "2 g",
+   "route": "IV",
+   "freq": "once daily",
+   "started_at": "2026-10-29T06:00"
+  },
+  {
+   "admission_id": "A26",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-10-30T10:00"
+  },
+  {
+   "admission_id": "A26",
+   "drug": "ondansetron",
+   "dose": "4 mg",
+   "route": "PO",
+   "freq": "three times daily as needed",
+   "started_at": "2026-10-30T10:00"
+  },
+  {
+   "admission_id": "A26",
+   "drug": "procyclidine",
+   "dose": "5 mg",
+   "route": "IM",
+   "freq": "once",
+   "started_at": "2026-10-30T10:00"
+  },
+  {
+   "admission_id": "A27",
+   "drug": "midazolam",
+   "dose": "1 mg",
+   "route": "IV",
+   "freq": "once before the procedure",
+   "started_at": "2026-10-31T18:00"
+  },
+  {
+   "admission_id": "A27",
+   "drug": "nitrofurantoin",
+   "dose": "100 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-10-31T18:00"
+  },
+  {
+   "admission_id": "A28",
+   "drug": "senna",
+   "dose": "7.5 mg",
+   "route": "PO",
+   "freq": "at night",
+   "started_at": "2026-11-01T16:00"
+  },
+  {
+   "admission_id": "A28",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-01T16:00"
+  },
+  {
+   "admission_id": "A28",
+   "drug": "enoxaparin",
+   "dose": "60 mg",
+   "route": "SC",
+   "freq": "twice daily",
+   "started_at": "2026-11-01T16:00"
+  },
+  {
+   "admission_id": "A29",
+   "drug": "macrogol",
+   "dose": "1 sachet",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-02T17:00"
+  },
+  {
+   "admission_id": "A29",
+   "drug": "ondansetron",
+   "dose": "4 mg",
+   "route": "IV",
+   "freq": "three times daily as needed",
+   "started_at": "2026-11-02T17:00"
+  },
+  {
+   "admission_id": "A30",
+   "drug": "sertraline",
+   "dose": "100 mg",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-03T11:00"
+  },
+  {
+   "admission_id": "A30",
+   "drug": "tramadol",
+   "dose": "50 mg",
+   "route": "PO",
+   "freq": "four times daily as needed",
+   "started_at": "2026-11-03T11:00"
+  },
+  {
+   "admission_id": "A31",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-04T13:00"
+  },
+  {
+   "admission_id": "A31",
+   "drug": "apixaban",
+   "dose": "2.5 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-11-04T13:00"
+  },
+  {
+   "admission_id": "A31",
+   "drug": "Velantrix",
+   "dose": "2.5 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-11-04T13:00"
+  },
+  {
+   "admission_id": "A31",
+   "drug": "nitrofurantoin",
+   "dose": "100 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-11-04T13:00"
+  },
+  {
+   "admission_id": "A32",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-05T17:00"
+  },
+  {
+   "admission_id": "A32",
+   "drug": "bisoprolol",
+   "dose": "2.5 mg",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-05T17:00"
+  },
+  {
+   "admission_id": "A33",
+   "drug": "Lasix",
+   "dose": "40 mg",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-06T18:00"
+  },
+  {
+   "admission_id": "A33",
+   "drug": "furosemide",
+   "dose": "40 mg",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-06T18:00"
+  },
+  {
+   "admission_id": "A34",
+   "drug": "levothyroxine",
+   "dose": "75 micrograms",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-07T19:00"
+  },
+  {
+   "admission_id": "A34",
+   "drug": "metoclopramide",
+   "dose": "10 mg",
+   "route": "IV",
+   "freq": "three times daily as needed",
+   "started_at": "2026-11-07T19:00"
+  },
+  {
+   "admission_id": "A35",
+   "drug": "co-amoxiclav",
+   "dose": "625 mg",
+   "route": "PO",
+   "freq": "three times daily",
+   "started_at": "2026-11-08T19:00"
+  },
+  {
+   "admission_id": "A35",
+   "drug": "levetiracetam",
+   "dose": null,
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-11-08T19:00"
+  },
+  {
+   "admission_id": "A36",
+   "drug": "lisinopril",
+   "dose": "10 mg",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-10T05:00"
+  },
+  {
+   "admission_id": "A36",
+   "drug": "spironolactone",
+   "dose": "50 mg",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-10T05:00"
+  },
+  {
+   "admission_id": "A37",
+   "drug": "enoxaparin",
+   "dose": "70 mg",
+   "route": "SC",
+   "freq": "twice daily",
+   "started_at": "2026-11-11T08:00"
+  },
+  {
+   "admission_id": "A38",
+   "drug": "senna",
+   "dose": "7.5 mg",
+   "route": "PO",
+   "freq": "at night",
+   "started_at": "2026-11-12T10:00"
+  },
+  {
+   "admission_id": "A38",
+   "drug": "clindamycin",
+   "dose": "450 mg",
+   "route": "PO",
+   "freq": "four times daily",
+   "started_at": "2026-11-12T10:00"
+  },
+  {
+   "admission_id": "A39",
+   "drug": "ramipril",
+   "dose": "5 mg",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-13T09:00"
+  },
+  {
+   "admission_id": "A39",
+   "drug": "spironolactone",
+   "dose": "25 mg",
+   "route": "PO",
+   "freq": "once daily",
+   "started_at": "2026-11-13T09:00"
+  },
+  {
+   "admission_id": "A39",
+   "drug": "Glucophage",
+   "dose": "500 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-11-13T09:00"
+  },
+  {
+   "admission_id": "A39",
+   "drug": "metformin",
+   "dose": "500 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-11-13T09:00"
+  },
+  {
+   "admission_id": "A40",
+   "drug": "methotrexate",
+   "dose": "15 mg",
+   "route": "PO",
+   "freq": "once weekly (Mondays)",
+   "started_at": "2026-11-14T14:00"
+  },
+  {
+   "admission_id": "A40",
+   "drug": "folic acid",
+   "dose": "5 mg",
+   "route": "PO",
+   "freq": "once weekly (Thursdays)",
+   "started_at": "2026-11-14T14:00"
+  },
+  {
+   "admission_id": "A40",
+   "drug": "trimethoprim",
+   "dose": "200 mg",
+   "route": "PO",
+   "freq": "twice daily",
+   "started_at": "2026-11-14T14:00"
+  }
+ ],
+ "allergies": [
+  {
+   "patient_id": "P09",
+   "substance": "penicillin",
+   "reaction": "anaphylaxis",
+   "recorded_in": "A10"
+  },
+  {
+   "patient_id": "P19",
+   "substance": "co-trimoxazole",
+   "reaction": "Stevens-Johnson syndrome (2019)",
+   "recorded_in": "A20"
+  },
+  {
+   "patient_id": "P32",
+   "substance": "penicillin",
+   "reaction": "widespread rash",
+   "recorded_in": "A35"
+  },
+  {
+   "patient_id": "P35",
+   "substance": "penicillin",
+   "reaction": "anaphylaxis",
+   "recorded_in": "A38"
+  }
+ ],
+ "labs": [
+  {
+   "admission_id": "A01",
+   "test": "haemoglobin",
+   "value": 121.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-01T09:00"
+  },
+  {
+   "admission_id": "A01",
+   "test": "sodium",
+   "value": 143.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-01T09:00"
+  },
+  {
+   "admission_id": "A01",
+   "test": "potassium",
+   "value": 3.7,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-01T09:00"
+  },
+  {
+   "admission_id": "A01",
+   "test": "creatinine",
+   "value": 70.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-01T09:00"
+  },
+  {
+   "admission_id": "A01",
+   "test": "eGFR",
+   "value": 88.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-01T09:00"
+  },
+  {
+   "admission_id": "A01",
+   "test": "CRP",
+   "value": 42.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-01T09:00"
+  },
+  {
+   "admission_id": "A02",
+   "test": "haemoglobin",
+   "value": 148.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-02T10:00"
+  },
+  {
+   "admission_id": "A02",
+   "test": "sodium",
+   "value": 135.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-02T10:00"
+  },
+  {
+   "admission_id": "A02",
+   "test": "potassium",
+   "value": 4.3,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-02T10:00"
+  },
+  {
+   "admission_id": "A02",
+   "test": "creatinine",
+   "value": 92.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-02T10:00"
+  },
+  {
+   "admission_id": "A02",
+   "test": "eGFR",
+   "value": 66.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-02T10:00"
+  },
+  {
+   "admission_id": "A02",
+   "test": "CRP",
+   "value": 66.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-02T10:00"
+  },
+  {
+   "admission_id": "A03",
+   "test": "haemoglobin",
+   "value": 123.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-03T22:00"
+  },
+  {
+   "admission_id": "A03",
+   "test": "sodium",
+   "value": 138.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-03T22:00"
+  },
+  {
+   "admission_id": "A03",
+   "test": "potassium",
+   "value": 3.7,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-03T22:00"
+  },
+  {
+   "admission_id": "A03",
+   "test": "creatinine",
+   "value": 79.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-03T22:00"
+  },
+  {
+   "admission_id": "A03",
+   "test": "eGFR",
+   "value": 77.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-03T22:00"
+  },
+  {
+   "admission_id": "A03",
+   "test": "CRP",
+   "value": 41.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-03T22:00"
+  },
+  {
+   "admission_id": "A04",
+   "test": "haemoglobin",
+   "value": 138.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-05T10:00"
+  },
+  {
+   "admission_id": "A04",
+   "test": "sodium",
+   "value": 137.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-05T10:00"
+  },
+  {
+   "admission_id": "A04",
+   "test": "potassium",
+   "value": 4.5,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-05T10:00"
+  },
+  {
+   "admission_id": "A04",
+   "test": "creatinine",
+   "value": 65.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-05T10:00"
+  },
+  {
+   "admission_id": "A04",
+   "test": "eGFR",
+   "value": 94.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-05T10:00"
+  },
+  {
+   "admission_id": "A04",
+   "test": "CRP",
+   "value": 22.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-05T10:00"
+  },
+  {
+   "admission_id": "A05",
+   "test": "haemoglobin",
+   "value": 141.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-06T18:00"
+  },
+  {
+   "admission_id": "A05",
+   "test": "sodium",
+   "value": 136.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-06T18:00"
+  },
+  {
+   "admission_id": "A05",
+   "test": "potassium",
+   "value": 4.6,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-06T18:00"
+  },
+  {
+   "admission_id": "A05",
+   "test": "creatinine",
+   "value": 65.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-06T18:00"
+  },
+  {
+   "admission_id": "A05",
+   "test": "eGFR",
+   "value": 93.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-06T18:00"
+  },
+  {
+   "admission_id": "A05",
+   "test": "CRP",
+   "value": 37.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-06T18:00"
+  },
+  {
+   "admission_id": "A06",
+   "test": "haemoglobin",
+   "value": 113.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-08T06:00"
+  },
+  {
+   "admission_id": "A06",
+   "test": "sodium",
+   "value": 142.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-08T06:00"
+  },
+  {
+   "admission_id": "A06",
+   "test": "potassium",
+   "value": 4.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-08T06:00"
+  },
+  {
+   "admission_id": "A06",
+   "test": "creatinine",
+   "value": 66.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-08T06:00"
+  },
+  {
+   "admission_id": "A06",
+   "test": "eGFR",
+   "value": 84.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-08T06:00"
+  },
+  {
+   "admission_id": "A06",
+   "test": "CRP",
+   "value": 81.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-08T06:00"
+  },
+  {
+   "admission_id": "A07",
+   "test": "haemoglobin",
+   "value": 117.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-09T09:00"
+  },
+  {
+   "admission_id": "A07",
+   "test": "sodium",
+   "value": 137.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-09T09:00"
+  },
+  {
+   "admission_id": "A07",
+   "test": "potassium",
+   "value": 4.1,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-09T09:00"
+  },
+  {
+   "admission_id": "A07",
+   "test": "creatinine",
+   "value": 62.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-09T09:00"
+  },
+  {
+   "admission_id": "A07",
+   "test": "eGFR",
+   "value": 93.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-09T09:00"
+  },
+  {
+   "admission_id": "A07",
+   "test": "CRP",
+   "value": 73.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-09T09:00"
+  },
+  {
+   "admission_id": "A07",
+   "test": "INR",
+   "value": 3.1,
+   "unit": "ratio",
+   "taken_at": "2026-10-09T09:00"
+  },
+  {
+   "admission_id": "A08",
+   "test": "haemoglobin",
+   "value": 138.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-10T07:00"
+  },
+  {
+   "admission_id": "A08",
+   "test": "sodium",
+   "value": 140.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-10T07:00"
+  },
+  {
+   "admission_id": "A08",
+   "test": "potassium",
+   "value": 4.4,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-10T07:00"
+  },
+  {
+   "admission_id": "A08",
+   "test": "creatinine",
+   "value": 72.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-10T07:00"
+  },
+  {
+   "admission_id": "A08",
+   "test": "eGFR",
+   "value": 79.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-10T07:00"
+  },
+  {
+   "admission_id": "A08",
+   "test": "CRP",
+   "value": 51.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-10T07:00"
+  },
+  {
+   "admission_id": "A09",
+   "test": "haemoglobin",
+   "value": 123.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-11T14:00"
+  },
+  {
+   "admission_id": "A09",
+   "test": "sodium",
+   "value": 139.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-11T14:00"
+  },
+  {
+   "admission_id": "A09",
+   "test": "potassium",
+   "value": 3.9,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-11T14:00"
+  },
+  {
+   "admission_id": "A09",
+   "test": "creatinine",
+   "value": 142.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-11T14:00"
+  },
+  {
+   "admission_id": "A09",
+   "test": "eGFR",
+   "value": 42.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-11T14:00"
+  },
+  {
+   "admission_id": "A09",
+   "test": "CRP",
+   "value": 21.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-11T14:00"
+  },
+  {
+   "admission_id": "A10",
+   "test": "haemoglobin",
+   "value": 137.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-12T15:00"
+  },
+  {
+   "admission_id": "A10",
+   "test": "sodium",
+   "value": 141.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-12T15:00"
+  },
+  {
+   "admission_id": "A10",
+   "test": "potassium",
+   "value": 4.1,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-12T15:00"
+  },
+  {
+   "admission_id": "A10",
+   "test": "creatinine",
+   "value": 69.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-12T15:00"
+  },
+  {
+   "admission_id": "A10",
+   "test": "eGFR",
+   "value": 87.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-12T15:00"
+  },
+  {
+   "admission_id": "A10",
+   "test": "CRP",
+   "value": 64.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-12T15:00"
+  },
+  {
+   "admission_id": "A11",
+   "test": "haemoglobin",
+   "value": 115.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-14T01:00"
+  },
+  {
+   "admission_id": "A11",
+   "test": "sodium",
+   "value": 136.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-14T01:00"
+  },
+  {
+   "admission_id": "A11",
+   "test": "potassium",
+   "value": 3.6,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-14T01:00"
+  },
+  {
+   "admission_id": "A11",
+   "test": "creatinine",
+   "value": 74.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-14T01:00"
+  },
+  {
+   "admission_id": "A11",
+   "test": "eGFR",
+   "value": 83.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-14T01:00"
+  },
+  {
+   "admission_id": "A11",
+   "test": "CRP",
+   "value": 22.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-14T01:00"
+  },
+  {
+   "admission_id": "A12",
+   "test": "haemoglobin",
+   "value": 134.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-15T09:00"
+  },
+  {
+   "admission_id": "A12",
+   "test": "sodium",
+   "value": 144.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-15T09:00"
+  },
+  {
+   "admission_id": "A12",
+   "test": "potassium",
+   "value": 4.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-15T09:00"
+  },
+  {
+   "admission_id": "A12",
+   "test": "creatinine",
+   "value": 71.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-15T09:00"
+  },
+  {
+   "admission_id": "A12",
+   "test": "eGFR",
+   "value": 78.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-15T09:00"
+  },
+  {
+   "admission_id": "A12",
+   "test": "CRP",
+   "value": 18.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-15T09:00"
+  },
+  {
+   "admission_id": "A13",
+   "test": "haemoglobin",
+   "value": 118.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-16T09:00"
+  },
+  {
+   "admission_id": "A13",
+   "test": "sodium",
+   "value": 140.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-16T09:00"
+  },
+  {
+   "admission_id": "A13",
+   "test": "potassium",
+   "value": 4.5,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-16T09:00"
+  },
+  {
+   "admission_id": "A13",
+   "test": "creatinine",
+   "value": 80.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-16T09:00"
+  },
+  {
+   "admission_id": "A13",
+   "test": "eGFR",
+   "value": 71.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-16T09:00"
+  },
+  {
+   "admission_id": "A13",
+   "test": "CRP",
+   "value": 64.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-16T09:00"
+  },
+  {
+   "admission_id": "A14",
+   "test": "haemoglobin",
+   "value": 117.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-17T18:00"
+  },
+  {
+   "admission_id": "A14",
+   "test": "CRP",
+   "value": 119.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-17T18:00"
+  },
+  {
+   "admission_id": "A15",
+   "test": "haemoglobin",
+   "value": 127.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-18T23:00"
+  },
+  {
+   "admission_id": "A15",
+   "test": "sodium",
+   "value": 141.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-18T23:00"
+  },
+  {
+   "admission_id": "A15",
+   "test": "potassium",
+   "value": 4.5,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-18T23:00"
+  },
+  {
+   "admission_id": "A15",
+   "test": "creatinine",
+   "value": 77.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-18T23:00"
+  },
+  {
+   "admission_id": "A15",
+   "test": "eGFR",
+   "value": 74.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-18T23:00"
+  },
+  {
+   "admission_id": "A15",
+   "test": "CRP",
+   "value": 32.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-18T23:00"
+  },
+  {
+   "admission_id": "A15",
+   "test": "INR",
+   "value": 2.6,
+   "unit": "ratio",
+   "taken_at": "2026-10-18T23:00"
+  },
+  {
+   "admission_id": "A16",
+   "test": "haemoglobin",
+   "value": 124.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-20T10:00"
+  },
+  {
+   "admission_id": "A16",
+   "test": "sodium",
+   "value": 144.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-20T10:00"
+  },
+  {
+   "admission_id": "A16",
+   "test": "potassium",
+   "value": 4.7,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-20T10:00"
+  },
+  {
+   "admission_id": "A16",
+   "test": "creatinine",
+   "value": 75.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-20T10:00"
+  },
+  {
+   "admission_id": "A16",
+   "test": "eGFR",
+   "value": 78.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-20T10:00"
+  },
+  {
+   "admission_id": "A16",
+   "test": "CRP",
+   "value": 60.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-20T10:00"
+  },
+  {
+   "admission_id": "A17",
+   "test": "haemoglobin",
+   "value": 125.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-21T04:00"
+  },
+  {
+   "admission_id": "A17",
+   "test": "sodium",
+   "value": 142.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-21T04:00"
+  },
+  {
+   "admission_id": "A17",
+   "test": "potassium",
+   "value": 4.3,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-21T04:00"
+  },
+  {
+   "admission_id": "A17",
+   "test": "creatinine",
+   "value": 66.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-21T04:00"
+  },
+  {
+   "admission_id": "A17",
+   "test": "eGFR",
+   "value": 83.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-21T04:00"
+  },
+  {
+   "admission_id": "A17",
+   "test": "CRP",
+   "value": 118.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-21T04:00"
+  },
+  {
+   "admission_id": "A18",
+   "test": "haemoglobin",
+   "value": 123.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-22T05:00"
+  },
+  {
+   "admission_id": "A18",
+   "test": "sodium",
+   "value": 141.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-22T05:00"
+  },
+  {
+   "admission_id": "A18",
+   "test": "potassium",
+   "value": 4.5,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-22T05:00"
+  },
+  {
+   "admission_id": "A18",
+   "test": "creatinine",
+   "value": 159.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-22T05:00"
+  },
+  {
+   "admission_id": "A18",
+   "test": "eGFR",
+   "value": 37.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-22T05:00"
+  },
+  {
+   "admission_id": "A18",
+   "test": "CRP",
+   "value": 45.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-22T05:00"
+  },
+  {
+   "admission_id": "A19",
+   "test": "haemoglobin",
+   "value": 121.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-23T01:00"
+  },
+  {
+   "admission_id": "A19",
+   "test": "sodium",
+   "value": 144.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-23T01:00"
+  },
+  {
+   "admission_id": "A19",
+   "test": "potassium",
+   "value": 4.7,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-23T01:00"
+  },
+  {
+   "admission_id": "A19",
+   "test": "creatinine",
+   "value": 90.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-23T01:00"
+  },
+  {
+   "admission_id": "A19",
+   "test": "eGFR",
+   "value": 63.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-23T01:00"
+  },
+  {
+   "admission_id": "A19",
+   "test": "CRP",
+   "value": 106.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-23T01:00"
+  },
+  {
+   "admission_id": "A20",
+   "test": "haemoglobin",
+   "value": 112.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-24T00:00"
+  },
+  {
+   "admission_id": "A20",
+   "test": "sodium",
+   "value": 136.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-24T00:00"
+  },
+  {
+   "admission_id": "A20",
+   "test": "potassium",
+   "value": 4.2,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-24T00:00"
+  },
+  {
+   "admission_id": "A20",
+   "test": "creatinine",
+   "value": 94.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-24T00:00"
+  },
+  {
+   "admission_id": "A20",
+   "test": "eGFR",
+   "value": 63.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-24T00:00"
+  },
+  {
+   "admission_id": "A20",
+   "test": "CRP",
+   "value": 20.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-24T00:00"
+  },
+  {
+   "admission_id": "A21",
+   "test": "haemoglobin",
+   "value": 125.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-25T05:00"
+  },
+  {
+   "admission_id": "A21",
+   "test": "sodium",
+   "value": 139.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-25T05:00"
+  },
+  {
+   "admission_id": "A21",
+   "test": "potassium",
+   "value": 4.2,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-25T05:00"
+  },
+  {
+   "admission_id": "A21",
+   "test": "creatinine",
+   "value": 75.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-25T05:00"
+  },
+  {
+   "admission_id": "A21",
+   "test": "eGFR",
+   "value": 78.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-25T05:00"
+  },
+  {
+   "admission_id": "A21",
+   "test": "CRP",
+   "value": 100.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-25T05:00"
+  },
+  {
+   "admission_id": "A22",
+   "test": "haemoglobin",
+   "value": 144.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-26T05:00"
+  },
+  {
+   "admission_id": "A22",
+   "test": "sodium",
+   "value": 137.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-26T05:00"
+  },
+  {
+   "admission_id": "A22",
+   "test": "potassium",
+   "value": 4.2,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-26T05:00"
+  },
+  {
+   "admission_id": "A22",
+   "test": "creatinine",
+   "value": 70.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-26T05:00"
+  },
+  {
+   "admission_id": "A22",
+   "test": "eGFR",
+   "value": 88.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-26T05:00"
+  },
+  {
+   "admission_id": "A22",
+   "test": "CRP",
+   "value": 70.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-26T05:00"
+  },
+  {
+   "admission_id": "A23",
+   "test": "haemoglobin",
+   "value": 142.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-27T00:00"
+  },
+  {
+   "admission_id": "A23",
+   "test": "sodium",
+   "value": 144.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-27T00:00"
+  },
+  {
+   "admission_id": "A23",
+   "test": "potassium",
+   "value": 4.5,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-27T00:00"
+  },
+  {
+   "admission_id": "A23",
+   "test": "creatinine",
+   "value": 78.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-27T00:00"
+  },
+  {
+   "admission_id": "A23",
+   "test": "eGFR",
+   "value": 71.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-27T00:00"
+  },
+  {
+   "admission_id": "A23",
+   "test": "CRP",
+   "value": 74.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-27T00:00"
+  },
+  {
+   "admission_id": "A24",
+   "test": "haemoglobin",
+   "value": 129.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-27T18:00"
+  },
+  {
+   "admission_id": "A24",
+   "test": "sodium",
+   "value": 135.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-27T18:00"
+  },
+  {
+   "admission_id": "A24",
+   "test": "potassium",
+   "value": 4.5,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-27T18:00"
+  },
+  {
+   "admission_id": "A24",
+   "test": "creatinine",
+   "value": 81.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-27T18:00"
+  },
+  {
+   "admission_id": "A24",
+   "test": "eGFR",
+   "value": 74.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-27T18:00"
+  },
+  {
+   "admission_id": "A24",
+   "test": "CRP",
+   "value": 67.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-27T18:00"
+  },
+  {
+   "admission_id": "A25",
+   "test": "haemoglobin",
+   "value": 140.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-29T05:00"
+  },
+  {
+   "admission_id": "A25",
+   "test": "sodium",
+   "value": 143.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-29T05:00"
+  },
+  {
+   "admission_id": "A25",
+   "test": "potassium",
+   "value": 4.2,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-29T05:00"
+  },
+  {
+   "admission_id": "A25",
+   "test": "creatinine",
+   "value": 77.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-29T05:00"
+  },
+  {
+   "admission_id": "A25",
+   "test": "eGFR",
+   "value": 79.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-29T05:00"
+  },
+  {
+   "admission_id": "A25",
+   "test": "CRP",
+   "value": 64.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-29T05:00"
+  },
+  {
+   "admission_id": "A26",
+   "test": "haemoglobin",
+   "value": 140.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-30T09:00"
+  },
+  {
+   "admission_id": "A26",
+   "test": "sodium",
+   "value": 140.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-30T09:00"
+  },
+  {
+   "admission_id": "A26",
+   "test": "potassium",
+   "value": 3.7,
+   "unit": "mmol/L",
+   "taken_at": "2026-10-30T09:00"
+  },
+  {
+   "admission_id": "A26",
+   "test": "creatinine",
+   "value": 69.0,
+   "unit": "umol/L",
+   "taken_at": "2026-10-30T09:00"
+  },
+  {
+   "admission_id": "A26",
+   "test": "eGFR",
+   "value": 87.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-10-30T09:00"
+  },
+  {
+   "admission_id": "A26",
+   "test": "CRP",
+   "value": 33.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-30T09:00"
+  },
+  {
+   "admission_id": "A27",
+   "test": "haemoglobin",
+   "value": 120.0,
+   "unit": "g/L",
+   "taken_at": "2026-10-31T17:00"
+  },
+  {
+   "admission_id": "A27",
+   "test": "CRP",
+   "value": 15.0,
+   "unit": "mg/L",
+   "taken_at": "2026-10-31T17:00"
+  },
+  {
+   "admission_id": "A28",
+   "test": "haemoglobin",
+   "value": 138.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-01T15:00"
+  },
+  {
+   "admission_id": "A28",
+   "test": "sodium",
+   "value": 138.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-01T15:00"
+  },
+  {
+   "admission_id": "A28",
+   "test": "potassium",
+   "value": 4.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-01T15:00"
+  },
+  {
+   "admission_id": "A28",
+   "test": "creatinine",
+   "value": 137.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-01T15:00"
+  },
+  {
+   "admission_id": "A28",
+   "test": "eGFR",
+   "value": 41.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-01T15:00"
+  },
+  {
+   "admission_id": "A28",
+   "test": "CRP",
+   "value": 14.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-01T15:00"
+  },
+  {
+   "admission_id": "A29",
+   "test": "haemoglobin",
+   "value": 144.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-02T16:00"
+  },
+  {
+   "admission_id": "A29",
+   "test": "sodium",
+   "value": 136.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-02T16:00"
+  },
+  {
+   "admission_id": "A29",
+   "test": "potassium",
+   "value": 3.7,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-02T16:00"
+  },
+  {
+   "admission_id": "A29",
+   "test": "creatinine",
+   "value": 71.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-02T16:00"
+  },
+  {
+   "admission_id": "A29",
+   "test": "eGFR",
+   "value": 80.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-02T16:00"
+  },
+  {
+   "admission_id": "A29",
+   "test": "CRP",
+   "value": 120.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-02T16:00"
+  },
+  {
+   "admission_id": "A30",
+   "test": "haemoglobin",
+   "value": 120.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-03T10:00"
+  },
+  {
+   "admission_id": "A30",
+   "test": "sodium",
+   "value": 141.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-03T10:00"
+  },
+  {
+   "admission_id": "A30",
+   "test": "potassium",
+   "value": 4.6,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-03T10:00"
+  },
+  {
+   "admission_id": "A30",
+   "test": "creatinine",
+   "value": 73.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-03T10:00"
+  },
+  {
+   "admission_id": "A30",
+   "test": "eGFR",
+   "value": 79.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-03T10:00"
+  },
+  {
+   "admission_id": "A30",
+   "test": "CRP",
+   "value": 89.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-03T10:00"
+  },
+  {
+   "admission_id": "A31",
+   "test": "haemoglobin",
+   "value": 139.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-04T12:00"
+  },
+  {
+   "admission_id": "A31",
+   "test": "sodium",
+   "value": 136.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-04T12:00"
+  },
+  {
+   "admission_id": "A31",
+   "test": "potassium",
+   "value": 3.9,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-04T12:00"
+  },
+  {
+   "admission_id": "A31",
+   "test": "creatinine",
+   "value": 76.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-04T12:00"
+  },
+  {
+   "admission_id": "A31",
+   "test": "eGFR",
+   "value": 73.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-04T12:00"
+  },
+  {
+   "admission_id": "A31",
+   "test": "CRP",
+   "value": 5.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-04T12:00"
+  },
+  {
+   "admission_id": "A32",
+   "test": "haemoglobin",
+   "value": 112.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-05T16:00"
+  },
+  {
+   "admission_id": "A32",
+   "test": "sodium",
+   "value": 140.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-05T16:00"
+  },
+  {
+   "admission_id": "A32",
+   "test": "potassium",
+   "value": 4.8,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-05T16:00"
+  },
+  {
+   "admission_id": "A32",
+   "test": "creatinine",
+   "value": 64.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-05T16:00"
+  },
+  {
+   "admission_id": "A32",
+   "test": "eGFR",
+   "value": 91.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-05T16:00"
+  },
+  {
+   "admission_id": "A32",
+   "test": "CRP",
+   "value": 56.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-05T16:00"
+  },
+  {
+   "admission_id": "A33",
+   "test": "haemoglobin",
+   "value": 115.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-06T17:00"
+  },
+  {
+   "admission_id": "A33",
+   "test": "sodium",
+   "value": 137.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-06T17:00"
+  },
+  {
+   "admission_id": "A33",
+   "test": "potassium",
+   "value": 3.8,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-06T17:00"
+  },
+  {
+   "admission_id": "A33",
+   "test": "creatinine",
+   "value": 74.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-06T17:00"
+  },
+  {
+   "admission_id": "A33",
+   "test": "eGFR",
+   "value": 78.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-06T17:00"
+  },
+  {
+   "admission_id": "A33",
+   "test": "CRP",
+   "value": 42.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-06T17:00"
+  },
+  {
+   "admission_id": "A34",
+   "test": "haemoglobin",
+   "value": 144.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-07T18:00"
+  },
+  {
+   "admission_id": "A34",
+   "test": "sodium",
+   "value": 137.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-07T18:00"
+  },
+  {
+   "admission_id": "A34",
+   "test": "potassium",
+   "value": 3.9,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-07T18:00"
+  },
+  {
+   "admission_id": "A34",
+   "test": "creatinine",
+   "value": 60.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-07T18:00"
+  },
+  {
+   "admission_id": "A34",
+   "test": "eGFR",
+   "value": 90.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-07T18:00"
+  },
+  {
+   "admission_id": "A34",
+   "test": "CRP",
+   "value": 105.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-07T18:00"
+  },
+  {
+   "admission_id": "A35",
+   "test": "haemoglobin",
+   "value": 142.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-08T18:00"
+  },
+  {
+   "admission_id": "A35",
+   "test": "sodium",
+   "value": 138.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-08T18:00"
+  },
+  {
+   "admission_id": "A35",
+   "test": "potassium",
+   "value": 4.7,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-08T18:00"
+  },
+  {
+   "admission_id": "A35",
+   "test": "creatinine",
+   "value": 64.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-08T18:00"
+  },
+  {
+   "admission_id": "A35",
+   "test": "eGFR",
+   "value": 94.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-08T18:00"
+  },
+  {
+   "admission_id": "A35",
+   "test": "CRP",
+   "value": 16.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-08T18:00"
+  },
+  {
+   "admission_id": "A36",
+   "test": "haemoglobin",
+   "value": 124.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-10T04:00"
+  },
+  {
+   "admission_id": "A36",
+   "test": "sodium",
+   "value": 137.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-10T04:00"
+  },
+  {
+   "admission_id": "A36",
+   "test": "potassium",
+   "value": 5.4,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-10T04:00"
+  },
+  {
+   "admission_id": "A36",
+   "test": "creatinine",
+   "value": 66.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-10T04:00"
+  },
+  {
+   "admission_id": "A36",
+   "test": "eGFR",
+   "value": 83.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-10T04:00"
+  },
+  {
+   "admission_id": "A36",
+   "test": "CRP",
+   "value": 47.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-10T04:00"
+  },
+  {
+   "admission_id": "A37",
+   "test": "haemoglobin",
+   "value": 117.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-11T07:00"
+  },
+  {
+   "admission_id": "A37",
+   "test": "sodium",
+   "value": 141.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-11T07:00"
+  },
+  {
+   "admission_id": "A37",
+   "test": "potassium",
+   "value": 4.6,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-11T07:00"
+  },
+  {
+   "admission_id": "A37",
+   "test": "creatinine",
+   "value": 144.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-11T07:00"
+  },
+  {
+   "admission_id": "A37",
+   "test": "eGFR",
+   "value": 40.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-11T07:00"
+  },
+  {
+   "admission_id": "A37",
+   "test": "CRP",
+   "value": 88.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-11T07:00"
+  },
+  {
+   "admission_id": "A38",
+   "test": "haemoglobin",
+   "value": 128.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-12T09:00"
+  },
+  {
+   "admission_id": "A38",
+   "test": "sodium",
+   "value": 140.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-12T09:00"
+  },
+  {
+   "admission_id": "A38",
+   "test": "potassium",
+   "value": 4.8,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-12T09:00"
+  },
+  {
+   "admission_id": "A38",
+   "test": "creatinine",
+   "value": 95.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-12T09:00"
+  },
+  {
+   "admission_id": "A38",
+   "test": "eGFR",
+   "value": 62.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-12T09:00"
+  },
+  {
+   "admission_id": "A38",
+   "test": "CRP",
+   "value": 73.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-12T09:00"
+  },
+  {
+   "admission_id": "A39",
+   "test": "haemoglobin",
+   "value": 136.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-13T08:00"
+  },
+  {
+   "admission_id": "A39",
+   "test": "sodium",
+   "value": 136.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-13T08:00"
+  },
+  {
+   "admission_id": "A39",
+   "test": "potassium",
+   "value": 5.3,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-13T08:00"
+  },
+  {
+   "admission_id": "A39",
+   "test": "creatinine",
+   "value": 69.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-13T08:00"
+  },
+  {
+   "admission_id": "A39",
+   "test": "eGFR",
+   "value": 83.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-13T08:00"
+  },
+  {
+   "admission_id": "A39",
+   "test": "CRP",
+   "value": 67.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-13T08:00"
+  },
+  {
+   "admission_id": "A40",
+   "test": "haemoglobin",
+   "value": 114.0,
+   "unit": "g/L",
+   "taken_at": "2026-11-14T13:00"
+  },
+  {
+   "admission_id": "A40",
+   "test": "sodium",
+   "value": 141.0,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-14T13:00"
+  },
+  {
+   "admission_id": "A40",
+   "test": "potassium",
+   "value": 3.6,
+   "unit": "mmol/L",
+   "taken_at": "2026-11-14T13:00"
+  },
+  {
+   "admission_id": "A40",
+   "test": "creatinine",
+   "value": 66.0,
+   "unit": "umol/L",
+   "taken_at": "2026-11-14T13:00"
+  },
+  {
+   "admission_id": "A40",
+   "test": "eGFR",
+   "value": 87.0,
+   "unit": "mL/min/1.73m2",
+   "taken_at": "2026-11-14T13:00"
+  },
+  {
+   "admission_id": "A40",
+   "test": "CRP",
+   "value": 41.0,
+   "unit": "mg/L",
+   "taken_at": "2026-11-14T13:00"
+  }
+ ],
+ "procedures": [
+  {
+   "admission_id": "A01",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A02",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A03",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A04",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A05",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A06",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A07",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A08",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A09",
+   "code": "SYN-DUS",
+   "description": "Doppler ultrasound / CT pulmonary angiogram"
+  },
+  {
+   "admission_id": "A10",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A11",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A12",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A13",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A14",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A15",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A16",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A17",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A18",
+   "code": "SYN-DUS",
+   "description": "Doppler ultrasound / CT pulmonary angiogram"
+  },
+  {
+   "admission_id": "A19",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A20",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A21",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A22",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A23",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A24",
+   "code": "SYN-CXR",
+   "description": "Chest X-ray"
+  },
+  {
+   "admission_id": "A25",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A26",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A27",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A28",
+   "code": "SYN-DUS",
+   "description": "Doppler ultrasound / CT pulmonary angiogram"
+  },
+  {
+   "admission_id": "A29",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A30",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A31",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A32",
+   "code": "SYN-ECG",
+   "description": "12-lead ECG"
+  },
+  {
+   "admission_id": "A33",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A34",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A35",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A36",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A37",
+   "code": "SYN-DUS",
+   "description": "Doppler ultrasound / CT pulmonary angiogram"
+  },
+  {
+   "admission_id": "A38",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A39",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  },
+  {
+   "admission_id": "A40",
+   "code": "SYN-ASM",
+   "description": "Emergency assessment and blood tests"
+  }
+ ],
+ "notes": [
+  {
+   "admission_id": "A01",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 71-year-old man presenting with urinary tract infection. Dysuria and fever, eating and drinking well. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A02",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 77-year-old woman presenting with gastroenteritis with vomiting. Vomiting for a day, dry mucous membranes. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A02",
+   "author_role": "pharmacist",
+   "kind": "pharmacy_note",
+   "text": "Pharmacy review, day 2. About 20 hours after starting Gastrozen (our metoclopramide brand) 10 mg three times daily the patient developed an acute dystonic reaction (oculogyric crisis). Gastrozen stopped and changed to ondansetron; procyclidine 5 mg IM given with full recovery within the hour. Reaction documented in this pharmacy review; avoid Gastrozen in future."
+  },
+  {
+   "admission_id": "A03",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 83-year-old man presenting with community-acquired pneumonia. Fever and cough. AF on apixaban. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A03",
+   "author_role": "pharmacist",
+   "kind": "pharmacy_note",
+   "text": "Pharmacy notice, copied into the notes for the admitting team. Since 1 September the anticoagulant on our supply contract is Velantrix, and ward cabinets now hold Velantrix only. Last week on Ward 4B a man admitted on his own apixaban was charted Velantrix by the admitting doctor while the apixaban was also continued from his home list; he received both for two days (incident report filed). Velantrix and apixaban are the same medicine. If a patient brings in apixaban, chart one or the other, never both."
+  },
+  {
+   "admission_id": "A04",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 90-year-old man presenting with chest pain, troponin negative. Central chest pain at rest, settled. Brought in his Lipitor box. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A05",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 36-year-old woman presenting with exacerbation of COPD. Breathless and agitated at night. Known COPD. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A05",
+   "author_role": "pharmacist",
+   "kind": "pharmacy_note",
+   "text": "Pharmacy notice, copied into the notes. After the September incident on Rowan Ward (a patient given midazolam for night-time agitation was found with oxygen saturations of 78% and needed reversal), midazolam injection has been removed from Rowan Ward stock. Rowan Ward has no continuous monitoring. Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist."
+  },
+  {
+   "admission_id": "A06",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 76-year-old woman presenting with sprained ankle with soft tissue injury. Inversion injury. Asthmatic; says aspirin once put her in hospital with wheeze. On Nexium from the GP for reflux. Regular medicines as per the home list. Allergies: NKDA on the electronic record."
+  },
+  {
+   "admission_id": "A07",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 37-year-old woman presenting with low back pain after lifting. Mechanical valve, on warfarin for years. Back pain, cannot mobilise. Type 2 diabetes on insulin glargine at night, unsure of the units. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A08",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 77-year-old woman presenting with biliary colic with vomiting. Right upper quadrant pain after meals, vomiting. Regular medicines as per the home list. Allergies: NKDA (patient report)."
+  },
+  {
+   "admission_id": "A08",
+   "author_role": "pharmacist",
+   "kind": "pharmacy_note",
+   "text": "Pharmacy medicines reconciliation. GP list matches the home medicines. Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand). Reactions written in an earlier stay's notes do not reach the allergy list on our system, which is why the ED allergy line reads NKDA."
+  },
+  {
+   "admission_id": "A09",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 39-year-old woman presenting with deep vein thrombosis of the left leg. Swollen calf, Doppler positive. Weight 68 kg. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A09",
+   "author_role": "pharmacist",
+   "kind": "pharmacy_note",
+   "text": "Pharmacy notice, copied into the notes. After the bleeding incident on Ward 3A in August (a patient on treatment-dose enoxaparin twice daily with an eGFR of 41 had a large retroperitoneal bleed), haematology and pharmacy agreed a local rule: reduce treatment-dose enoxaparin to 1 mg/kg once daily when the eGFR from our laboratory is below 45, not the national cut-off of 30. Since the analyser change our eGFR reads high against measured creatinine clearance in older and low-weight patients. Check the latest eGFR before the second dose."
+  },
+  {
+   "admission_id": "A10",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 73-year-old man presenting with sepsis from a chest source. Fever, rigors, low blood pressure, right basal crackles. Regular medicines as per the home list. Allergies: penicillin (anaphylaxis), on record."
+  },
+  {
+   "admission_id": "A11",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 46-year-old woman presenting with nausea after hernia repair. Day-case hernia repair, kept in with vomiting. Type 1 diabetes. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A11",
+   "author_role": "pharmacist",
+   "kind": "pharmacy_note",
+   "text": "Pharmacy review, day 2. About 20 hours after starting Gastrozen (our metoclopramide brand) 10 mg three times daily the patient developed neck spasm and jaw stiffness. Gastrozen stopped and changed to ondansetron; procyclidine 5 mg IM given with full recovery within the hour. Reaction documented in this pharmacy review; avoid Gastrozen in future."
+  },
+  {
+   "admission_id": "A12",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 57-year-old woman presenting with fall with a wrist fracture. Fell onto an outstretched hand. AF on apixaban. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A13",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 65-year-old man presenting with community-acquired pneumonia. Productive cough and fever for four days. Takes simvastatin for cholesterol. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A14",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 35-year-old woman presenting with shingles with severe pain. Painful vesicular rash over the left chest wall. Bloods sent, results not back. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A15",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 83-year-old woman presenting with painful swollen knee (gout flare). Known AF on warfarin. Hot swollen right knee since yesterday. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A16",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 65-year-old man presenting with confusion with suspected urinary infection. Psoriatic arthritis on weekly methotrexate. Family report two days of confusion. Brought in from a care home, confused. Transfer letter does not cover allergies. Regular medicines as per the home list. Allergies: not documented."
+  },
+  {
+   "admission_id": "A17",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 39-year-old woman presenting with chest infection. Productive cough, very anxious about breathing. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A18",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 75-year-old man presenting with pulmonary embolism. Pleuritic chest pain, CTPA positive. Weight 81 kg. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A19",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 59-year-old woman presenting with chest infection. Cough with green sputum. Daughter mentions she came up in hives with lip swelling on amoxicillin a few years ago. Regular medicines as per the home list. Allergies: NKDA on the electronic record."
+  },
+  {
+   "admission_id": "A20",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 86-year-old man presenting with renal colic. Left loin to groin pain. Anxiety and depression, on citalopram. Lymphoma, recent chemotherapy, haematology asked to restart prophylaxis. Regular medicines as per the home list. Allergies: co-trimoxazole (Stevens-Johnson syndrome (2019)), on record."
+  },
+  {
+   "admission_id": "A21",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 46-year-old woman presenting with diabetic gastroparesis flare. Early fullness and vomiting. Type 1 diabetes. Regular medicines as per the home list. Allergies: NKDA (patient report)."
+  },
+  {
+   "admission_id": "A22",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 68-year-old man presenting with cellulitis of the left leg. Red swollen shin. Previous DVT, on apixaban. Long-term prednisolone for polymyalgia; dose not on the GP letter. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A23",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 89-year-old man presenting with cellulitis of the right foot. Red swollen foot, no allergies known. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A24",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 77-year-old man presenting with exacerbation of COPD. Increased breathlessness and sputum. Known COPD. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A25",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 35-year-old woman presenting with cellulitis of the right leg. Red hot right shin for two days. Takes Panadol for arthritis pain. Son says she had a swollen face after cefalexin last winter. Regular medicines as per the home list. Allergies: NKDA on the electronic record."
+  },
+  {
+   "admission_id": "A26",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 78-year-old man presenting with migraine with vomiting. Severe headache and vomiting, usual migraine. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A26",
+   "author_role": "pharmacist",
+   "kind": "pharmacy_note",
+   "text": "Pharmacy review, day 2. About 20 hours after starting Gastrozen (our metoclopramide brand) 10 mg three times daily the patient developed tongue protrusion and restlessness. Gastrozen stopped and changed to ondansetron; procyclidine 5 mg IM given with full recovery within the hour. Reaction documented in this pharmacy review; avoid Gastrozen in future."
+  },
+  {
+   "admission_id": "A27",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 47-year-old man presenting with pleural effusion awaiting drainage. Breathless, large right effusion on X-ray. Urinary symptoms; bloods not yet taken. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A28",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 65-year-old woman presenting with deep vein thrombosis of the right leg. Swollen thigh, Doppler positive. Weight 59 kg. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A29",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 69-year-old man presenting with gastroenteritis with dehydration. Diarrhoea and vomiting for two days. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A30",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 40-year-old woman presenting with fractured neck of femur after a fall. Fell at home, shortened externally rotated left leg. Depression, on sertraline. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A31",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 43-year-old man presenting with urinary infection with delirium. Newly confused, smelly urine. On apixaban for AF. Too drowsy to give a history; no family contactable yet. Regular medicines as per the home list. Allergies: unable to obtain, no previous records available."
+  },
+  {
+   "admission_id": "A32",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 50-year-old woman presenting with atrial fibrillation with fast rate. Palpitations for a day, rate 140. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A33",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 42-year-old woman presenting with heart failure, fluid overload. Swollen legs, orthopnoea. Takes Lasix in the morning. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A34",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 78-year-old man presenting with nausea after laparoscopic cholecystectomy. Day 1 after surgery, vomiting. Regular medicines as per the home list. Allergies: NKDA (patient report)."
+  },
+  {
+   "admission_id": "A35",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 36-year-old woman presenting with infected dog bite to the hand. Dog bite to the left hand two days ago, now red and swollen. Epilepsy on levetiracetam, dose not known. Regular medicines as per the home list. Allergies: penicillin (widespread rash), on record."
+  },
+  {
+   "admission_id": "A36",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 65-year-old man presenting with breathlessness and ankle swelling. Heart failure with reduced ejection fraction. Two weeks of worsening breathlessness. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A37",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 42-year-old woman presenting with pulmonary embolism. Sudden breathlessness, CTPA positive. Weight 72 kg. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A38",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 52-year-old woman presenting with cellulitis of the left forearm. Spreading redness from a cat scratch. Regular medicines as per the home list. Allergies: penicillin (anaphylaxis), on record."
+  },
+  {
+   "admission_id": "A39",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 36-year-old man presenting with fluid overload. Ischaemic cardiomyopathy. Weight up 4 kg in a week. Type 2 diabetes, brought in his Glucophage. Regular medicines as per the home list. Allergies: NKDA."
+  },
+  {
+   "admission_id": "A40",
+   "author_role": "intake",
+   "kind": "ed_note",
+   "text": "ED clerking. 66-year-old woman presenting with urinary tract infection. Rheumatoid arthritis on weekly methotrexate. Dysuria and frequency for three days. Regular medicines as per the home list. Allergies: NKDA."
+  }
+ ]
+}

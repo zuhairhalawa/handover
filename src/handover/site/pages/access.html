@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handover access</title>
+<style>
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-big-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-big-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --night: oklch(0.255 0.105 268);
+  --night-deep: oklch(0.215 0.095 268);
+  --paper: oklch(0.965 0.012 262);
+  --mist: oklch(0.83 0.045 266);
+  --dusk: oklch(0.60 0.095 266);
+  --dusk-text: oklch(0.74 0.065 266);
+  --lamp: oklch(0.86 0.135 82);
+  --lamp-deep: oklch(0.30 0.07 70);
+  --lamp-lift: oklch(0.91 0.12 84);
+  --rule: color-mix(in oklch, var(--dusk) 46%, transparent);
+  --display: "Radio Canada Big", "Radio Canada", sans-serif;
+  --text: "Radio Canada", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --gutter: clamp(20px, 3.4vw, 48px);
+  --gap: clamp(24px, 3.4vw, 60px);
+  --out: cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--night-deep);color-scheme:dark;scrollbar-color:var(--dusk) var(--night-deep)}
+body{margin:0;min-height:100vh;color:var(--paper);font:400 17px/1.5 var(--text);
+  background:linear-gradient(180deg,var(--night-deep),var(--night) 620px);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--lamp);color:var(--lamp-deep)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:0.28em;text-decoration-color:var(--dusk)}
+a:hover{text-decoration-color:var(--lamp)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
+code{font:400 13.5px/1.5 var(--mono);letter-spacing:0;color:inherit;overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.page{max-width:1440px;margin:0 auto;padding:clamp(16px,3vh,26px) var(--gutter) clamp(12px,2.2vh,20px);display:flex;flex-direction:column;min-height:100vh;--rail:168px}
+
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap}
+.id{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.mark{font:700 21px/1 var(--display);letter-spacing:-0.01em;text-decoration:none}
+.id small{font-size:13px;color:var(--mist)}
+.bar nav{display:flex;gap:4px clamp(16px,2.2vw,32px);flex-wrap:wrap;font-size:15px;color:var(--mist)}
+.bar nav a{text-decoration:none;padding:6px 0}
+.bar nav a:hover,.bar nav a[aria-current]{color:var(--paper)}
+.bar nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--paper);text-underline-offset:7px}
+
+/* -- top ------------------------------------------------------------------------------------ */
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,84px);align-items:start;margin-top:clamp(18px,4.4vh,44px)}
+h1{margin:0;padding-top:18px;font:600 3.25rem/1.04 var(--display);letter-spacing:-0.022em;text-wrap:balance;max-width:18ch}
+.lede{margin:18px 0 0;color:var(--mist);max-width:50ch;text-wrap:pretty}
+.lede b{color:var(--paper);font-weight:500}
+/* the two queries the page opens on: one refused, one answered */
+.ask{min-width:0}
+.where{margin:0 0 10px;font-size:13.5px;color:var(--dusk-text)}
+.qa{margin:0}
+.qa div{padding:12px 0 13px;border-top:1px solid var(--rule)}
+.qa div:last-child{border-bottom:1px solid var(--rule)}
+.qa dt code{font-size:16px;color:var(--paper)}
+.qa dd{margin:5px 0 0;font-size:15.5px;line-height:1.45;color:var(--mist);display:flex;gap:10px;align-items:baseline}
+.qa dd svg{flex:none;width:9px;height:15px;overflow:visible;align-self:flex-start;margin-top:4px}
+.qa dd code{display:block;margin-top:1px}
+.qa .no dd b{color:var(--paper);font-weight:600}
+.qa dd b{font-weight:500;color:var(--mist)}
+.qa dd code{color:var(--mist)}
+
+/* -- the drawing: four agents, five stores, and the lines between them -------------------------- */
+.board{margin-top:clamp(30px,6vh,60px)}
+.board h2{margin:0 0 4px}
+.board .sub{margin:0 0 18px;color:var(--mist);max-width:64ch;text-wrap:pretty}
+.board svg{display:block;overflow:visible;width:100%;height:auto}
+.board text{font-family:var(--text);font-variant-numeric:tabular-nums}
+.who{fill:var(--paper);font-family:var(--display);font-size:17px;font-weight:600;text-anchor:end}
+.store{fill:var(--mist);font-size:15.5px}
+.store.own{fill:var(--paper)}
+.ln{fill:none;stroke:var(--paper);stroke-width:1;stroke-opacity:.5;stroke-linecap:round}
+.ln.rw{stroke-width:2.2;stroke-opacity:1}
+.ln.lesson{stroke:var(--lamp);stroke-opacity:.9;stroke-dasharray:9 4}
+.end{fill:var(--paper)}
+.ln.no{stroke:var(--paper);stroke-opacity:1;stroke-width:2;stroke-dasharray:1 6}
+.ln.ghost{stroke:var(--paper);stroke-opacity:.3;stroke-width:1;stroke-dasharray:1 7}
+.stop{stroke:var(--paper);stroke-width:3;stroke-linecap:round}
+.stoplab{fill:var(--paper);font-size:13.5px;font-weight:500;paint-order:stroke;stroke:var(--night);stroke-width:7px;stroke-linejoin:round}
+.colhead{fill:var(--dusk-text);font-size:13.5px}
+.ln.fade{stroke-opacity:.12}
+.who{cursor:default}
+.under{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--mist)}
+.key{margin:0;padding:0;list-style:none;display:flex;gap:6px 26px;flex-wrap:wrap}
+.key li{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.key svg{width:34px;height:14px;display:block;overflow:visible;flex:none}
+.note{margin:8px 0 0;font-size:13px;color:var(--dusk-text);max-width:110ch;text-wrap:pretty}
+
+/* -- the reading sections ----------------------------------------------------------------------- */
+.read{margin-top:clamp(44px,8vh,80px)}
+.part{display:grid;grid-template-columns:var(--rail) minmax(0,29rem) minmax(0,1fr);column-gap:clamp(24px,3.4vw,60px);padding-bottom:clamp(44px,7vh,72px)}
+.say{grid-column:2;padding-left:6px}
+.proof{grid-column:3;min-width:0}
+.wide{grid-column:2 / 4;padding-left:6px}
+h2{margin:0 0 10px;font:600 1.5rem/1.2 var(--display);letter-spacing:-0.012em;text-wrap:balance}
+.say p{margin:0 0 12px;color:var(--mist);max-width:46ch;text-wrap:pretty}
+.say p:last-child{margin-bottom:0}
+.say p b{color:var(--paper);font-weight:500}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);column-gap:10px;padding:0 0 15px}
+.steps li + li{padding-top:14px;border-top:1px solid var(--rule)}
+.steps .n{font:600 15px/1.5 var(--display);color:var(--dusk-text)}
+.steps p{margin:0;font-size:15.5px;line-height:1.45}
+.steps .s > p + p{margin-top:5px}
+.steps .q{color:var(--mist)}
+.steps .hot .s > p:first-child{font-weight:500}
+.cmp{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:9px 20px 10px 0;border-top:1px solid var(--rule)}
+.cmp thead th{border-top:0;padding-top:0;font:600 16px/1.3 var(--display);color:var(--paper)}
+.cmp tbody th{font-weight:400;color:var(--mist);width:32%}
+.cmp td{width:17%}
+.cmp td:last-child,.cmp th:last-child{padding-right:0}
+.cmp .no{color:var(--dusk-text)}
+.cmp .band th{padding-top:22px;border-top:0;font:600 16px/1.3 var(--display);color:var(--paper)}
+.cmp caption{caption-side:bottom;text-align:left;padding-top:12px;font-size:13.5px;color:var(--dusk-text);text-wrap:pretty}
+.io{margin:0;display:grid;grid-template-columns:fit-content(15rem) minmax(0,1fr);gap:9px 24px;font-size:15.5px;line-height:1.45}
+.io dt{color:var(--mist)}
+.io dd{margin:0;min-width:0;overflow-wrap:break-word}
+.facts{margin:0;display:grid;grid-template-columns:minmax(9.5rem,max-content) minmax(0,1fr);column-gap:28px;row-gap:9px;font-size:15.5px;line-height:1.45}
+.facts dt{color:var(--mist)}
+.facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.limits{margin:14px 0 0;padding:0;list-style:none;max-width:76ch}
+.limits li{padding:0 0 13px;color:var(--mist);font-size:15.5px;line-height:1.5;text-wrap:pretty}
+.limits li + li{padding-top:12px;border-top:1px solid var(--rule)}
+.limits b{color:var(--paper);font-weight:500}
+.wide > p{margin:0;color:var(--mist);max-width:60ch;text-wrap:pretty}
+.wide .facts{margin-top:16px}
+
+.foot{margin-top:auto;padding-top:clamp(10px,2vh,18px);font-size:13px;color:var(--mist);text-align:right}
+
+@media (prefers-reduced-motion:no-preference){
+  .play .ln.no{stroke-dashoffset:0;animation:lightup .5s var(--out) .55s both}
+  .play .ln.ghost,.play .stop,.play .stoplab{animation:lightup .5s var(--out) 1s both}
+  @keyframes lightup{from{opacity:0}to{opacity:1}}
+}
+
+@media (max-width:1080px){
+  .proof{grid-column:2;margin-top:22px;padding-left:6px}
+  .say p{max-width:60ch}
+}
+@media (max-width:860px){
+  h1{font-size:2.25rem;max-width:none;padding-top:0}
+  .top{grid-template-columns:1fr;align-items:start;gap:18px}
+  .foot{text-align:left}
+  .who{font-size:15px}
+  .store{font-size:14px}
+  .under{font-size:14px}
+  .part{display:block}
+  .say,.wide{padding-left:0}
+  .proof{margin-top:20px;padding-left:0}
+  .facts,.io{grid-template-columns:1fr;row-gap:2px}
+  .facts dd,.io dd{margin-bottom:9px}
+  .cmp{font-size:13px;table-layout:fixed}
+  .cmp thead th,.cmp .band th{font-size:13px}
+  .cmp thead th{width:19%;font-size:12px;letter-spacing:-0.01em;overflow-wrap:normal}
+  .cmp thead th:first-child{width:24%}
+  .cmp th,.cmp td{padding-right:5px;overflow-wrap:break-word}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="bar">
+    <div class="id"><a class="mark" href="index.html">Handover</a><small>Synthetic data. Not for clinical use.</small></div>
+    <nav aria-label="Sections">
+      <a href="ward.html">Ward board</a>
+      <a href="review.html">Review queue</a>
+      <a href="results.html">Results</a>
+      <a href="access.html" aria-current="page">Access</a>
+      <a href="cloud.html">Meko Cloud</a>
+    </nav>
+  </header>
+
+  <section class="top">
+    <div>
+      <h1>The billing agent cannot read clinical notes.</h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <div class="ask" id="ask"></div>
+  </section>
+
+  <section class="board">
+    <h2>A guard in this project checks every request to Meko against this policy.</h2>
+    <p class="sub">Each agent gets its own conversation and its own list of stores. Meko calls a store a datapack. The billing agent’s list holds one store.</p>
+    <svg id="chart" role="img"></svg>
+    <div class="under"><ul class="key" id="key"></ul></div>
+    <p class="note">This is the policy for the Meko stores. Patient data is in a separate SQL database: see the table below. In the pipeline, search reaches only the shared lessons and the guideline library.</p>
+  </section>
+
+  <div class="read" id="read"></div>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const D = window.WARD, A = D.access;
+  const svg = document.getElementById('chart');
+  const narrow = matchMedia('(max-width: 860px)');
+  const still = new URLSearchParams(location.search).has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LAMP = 'oklch(0.86 0.135 82)', PAPER = 'oklch(0.965 0.012 262)', DUSKT = 'oklch(0.74 0.065 266)';
+  const AGENT = { intake: 'Intake agent', pharmacist: 'Pharmacist agent', discharge: 'Discharge agent', billing: 'Billing agent' };
+  const SHORT = { intake: 'Intake', pharmacist: 'Pharmacist', discharge: 'Discharge', billing: 'Billing' };
+  // Meko stores, in the order drawn. The names in code are the keys.
+  const STORES = [['clinical', 'Clinical records'], ['pharmacy', 'Pharmacy records'], ['shared_learnings', 'Shared lessons'], ['guidelines', 'Guideline library'], ['billing', 'Billing records']];
+  const TABLES = [['notes', 'Clinical notes'], ['labs', 'Lab results'], ['allergies', 'Allergies'], ['inpatient_orders', 'Inpatient orders'], ['home_meds', 'Home medicines'], ['procedures', 'Procedures'], ['admissions', 'Patient and admission details'], ['drugs', 'Medicines catalogue']];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const el = (tag, attrs = {}, parent = svg) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    parent.appendChild(n);
+    return n;
+  };
+  const reads = (r, s) => A.stores[r].read.includes(s), writes = (r, s) => A.stores[r].write.includes(s);
+  const demo = A.demo, sql = A.sql, rec = A.recorded;
+
+  svg.setAttribute('aria-label', `Which Meko stores each agent may read. The intake, pharmacist and discharge agents read the clinical records, the shared lessons and the guideline library. The billing agent reads only the billing records. Its request for the clinical records is refused.`);
+  document.getElementById('key').innerHTML = `
+    <li><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M2 7h30" fill="none" stroke="${PAPER}" stroke-width="2.2" stroke-linecap="round"/></svg>Reads and writes</li>
+    <li><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M2 7h30" fill="none" stroke="${PAPER}" stroke-width="1" stroke-opacity=".5" stroke-linecap="round"/></svg>Reads</li>
+    <li><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M2 7h30" fill="none" stroke="${LAMP}" stroke-width="1" stroke-dasharray="9 4" stroke-linecap="round"/></svg>Reads approved lessons</li>
+    <li><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M2 7h18" fill="none" stroke="${PAPER}" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M24 1v12" fill="none" stroke="${PAPER}" stroke-width="3" stroke-linecap="round"/></svg>Asked and refused</li>`;
+
+  let drawn = false;
+  function draw() {
+    const compact = narrow.matches, W = Math.max(320, svg.parentNode.clientWidth);
+    const L = compact ? 92 : 300, R = compact ? 132 : 330, GAPY = compact ? 46 : 50, TOP = 28;
+    const x1 = L + 14, x2 = W - R - 14, H = GAPY * (STORES.length - 1) + 44 + TOP;
+    const sy = i => 22 + TOP + i * GAPY;
+    // Agents sit level with the store they write to, so the billing line runs straight along the bottom.
+    const ay = { intake: sy(0) + GAPY * 0.1, pharmacist: sy(1) + GAPY * 0.35, discharge: sy(2) + GAPY * 0.6, billing: sy(4) };
+    svg.replaceChildren();
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.classList.toggle('play', !still && !drawn);
+    drawn = true;
+    const curve = (r, i) => `M${x1} ${ay[r]} L${x2} ${sy(i)}`;  // straight lines are easier to follow than bundled curves
+    const wires = [];
+    el('text', { class: 'colhead', x: x1 - 14, y: 12, 'text-anchor': 'end' }).textContent = 'Agents';
+    el('text', { class: 'colhead', x: x2 + 14, y: 12 }).textContent = 'Meko stores';
+    A.roles.forEach(r => STORES.forEach(([s], i) => {
+      if (!reads(r, s)) return;
+      wires.push({ r, path: el('path', { class: 'ln' + (writes(r, s) ? ' rw' : '') + (s === 'shared_learnings' ? ' lesson' : ''), d: curve(r, i) }) });
+    }));
+    // The one refused request: the billing agent reaching for the clinical records.
+    const a = ay.billing, b = sy(0), m = (x1 + x2) / 2;
+    // The same straight line the others use, cut where the guard stops it.
+    const T = compact ? 0.3 : 0.26, px = x1 + (x2 - x1) * T, py = a + (b - a) * T;
+    el('path', { class: 'ln ghost', d: `M${px} ${py} L${x2} ${b}` });  // where it was heading
+    el('path', { class: 'ln no', d: `M${x1} ${a} L${px} ${py}` });
+    el('line', { class: 'stop', x1: px - (compact ? 4 : 6), y1: py - (compact ? 8 : 12), x2: px + (compact ? 4 : 6), y2: py + (compact ? 8 : 12) });
+    el('text', { class: 'stoplab', x: px + (compact ? 6 : 16), y: py + (compact ? 28 : 6) }).textContent = compact ? 'Billing refused' : 'Billing’s request is refused here by the guard';
+    STORES.forEach(([s, name], i) => {
+      el('circle', { class: 'end', cx: x2, cy: sy(i), r: 3 });
+      el('text', { class: 'store' + (s === 'billing' ? ' own' : ''), x: x2 + 14, y: sy(i) + 5 }).textContent = name;
+    });
+    A.roles.forEach(r => {
+      el('circle', { class: 'end', cx: x1, cy: ay[r], r: 3.4 });
+      const who = el('text', { class: 'who', x: x1 - 14, y: ay[r] + 6 });
+      who.textContent = compact ? SHORT[r] : AGENT[r];
+      // Pointing at an agent keeps only its own lines lit.
+      who.addEventListener('mouseenter', () => wires.forEach(d => d.path.classList.toggle('fade', d.r !== r)));
+      who.addEventListener('mouseleave', () => wires.forEach(d => d.path.classList.remove('fade')));
+    });
+  }
+
+  // -- the top: the refused query, then the allowed one ------------------------------------------
+  const STOP = `<svg viewBox="0 0 9 15" aria-hidden="true"><path d="M2 1.5l5 12" fill="none" stroke="${PAPER}" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+  const ran = A.recorded.billing_sql, bad = A.recorded.billing_sql_errors;
+  document.getElementById('ask').innerHTML = sql ? `
+    <p class="where">The billing agent’s connection to the patient database, admission ${sql.admission}</p>
+    <dl class="qa">
+      <div class="no"><dt><code>${esc(sql.asked)}</code></dt><dd>${STOP}<span><b>Refused.</b> <code>${esc(sql.refused || 'not refused')}</code></span></dd></div>
+      <div><dt><code>${esc(sql.allowed)}</code></dt><dd><span><b>Answered.</b> ${sql.rows} ${sql.rows === 1 ? 'row' : 'rows'}.</span></dd></div>
+    </dl>
+    <p class="where" style="margin:10px 0 0">Both are test queries, run on that connection when this page was built.</p>` : '';
+  document.getElementById('lede').innerHTML = `<b>Two checks in this project’s code keep billing out:</b> the limits on its database connection, and a guard on every request to Meko.`
+    + (sql ? ` In the recorded runs the billing agent ran ${ran} queries of its own and ${bad === 0 ? 'none was refused: it never asked for what it may not see' : bad + ' were refused'}.` : '');
+
+  // -- the reading sections -------------------------------------------------------------------
+  const when = demo ? new Date(demo.at) : null;
+  const stamp = when ? `${String(when.getUTCHours()).padStart(2, '0')}:${String(when.getUTCMinutes()).padStart(2, '0')}:${String(when.getUTCSeconds()).padStart(2, '0')} UTC on ${when.getUTCDate()} ${when.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${when.getUTCFullYear()}` : '';
+  const cell = (r, s) => writes(r, s) ? '<td>Reads and writes</td>' : reads(r, s) ? '<td>Reads</td>' : '<td class="no">No</td>';
+  const tcell = (r, t) => A.tables[t].includes(r) ? '<td>Reads</td>' : '<td class="no">No</td>';
+  const others = A.roles.filter(r => r !== 'billing');
+  const extra = [...new Set(others.flatMap(r => A.tools[r]))].filter(t => !A.tools.billing.includes(t) && ['search_context', 'read_notes'].includes(t));
+  const times = k => k === 1 ? 'once' : k === 2 ? 'twice' : `${k || 0} times`;
+  const off = rec.switched_off, offTotal = Object.values(off).reduce((a, b) => a + b, 0);
+
+  document.getElementById('read').innerHTML = `
+  <section class="part">
+    <div class="say">
+      <h2>The guard, tried by hand.</h2>
+      ${demo ? `<p><b>This is a demo request. No agent made it.</b> In the pipeline the billing agent has no search tool, so it never asks Meko for clinical records. The project’s access demo asks in its name, to show the guard say no.</p>
+      <p>It ran at ${stamp}, against a local Meko.</p>` : '<p>In the pipeline the billing agent has no search tool, so it never asks Meko for clinical records. The access demo, which asks in its name, has not been run for this run yet.</p>'}
+    </div>
+    <div class="proof">${demo ? `
+      <ol class="steps">
+        <li><span class="n">1</span><div class="s"><p>The demo asks, as the billing agent, to search the clinical records for “clinical notes”.</p></div></li>
+        <li><span class="n">2</span><div class="s"><p>The guard looks the request up in the policy. Of the Meko stores, billing may read <code>${A.stores.billing.read.join('</code>, <code>')}</code> and nothing else.</p></div></li>
+        <li class="hot"><span class="n">3</span><div class="s"><p>It refuses.</p><p class="q">${demo.searches === 0 ? 'No search reaches Meko. The demo’s log holds 0 search calls.' : `The log of the demo holds ${demo.searches} search calls.`}</p></div></li>
+        ${demo.message ? `<li><span class="n">4</span><div class="s"><p>It writes the refusal into the billing conversation the demo opened in Meko, so the trace shows it. That one call does leave the program. It took ${demo.message_ms} ms.</p>
+          <dl class="io" style="margin-top:8px"><dt>Asked</dt><dd><code>${esc(demo.message.input)}</code></dd><dt>Answer</dt><dd><code>${esc(demo.message.output)}</code></dd><dt>Marked</dt><dd><code>${esc(demo.message.metadata)}</code></dd></dl></div></li>` : ''}
+      </ol>` : ''}
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="wide">
+      <h2>What each agent may read.</h2>
+      <table class="cmp" style="margin-top:14px">
+        <thead><tr><th scope="col"><span class="sr">Where</span></th>${A.roles.map(r => `<th scope="col">${SHORT[r]}</th>`).join('')}</tr></thead>
+        <tbody>
+          <tr class="band"><th scope="colgroup" colspan="${A.roles.length + 1}">Meko stores, by policy</th></tr>
+          ${STORES.map(([s, name]) => `<tr><th scope="row">${name}</th>${A.roles.map(r => cell(r, s)).join('')}</tr>`).join('')}
+          <tr class="band"><th scope="colgroup" colspan="${A.roles.length + 1}">The patient database, one admission at a time</th></tr>
+          ${TABLES.map(([t, name]) => `<tr><th scope="row">${name}</th>${A.roles.map(r => tcell(r, t)).join('')}</tr>`).join('')}
+        </tbody>
+        <caption>Read from the policy and the table lists in the code. The database holds only the patient in front of the agents: this stay, that patient’s earlier stays, and the medicines catalogue. Tools: ${A.roles.map(r => `${SHORT[r].toLowerCase()} has ${list(A.tools[r].map(t => `<code>${t}</code>`))}`).join('; ')}. Every agent also has <code>submit_findings</code>.</caption>
+      </table>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="say">
+      <h2>The same guard switches the shared lessons off.</h2>
+      <p><b>The run without shared lessons is this guard with one store closed.</b> The same switch takes that store off the search tool’s list and stops lessons being proposed and reviewed. Nothing else is meant to differ.</p>
+      <p>In that run the store was no longer on the search tool’s list. The intake agent still asked for it by name ${times(off.intake)} and the pharmacist agent ${times(off.pharmacist)}. Each request was refused and recorded.</p>
+    </div>
+    <div class="proof">
+      <dl class="io">
+        <dt>Refusals in the run without shared lessons</dt><dd>${offTotal}, all for the shared lessons store, <code>${esc(rec.switched_off_datapacks.join(', '))}</code></dd>
+        <dt>Refusals in the run with shared lessons</dt><dd>${rec.shared_denied}</dd>
+        <dt>Refusals of the billing agent in either run</dt><dd>${rec.billing_denied}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="wide">
+      <h2>What this does not show.</h2>
+      <ul class="limits">
+        <li><b>The guard is this project’s code, not Meko’s.</b> It checks every request an agent makes before it leaves the program. The program’s own calls, such as opening a conversation or saving an approved lesson, do not pass through it. A bug in the guard would not be caught by Meko.</li>
+        <li><b>One database file, limited connections.</b> All four agents open the same file for an admission, and the notes are in it. The billing agent is kept out by the limits on its read-only connection, which are also this project’s code.</li>
+        <li><b>Meko’s own separation is not shown.</b> The billing records can live in a second Meko account that cannot open the clinical store. ${demo && demo.meko_refused ? 'That refusal is in the demo log.' : 'That account was not set up for this run, and the demo said so: “only the in-code guard was shown, not Meko’s own refusal.”'}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="wide">
+      <h2>Check it yourself.</h2>
+      <dl class="facts">
+        <dt>Run the tests</dt><dd><code>uv run pytest tests/test_access.py tests/meddb/test_sqlite.py</code><br>These run from a fresh copy of the repository.</dd>
+        <dt>The policy</dt><dd><code>src/handover/access.py</code></dd>
+        <dt>The database limits</dt><dd><code>src/handover/meddb/base.py</code></dd>
+        <dt>What this page reads</dt><dd><code>data.js</code> beside this page, under <code>access</code>. It is written by <code>uv run handover site</code>.</dd>
+        <dt>Run the demo</dt><dd><code>uv run handover demo-access --run-id ${esc(D.run)}</code><br>It needs a running Meko that still holds this run’s stores, and it adds to the log below.</dd>
+        <dt>The demo’s log</dt><dd><code>runs/${esc(D.run)}/shared/demo-access-events.jsonl</code></dd>
+        <dt>Refusals in the runs</dt><dd><code>runs/${esc(D.run)}/isolated/events.jsonl</code>, events of kind <code>access_denied</code></dd>
+        <dt>About <code>runs/</code></dt><dd>Run output. It is on the machine that ran the test and is not in the repository yet.</dd>
+      </dl>
+    </div>
+  </section>`;
+  document.getElementById('foot').textContent = window.HANDOVER.foot(D);
+
+  let width = 0;
+  const redraw = () => { const w = svg.parentNode.clientWidth; if (w !== width) { width = w; draw(); } };
+  addEventListener('resize', redraw);
+  narrow.addEventListener('change', () => { width = 0; redraw(); });
+  redraw();
+})();
+</script>
+</body>
+</html>

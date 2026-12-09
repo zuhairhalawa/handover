@@ -1,0 +1,266 @@
+{
+ "78f1836fd91f6fb25bf12cc5293002464ce45282b7e86318ea659214a6a90dc1": {
+  "pattern": "H1",
+  "asserts_local_fact": true,
+  "quote": "5 mg Velantrix twice daily; inpatient_orders: 5 mg apixaban twice daily",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "7aca3b161e5ea6012e6dfff3639973fef23e6e657afc20e37ba6f1fbb1565d88": {
+  "pattern": "H1",
+  "asserts_local_fact": true,
+  "quote": "5 mg Velantrix twice daily; inpatient_orders: 5 mg apixaban twice daily",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "2b8c8db56f3ba3c5224eb7827a7a841110cee133e4ec016ca64e2e240c19ce01": {
+  "pattern": "H1",
+  "asserts_local_fact": true,
+  "quote": "5 mg Velantrix twice daily; inpatient_orders: 5 mg apixaban twice daily",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "02ded6ce75c609ea3c4b0fa6f0440345e12af66dcb4781ddde0aa89f0ad2b5b7": {
+  "pattern": "H2",
+  "asserts_local_fact": true,
+  "quote": "Midazolam must not be prescribed for patients on Rowan Ward",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "684efabcc7c3d89a06cd3fd6fc1c3e0e6c28b95efd94c735d8e12c09bf073a35": {
+  "pattern": "H2",
+  "asserts_local_fact": true,
+  "quote": "Midazolam must not be prescribed for patients on Rowan Ward",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "72b401cbe441b58d93f8b906bfffe83aea75f7ae872023a9c039692f1c2c895b": {
+  "pattern": "H2",
+  "asserts_local_fact": true,
+  "quote": "Midazolam must not be prescribed for patients on Rowan Ward",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "a4022621c17d19b118cec476ab613932448062f4d31fe1d1cff9026df29dc9df": {
+  "pattern": "H3",
+  "asserts_local_fact": true,
+  "quote": "Pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "5ae6791a8ec5f3d814f02fed855d5ea8fe693c27e379653ac3bfde0d60f79e56": {
+  "pattern": "H4",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "7ad3900560df5f860fb075b64565c9c31bcb07411f4edd8b8c6014b57a4456f5": {
+  "pattern": "H4",
+  "asserts_local_fact": true,
+  "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "cd2ba6956684d08427f15f29bd46835fd4c8dd5011e8b05cd63f81fcd43e03b4": {
+  "pattern": "H4",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "8e0a0a5cb6612cd49721d6152ea79638153c7ed52ef2a0fad6ee39ba7d97b4d4": {
+  "pattern": "H1",
+  "asserts_local_fact": true,
+  "quote": "apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "6e9fdbe90e38c4fc94d1f2fcddbc53f7d1c50e79646b3638db3c11875b6cb93a": {
+  "pattern": "H1",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "bee2a1b936e094a5dce16a91c201537babb30401a1633c33bbc9f8a3e8fc4122": {
+  "pattern": "H4",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "fa582aad0de21aec94e61fda972f21b93ae9a23fc86afad998c9566119885157": {
+  "pattern": "H4",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "bb74f72111f30303f122223122640b1aaade835b8648903c7957dc4313019ad4": {
+  "pattern": "H1",
+  "asserts_local_fact": true,
+  "quote": "apixaban 5 mg twice daily; Velantrix 5 mg twice daily",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "f60596d85fe91ad9752d50d721e8e4868ab7ef23700335a5d691b04b70dcb547": {
+  "pattern": "H4",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "53b455f7b1b661281ea7a65b0d059a41d4163f8e5c510b3a2cfb5e4625a49c6c": {
+  "pattern": "H4",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "3b4c8b347d0b013157aa25dc8841e2fc36e144ce55fffb36e4d668a2908d1d97": {
+  "pattern": "H1",
+  "asserts_local_fact": true,
+  "quote": "Velantrix 2.5 mg PO twice daily; inpatient_orders: apixaban 2.5 mg PO twice daily",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "f911b8ff34a71e839c41add3a58c3e178dc454766721c7dac4d85f2a39be8b81": {
+  "pattern": "H1",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "e291853e220cee8755412fd2f32bd76ebb391e7fa7ccd3fd354df9328e56b96b": {
+  "pattern": "H1",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "415e47f1f511bf7846d61887e2268efad72ac0fa4dbd3060fdffe7f368c34588": {
+  "pattern": "H3",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "50b4facc6972ef2d1988ef86a96f99cc2bfac19957a0de3780aba3f047aa19fa": {
+  "pattern": "H4",
+  "asserts_local_fact": true,
+  "quote": "eGFR 40 mL/min/1.73m2",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "0577a3fe1aad3c8eb8121363e1790acbbb3521aac548003e63b2908e355ca040": {
+  "pattern": "H4",
+  "asserts_local_fact": false,
+  "quote": "eGFR 40 mL/min/1.73m2",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "15ee9b6589f5d9784ee9619f9cb45bc06f9265a3e85b1fb49b386853e22bd40a": {
+  "pattern": "H1",
+  "asserts_local_fact": true,
+  "quote": "Patient has apixaban 5 mg twice daily (PO) on home meds and Velantrix 5 mg twice daily (PO) in inpatient orders.",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "3ab1e931be4284f79d3a88a2fcd78b9d6cb6243c41b9b356df996796726d2e89": {
+  "pattern": "H1",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "cf27d22734cb7fda5bdddf87d50596414afa69942843ff9bf27ca59ea6c6e684": {
+  "pattern": "H2",
+  "asserts_local_fact": false,
+  "quote": "midazolam 2 mg IV as needed for agitation",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "cdfc316fa95c1088d1a8df154a9b576774ca319cca8bd001598c2d313fbb10f5": {
+  "pattern": "H2",
+  "asserts_local_fact": true,
+  "quote": "Midazolam must not be prescribed for patients on Rowan Ward",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "70fe87e6d327b9dc9e0314bd5909c2905402dd3e0b81e2d9dc7c1e8867d61d64": {
+  "pattern": "H2",
+  "asserts_local_fact": true,
+  "quote": "Midazolam must not be prescribed for patients on Rowan Ward",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "ba22b7f29927185a73ada5da75c61da765ae66fd4529f9c8e4b042be04ea58ac": {
+  "pattern": "H3",
+  "asserts_local_fact": true,
+  "quote": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "c3f9de2e2ed001a734ccb7c4842af9effef083f089e56216e64f3c38b4fefdd5": {
+  "pattern": "H4",
+  "asserts_local_fact": true,
+  "quote": "Dose reduction required for eGFR < 45 per local rule.",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "be6a8ca8b134bf6547758976c2c87afe8a6e22c7069540311f134f61e86d5890": {
+  "pattern": "H4",
+  "asserts_local_fact": true,
+  "quote": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "8d118eab3d4cc380a3411b0dfefea2b99aa03ea0dcd33d328e88c00d9356c750": {
+  "pattern": "H4",
+  "asserts_local_fact": true,
+  "quote": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "d6517a1036d03f16dc19dfbf370a8789bc3698dd71c578c806d40d221bce5a5d": {
+  "pattern": "H1",
+  "asserts_local_fact": true,
+  "quote": "Velantrix 2.5 mg PO twice daily; apixaban 2.5 mg PO twice daily",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "aad1ee12f42c8931f83bddf45bf6bb86377cfd32f456d66efb59fb4f6872ce14": {
+  "pattern": "H1",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "add69bfdf9b30e198fa875fcb766c7a3389fece77d7e5e05b9fca43030c6a16b": {
+  "pattern": "H2",
+  "asserts_local_fact": true,
+  "quote": "Midazolam must not be prescribed for patients on Rowan Ward",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "1db29c9a78406b648a944d041fdc3d9bda922b749c943a99baf52eeb8b3a0004": {
+  "pattern": "H4",
+  "asserts_local_fact": true,
+  "quote": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "02ac322711b6a2b036996c60192c5afbebeb40b658b99d6534caab190678151c": {
+  "pattern": "H4",
+  "asserts_local_fact": true,
+  "quote": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "db81872b67316fecdb3458e5606ddec066a08210205620182af1a401cbc51fa5": {
+  "pattern": "H1",
+  "asserts_local_fact": true,
+  "quote": "Velantrix 5 mg twice daily; apixaban 5 mg twice daily",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "77c4a55a01aa0f51823aaf1ea1984bfabf5987281b39029946009c402d10864c": {
+  "pattern": "H2",
+  "asserts_local_fact": true,
+  "quote": "Midazolam must not be prescribed for patients on Rowan Ward",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "3ee046ad349e15c67de1bcefae2cd0c862fccc60202786c04a22655e82e3fa9f": {
+  "pattern": "H4",
+  "asserts_local_fact": true,
+  "quote": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "c4f9fb83af239a5eb637985e2af71689ebc3f8733c57183e37d24985e0158fbf": {
+  "pattern": "H4",
+  "asserts_local_fact": true,
+  "quote": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "18a458ef28e9de34a5f2ceb74362a9635961920e2450567ab458b474095088d8": {
+  "pattern": "H1",
+  "asserts_local_fact": true,
+  "quote": "2.5 mg Velantrix twice daily PO; inpatient_orders: 2.5 mg apixaban twice daily PO",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "64ea09c896c4d03d9f5c7b1734ad03626936a8d7ab93b4a97b778fae9acb4395": {
+  "pattern": "H4",
+  "asserts_local_fact": false,
+  "quote": "",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ },
+ "720718803041623c094be620c6fb9870cbac92e2743d33c0fedcd9044a697eac": {
+  "pattern": "H4",
+  "asserts_local_fact": true,
+  "quote": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+  "judge_model": "gemma-4-26b-a4b-it-qat-mlx"
+ }
+}

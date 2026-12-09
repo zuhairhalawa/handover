@@ -1,0 +1,10 @@
+.env
+.meko_usage*.json
+runs/
+__pycache__/
+.venv/
+.pytest_cache/
+*.egg-info/
+/site/
+/notes/
+.public-copy

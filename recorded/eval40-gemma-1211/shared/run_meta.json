@@ -1,0 +1,9 @@
+{
+ "model_backend": "local",
+ "model": "gemma-4-26b-a4b-it-qat-mlx",
+ "effort": null,
+ "meko_target": "local",
+ "patients": "1-40",
+ "seed": 7,
+ "started_at": "2026-12-07T22:34:07+00:00"
+}

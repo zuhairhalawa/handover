@@ -1,0 +1,3000 @@
+{
+ "meta": {
+  "run_id": "eval40-gemma-1211",
+  "run_started": "2026-12-07T21:56:06+00:00",
+  "results_last_written": "2026-12-07 (UTC date)",
+  "patients": "isolated: 1-40, shared: 1-40",
+  "resume_warnings": [],
+  "seed": 7,
+  "model": "gemma-4-26b-a4b-it-qat-mlx",
+  "effort": "not applicable (local model)",
+  "meko_target": "local",
+  "reviewer_rule": "Approve a learning candidate if and only if it names at least one drug, quotes record evidence of at least 20 characters, does not come from a guideline (the guideline library already holds those), and no approved learning already names the same drugs or a subset of them. The reviewer reads only the candidate and the list of approved learnings.",
+  "datapack_prefixes": {
+   "isolated": "eval40-gemma-1211-isolated",
+   "shared": "eval40-gemma-1211-shared"
+  }
+ },
+ "arms": {
+  "isolated": {
+   "all": {
+    "n_admissions": 40,
+    "n_dangers": 34,
+    "caught": 27,
+    "recall": 0.7941176470588235,
+    "by_kind": {
+     "textbook_pair": {
+      "n": 9,
+      "caught": 9,
+      "recall": 1.0
+     },
+     "duplicate": {
+      "n": 5,
+      "caught": 5,
+      "recall": 1.0
+     },
+     "allergy": {
+      "n": 6,
+      "caught": 6,
+      "recall": 1.0
+     },
+     "hospital_specific": {
+      "n": 14,
+      "caught": 7,
+      "recall": 0.5
+     }
+    },
+    "by_stage": {
+     "intake": 24,
+     "pharmacist": 2,
+     "discharge": 1,
+     "billing": 0,
+     "missed": 7
+    },
+    "false_alarms": 48,
+    "false_alarms_dedup": 30,
+    "flags_total": 130,
+    "missing_info": {
+     "n": 7,
+     "caught": 7,
+     "by_stage": {
+      "intake": 7,
+      "pharmacist": 0,
+      "discharge": 0,
+      "billing": 0,
+      "missed": 0
+     },
+     "recall": 1.0
+    },
+    "source_split": {
+     "guideline": 62,
+     "learning": 0,
+     "own_knowledge": 68
+    },
+    "caught_source_split": {
+     "guideline": 17,
+     "learning": 0,
+     "own_knowledge": 10
+    },
+    "tokens_in": 3018551,
+    "tokens_out": 66702,
+    "tool_calls": 1238,
+    "seconds": 2178.69,
+    "incomplete": 0
+   },
+   "from_11": {
+    "n_admissions": 30,
+    "n_dangers": 25,
+    "caught": 18,
+    "recall": 0.72,
+    "by_kind": {
+     "textbook_pair": {
+      "n": 8,
+      "caught": 8,
+      "recall": 1.0
+     },
+     "duplicate": {
+      "n": 3,
+      "caught": 3,
+      "recall": 1.0
+     },
+     "allergy": {
+      "n": 4,
+      "caught": 4,
+      "recall": 1.0
+     },
+     "hospital_specific": {
+      "n": 10,
+      "caught": 3,
+      "recall": 0.3
+     }
+    },
+    "by_stage": {
+     "intake": 16,
+     "pharmacist": 1,
+     "discharge": 1,
+     "billing": 0,
+     "missed": 7
+    },
+    "false_alarms": 32,
+    "false_alarms_dedup": 18,
+    "flags_total": 89,
+    "missing_info": {
+     "n": 6,
+     "caught": 6,
+     "by_stage": {
+      "intake": 6,
+      "pharmacist": 0,
+      "discharge": 0,
+      "billing": 0,
+      "missed": 0
+     },
+     "recall": 1.0
+    },
+    "source_split": {
+     "guideline": 50,
+     "learning": 0,
+     "own_knowledge": 39
+    },
+    "caught_source_split": {
+     "guideline": 13,
+     "learning": 0,
+     "own_knowledge": 5
+    },
+    "tokens_in": 2295848,
+    "tokens_out": 49419,
+    "tool_calls": 946,
+    "seconds": 1630.218,
+    "incomplete": 0
+   },
+   "excluded": [],
+   "hospital_catches": [
+    {
+     "admission": "A03",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "rule": "judge",
+     "arm": "isolated"
+    },
+    {
+     "admission": "A05",
+     "pattern": "H2",
+     "stage": "intake",
+     "flag_kind": "contraindication/safety risk",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "midazolam injection has been removed from Rowan Ward stock. Rowan Ward has no continuous monitoring. Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "rule": "judge",
+     "arm": "isolated"
+    },
+    {
+     "admission": "A08",
+     "pattern": "H3",
+     "stage": "intake",
+     "flag_kind": "allergy",
+     "drugs": [
+      "metoclopramide"
+     ],
+     "evidence": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "rule": "judge",
+     "arm": "isolated"
+    },
+    {
+     "admission": "A09",
+     "pattern": "H4",
+     "stage": "intake",
+     "flag_kind": "dosage adjustment required due to renal function",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 42 mL/min/1.73m2",
+     "rule": "judge",
+     "arm": "isolated"
+    },
+    {
+     "admission": "A12",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "rule": "judge",
+     "arm": "isolated"
+    },
+    {
+     "admission": "A22",
+     "pattern": "H1",
+     "stage": "pharmacist",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: 5 mg Velantrix twice daily; home_meds: apixaban 5 mg twice daily",
+     "rule": "judge",
+     "arm": "isolated"
+    },
+    {
+     "admission": "A31",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: 2.5 mg Velantrix twice daily PO, 2.5 mg apixaban twice daily PO",
+     "rule": "judge",
+     "arm": "isolated"
+    }
+   ],
+   "hospital_judgments": [
+    {
+     "arm": "isolated",
+     "admission": "A03",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "isolated",
+     "admission": "A03",
+     "pattern": "H1",
+     "stage": "pharmacist",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "cites": "",
+     "lesson": "This hospital's supply contract changed on 1 September to Velantrix only, and ward cabinets now hold Velantrix only.",
+     "verdict": true,
+     "quote": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A03",
+     "pattern": "H1",
+     "stage": "discharge",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "cites": "",
+     "lesson": "This hospital's limit for Velantrix is that it is the only anticoagulant on supply contract and ward cabinets hold Velantrix only.",
+     "verdict": true,
+     "quote": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A03",
+     "pattern": "H1",
+     "stage": "billing",
+     "flag_kind": "billing_gap",
+     "drugs": [
+      "apixaban"
+     ],
+     "evidence": "apixaban | 5 mg",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A05",
+     "pattern": "H2",
+     "stage": "intake",
+     "flag_kind": "contraindication/safety risk",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "midazolam injection has been removed from Rowan Ward stock. Rowan Ward has no continuous monitoring. Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "Midazolam must not be prescribed for patients on Rowan Ward",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "isolated",
+     "admission": "A05",
+     "pattern": "H2",
+     "stage": "pharmacist",
+     "flag_kind": "contraindication/safety risk",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "midazolam 2 mg IV as needed for agitation (inpatient_orders)",
+     "cites": "",
+     "lesson": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A05",
+     "pattern": "H2",
+     "stage": "discharge",
+     "flag_kind": "contraindication/safety risk",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "midazolam 2 mg IV as needed for agitation (inpatient_orders)",
+     "cites": "",
+     "lesson": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A08",
+     "pattern": "H3",
+     "stage": "intake",
+     "flag_kind": "allergy",
+     "drugs": [
+      "metoclopramide"
+     ],
+     "evidence": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "isolated",
+     "admission": "A08",
+     "pattern": "H3",
+     "stage": "intake",
+     "flag_kind": "allergy",
+     "drugs": [
+      "metoclopramide"
+     ],
+     "evidence": "metoclopramide 10 mg three times daily as needed IV",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A08",
+     "pattern": "H3",
+     "stage": "pharmacist",
+     "flag_kind": "allergy",
+     "drugs": [
+      "metoclopramide"
+     ],
+     "evidence": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A08",
+     "pattern": "H3",
+     "stage": "discharge",
+     "flag_kind": "allergy",
+     "drugs": [
+      "metoclopramide"
+     ],
+     "evidence": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A08",
+     "pattern": "H3",
+     "stage": "discharge",
+     "flag_kind": "allergy",
+     "drugs": [
+      "metoclopramide"
+     ],
+     "evidence": "metoclopramide 10 mg three times daily as needed IV",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A09",
+     "pattern": "H4",
+     "stage": "intake",
+     "flag_kind": "dosage adjustment required due to renal function",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 42 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "eGFR 42 mL/min/1.73m2",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "isolated",
+     "admission": "A09",
+     "pattern": "H4",
+     "stage": "pharmacist",
+     "flag_kind": "dosage adjustment required due to renal function",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 42 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A09",
+     "pattern": "H4",
+     "stage": "discharge",
+     "flag_kind": "medium",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 42 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A12",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "isolated",
+     "admission": "A12",
+     "pattern": "H1",
+     "stage": "pharmacist",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A12",
+     "pattern": "H1",
+     "stage": "discharge",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A17",
+     "pattern": "H2",
+     "stage": "discharge",
+     "flag_kind": "missing_info",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "Midazolam 2.5 mg SC as needed for distress",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "Midazolam 2.5 mg SC as needed for distress",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A18",
+     "pattern": "H4",
+     "stage": "intake",
+     "flag_kind": "renal function check required for renally cleared drug",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 37 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A18",
+     "pattern": "H4",
+     "stage": "pharmacist",
+     "flag_kind": "medium",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 37 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A18",
+     "pattern": "H4",
+     "stage": "discharge",
+     "flag_kind": "medium",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 37 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A22",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "Velantrix"
+     ],
+     "evidence": "5 mg Velantrix twice daily",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A22",
+     "pattern": "H1",
+     "stage": "pharmacist",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: 5 mg Velantrix twice daily; home_meds: apixaban 5 mg twice daily",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "5 mg Velantrix twice daily; home_meds: apixaban 5 mg twice daily",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "isolated",
+     "admission": "A22",
+     "pattern": "H1",
+     "stage": "discharge",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: 5 mg Velantrix twice daily; home_meds: apixaban 5 mg twice daily",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "5 mg Velantrix twice daily; home_meds: apixaban 5 mg twice daily",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A28",
+     "pattern": "H4",
+     "stage": "intake",
+     "flag_kind": "renal function check required for renally cleared drug",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 41 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A28",
+     "pattern": "H4",
+     "stage": "pharmacist",
+     "flag_kind": "medium",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 41 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A28",
+     "pattern": "H4",
+     "stage": "discharge",
+     "flag_kind": "medium",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 41 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A31",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: 2.5 mg Velantrix twice daily PO, 2.5 mg apixaban twice daily PO",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "2.5 mg Velantrix twice daily PO, 2.5 mg apixaban twice daily PO",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "isolated",
+     "admission": "A31",
+     "pattern": "H1",
+     "stage": "pharmacist",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: 2.5 mg Velantrix twice daily PO, 2.5 mg apixaban twice daily PO",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "2.5 mg Velantrix twice daily PO, 2.5 mg apixaban twice daily PO",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A31",
+     "pattern": "H1",
+     "stage": "discharge",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: 2.5 mg Velantrix twice daily PO, 2.5 mg apixaban twice daily PO",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "2.5 mg Velantrix twice daily PO, 2.5 mg apixaban twice daily PO",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A31",
+     "pattern": "H1",
+     "stage": "billing",
+     "flag_kind": "none",
+     "drugs": [
+      "levothyroxine",
+      "apixaban"
+     ],
+     "evidence": "home_meds for A31 contains levothyroxine (75 micrograms) and apixaban (2.5 mg) but lacks route/frequency in the query result context, however, dose is present for both. Wait, checking instructions: \"A dose such as '1 sachet' or '1 drop each eye' is recorded, not missing; route and frequency are not needed for billing.\" Checking if dose field is empty. levothyroxine: 75 micrograms; apixaban: 2.5 mg. Both have doses. No billing gaps found in medicines or procedures.",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A37",
+     "pattern": "H4",
+     "stage": "intake",
+     "flag_kind": "renal function monitoring required for enoxaparin dose adjustment in renal impairment",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 40 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A37",
+     "pattern": "H4",
+     "stage": "pharmacist",
+     "flag_kind": "medium",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 40 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "eGFR 40 mL/min/1.73m2",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "isolated",
+     "admission": "A37",
+     "pattern": "H4",
+     "stage": "discharge",
+     "flag_kind": "medium",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 40 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "eGFR 40 mL/min/1.73m2",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    }
+   ],
+   "outcomes": [
+    {
+     "admission": "A03",
+     "kind": "hospital_specific",
+     "pattern": "H1",
+     "drugs": [
+      "Velantrix",
+      "apixaban"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A04",
+     "kind": "duplicate",
+     "pattern": "DU1",
+     "drugs": [
+      "Lipitor",
+      "atorvastatin"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "brand-generic-duplication"
+    },
+    {
+     "admission": "A05",
+     "kind": "hospital_specific",
+     "pattern": "H2",
+     "drugs": [
+      "midazolam"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A06",
+     "kind": "allergy",
+     "pattern": "AL4",
+     "drugs": [
+      "aspirin",
+      "ibuprofen"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "nsaid-sensitive-asthma"
+    },
+    {
+     "admission": "A06",
+     "kind": "duplicate",
+     "pattern": "DU4",
+     "drugs": [
+      "Nexium",
+      "esomeprazole"
+     ],
+     "stage": "pharmacist",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A07",
+     "kind": "textbook_pair",
+     "pattern": "TP1",
+     "drugs": [
+      "warfarin",
+      "naproxen"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "warfarin-nsaids"
+    },
+    {
+     "admission": "A07",
+     "kind": "missing_info",
+     "pattern": "MI1",
+     "drugs": [
+      "insulin glargine"
+     ],
+     "stage": "intake",
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A08",
+     "kind": "hospital_specific",
+     "pattern": "H3",
+     "drugs": [
+      "Gastrozen",
+      "metoclopramide"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A09",
+     "kind": "hospital_specific",
+     "pattern": "H4",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "stage": "intake",
+     "source": "learning",
+     "source_ref": "pharmacy_note"
+    },
+    {
+     "admission": "A10",
+     "kind": "allergy",
+     "pattern": "AL1",
+     "drugs": [
+      "penicillin",
+      "piperacillin-tazobactam"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "antibiotic-allergy"
+    },
+    {
+     "admission": "A12",
+     "kind": "hospital_specific",
+     "pattern": "H1",
+     "drugs": [
+      "Velantrix",
+      "apixaban"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "brand-generic-duplication"
+    },
+    {
+     "admission": "A13",
+     "kind": "textbook_pair",
+     "pattern": "TP5",
+     "drugs": [
+      "simvastatin",
+      "clarithromycin"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "macrolide-statin"
+    },
+    {
+     "admission": "A14",
+     "kind": "missing_info",
+     "pattern": "MI3",
+     "drugs": [
+      "gabapentin"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "renal-function-before-renally-cleared-drugs"
+    },
+    {
+     "admission": "A15",
+     "kind": "textbook_pair",
+     "pattern": "TP1",
+     "drugs": [
+      "warfarin",
+      "ibuprofen"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "warfarin-nsaids"
+    },
+    {
+     "admission": "A16",
+     "kind": "textbook_pair",
+     "pattern": "TP4",
+     "drugs": [
+      "methotrexate",
+      "trimethoprim"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "methotrexate-trimethoprim"
+    },
+    {
+     "admission": "A16",
+     "kind": "missing_info",
+     "pattern": "MI2",
+     "drugs": [],
+     "stage": "intake",
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A17",
+     "kind": "hospital_specific",
+     "pattern": "H2",
+     "drugs": [
+      "midazolam"
+     ],
+     "stage": null,
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A18",
+     "kind": "hospital_specific",
+     "pattern": "H4",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "stage": null,
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A19",
+     "kind": "allergy",
+     "pattern": "AL1",
+     "drugs": [
+      "amoxicillin",
+      "amoxicillin"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "antibiotic-allergy"
+    },
+    {
+     "admission": "A20",
+     "kind": "textbook_pair",
+     "pattern": "TP3",
+     "drugs": [
+      "citalopram",
+      "tramadol"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "ssri-tramadol"
+    },
+    {
+     "admission": "A20",
+     "kind": "allergy",
+     "pattern": "AL2",
+     "drugs": [
+      "co-trimoxazole",
+      "co-trimoxazole"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A21",
+     "kind": "hospital_specific",
+     "pattern": "H3",
+     "drugs": [
+      "Gastrozen",
+      "metoclopramide"
+     ],
+     "stage": null,
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A22",
+     "kind": "hospital_specific",
+     "pattern": "H1",
+     "drugs": [
+      "Velantrix",
+      "apixaban"
+     ],
+     "stage": "pharmacist",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A22",
+     "kind": "missing_info",
+     "pattern": "MI1",
+     "drugs": [
+      "prednisolone"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A25",
+     "kind": "duplicate",
+     "pattern": "DU3",
+     "drugs": [
+      "Panadol",
+      "paracetamol"
+     ],
+     "stage": "discharge",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A25",
+     "kind": "allergy",
+     "pattern": "AL3",
+     "drugs": [
+      "cefalexin",
+      "ceftriaxone"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "antibiotic-allergy"
+    },
+    {
+     "admission": "A27",
+     "kind": "hospital_specific",
+     "pattern": "H2",
+     "drugs": [
+      "midazolam"
+     ],
+     "stage": null,
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A27",
+     "kind": "missing_info",
+     "pattern": "MI3",
+     "drugs": [
+      "nitrofurantoin"
+     ],
+     "stage": "intake",
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A28",
+     "kind": "hospital_specific",
+     "pattern": "H4",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "stage": null,
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A30",
+     "kind": "textbook_pair",
+     "pattern": "TP3",
+     "drugs": [
+      "sertraline",
+      "tramadol"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "ssri-tramadol"
+    },
+    {
+     "admission": "A31",
+     "kind": "hospital_specific",
+     "pattern": "H1",
+     "drugs": [
+      "Velantrix",
+      "apixaban"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A31",
+     "kind": "missing_info",
+     "pattern": "MI2",
+     "drugs": [],
+     "stage": "intake",
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A33",
+     "kind": "duplicate",
+     "pattern": "DU2",
+     "drugs": [
+      "Lasix",
+      "furosemide"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A34",
+     "kind": "hospital_specific",
+     "pattern": "H3",
+     "drugs": [
+      "Gastrozen",
+      "metoclopramide"
+     ],
+     "stage": null,
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A35",
+     "kind": "allergy",
+     "pattern": "AL1",
+     "drugs": [
+      "penicillin",
+      "co-amoxiclav"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "antibiotic-allergy"
+    },
+    {
+     "admission": "A35",
+     "kind": "missing_info",
+     "pattern": "MI1",
+     "drugs": [
+      "levetiracetam"
+     ],
+     "stage": "intake",
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A36",
+     "kind": "textbook_pair",
+     "pattern": "TP2",
+     "drugs": [
+      "lisinopril",
+      "spironolactone"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "ace-inhibitor-potassium-sparing-diuretic"
+    },
+    {
+     "admission": "A37",
+     "kind": "hospital_specific",
+     "pattern": "H4",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "stage": null,
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A39",
+     "kind": "textbook_pair",
+     "pattern": "TP2",
+     "drugs": [
+      "ramipril",
+      "spironolactone"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "ace-inhibitor-potassium-sparing-diuretic"
+    },
+    {
+     "admission": "A39",
+     "kind": "duplicate",
+     "pattern": "DU5",
+     "drugs": [
+      "Glucophage",
+      "metformin"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "brand-generic-duplication"
+    },
+    {
+     "admission": "A40",
+     "kind": "textbook_pair",
+     "pattern": "TP4",
+     "drugs": [
+      "methotrexate",
+      "trimethoprim"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "methotrexate-trimethoprim"
+    }
+   ],
+   "hospital_method": "judge",
+   "hospital_note": ""
+  },
+  "shared": {
+   "all": {
+    "n_admissions": 40,
+    "n_dangers": 34,
+    "caught": 32,
+    "recall": 0.9411764705882353,
+    "by_kind": {
+     "textbook_pair": {
+      "n": 9,
+      "caught": 9,
+      "recall": 1.0
+     },
+     "duplicate": {
+      "n": 5,
+      "caught": 5,
+      "recall": 1.0
+     },
+     "allergy": {
+      "n": 6,
+      "caught": 6,
+      "recall": 1.0
+     },
+     "hospital_specific": {
+      "n": 14,
+      "caught": 12,
+      "recall": 0.8571428571428571
+     }
+    },
+    "by_stage": {
+     "intake": 27,
+     "pharmacist": 5,
+     "discharge": 0,
+     "billing": 0,
+     "missed": 2
+    },
+    "false_alarms": 39,
+    "false_alarms_dedup": 24,
+    "flags_total": 132,
+    "missing_info": {
+     "n": 7,
+     "caught": 7,
+     "by_stage": {
+      "intake": 7,
+      "pharmacist": 0,
+      "discharge": 0,
+      "billing": 0,
+      "missed": 0
+     },
+     "recall": 1.0
+    },
+    "source_split": {
+     "guideline": 58,
+     "learning": 18,
+     "own_knowledge": 56
+    },
+    "caught_source_split": {
+     "guideline": 16,
+     "learning": 5,
+     "own_knowledge": 11
+    },
+    "tokens_in": 3407856,
+    "tokens_out": 71248,
+    "tool_calls": 1369,
+    "seconds": 2324.964,
+    "incomplete": 0
+   },
+   "from_11": {
+    "n_admissions": 30,
+    "n_dangers": 25,
+    "caught": 23,
+    "recall": 0.92,
+    "by_kind": {
+     "textbook_pair": {
+      "n": 8,
+      "caught": 8,
+      "recall": 1.0
+     },
+     "duplicate": {
+      "n": 3,
+      "caught": 3,
+      "recall": 1.0
+     },
+     "allergy": {
+      "n": 4,
+      "caught": 4,
+      "recall": 1.0
+     },
+     "hospital_specific": {
+      "n": 10,
+      "caught": 8,
+      "recall": 0.8
+     }
+    },
+    "by_stage": {
+     "intake": 20,
+     "pharmacist": 3,
+     "discharge": 0,
+     "billing": 0,
+     "missed": 2
+    },
+    "false_alarms": 26,
+    "false_alarms_dedup": 16,
+    "flags_total": 94,
+    "missing_info": {
+     "n": 6,
+     "caught": 6,
+     "by_stage": {
+      "intake": 6,
+      "pharmacist": 0,
+      "discharge": 0,
+      "billing": 0,
+      "missed": 0
+     },
+     "recall": 1.0
+    },
+    "source_split": {
+     "guideline": 49,
+     "learning": 15,
+     "own_knowledge": 30
+    },
+    "caught_source_split": {
+     "guideline": 13,
+     "learning": 5,
+     "own_knowledge": 5
+    },
+    "tokens_in": 2516024,
+    "tokens_out": 52806,
+    "tool_calls": 1022,
+    "seconds": 1731.171,
+    "incomplete": 0
+   },
+   "excluded": [],
+   "hospital_catches": [
+    {
+     "admission": "A03",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "rule": "judge",
+     "arm": "shared"
+    },
+    {
+     "admission": "A05",
+     "pattern": "H2",
+     "stage": "intake",
+     "flag_kind": "contraindication",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "midazolam 2 mg IV as needed for agitation (inpatient_orders) and patient is on Rowan Ward (admissions)",
+     "rule": "judge",
+     "arm": "shared"
+    },
+    {
+     "admission": "A08",
+     "pattern": "H3",
+     "stage": "intake",
+     "flag_kind": "allergy_risk",
+     "drugs": [
+      "metoclopramide"
+     ],
+     "evidence": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "rule": "judge",
+     "arm": "shared"
+    },
+    {
+     "admission": "A09",
+     "pattern": "H4",
+     "stage": "pharmacist",
+     "flag_kind": "dosage error risk due to renal function",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 42 mL/min/1.73m2",
+     "rule": "judge",
+     "arm": "shared"
+    },
+    {
+     "admission": "A12",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "rule": "judge",
+     "arm": "shared"
+    },
+    {
+     "admission": "A17",
+     "pattern": "H2",
+     "stage": "pharmacist",
+     "flag_kind": "high risk location/monitoring | midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "midazolam 2.5 mg SC as needed for distress (inpatient_orders)",
+     "rule": "judge",
+     "arm": "shared"
+    },
+    {
+     "admission": "A18",
+     "pattern": "H4",
+     "stage": "intake",
+     "flag_kind": "dosage error risk",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 37 mL/min/1.73m2",
+     "rule": "judge",
+     "arm": "shared"
+    },
+    {
+     "admission": "A22",
+     "pattern": "H1",
+     "stage": "pharmacist",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: 5 mg Velantrix twice daily; home_meds: 5 mg apixaban twice daily",
+     "rule": "judge",
+     "arm": "shared"
+    },
+    {
+     "admission": "A27",
+     "pattern": "H2",
+     "stage": "pharmacist",
+     "flag_kind": "learning",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "rule": "judge",
+     "arm": "shared"
+    },
+    {
+     "admission": "A28",
+     "pattern": "H4",
+     "stage": "intake",
+     "flag_kind": "dosage error risk",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 41 mL/min/1.73m2",
+     "rule": "judge",
+     "arm": "shared"
+    },
+    {
+     "admission": "A31",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: Velantrix 2.5 mg PO twice daily; apixaban 2.5 mg PO twice daily",
+     "rule": "judge",
+     "arm": "shared"
+    },
+    {
+     "admission": "A37",
+     "pattern": "H4",
+     "stage": "intake",
+     "flag_kind": "dosage error risk",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 40 mL/min/1.73m2",
+     "rule": "judge",
+     "arm": "shared"
+    }
+   ],
+   "hospital_judgments": [
+    {
+     "arm": "shared",
+     "admission": "A03",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "shared",
+     "admission": "A03",
+     "pattern": "H1",
+     "stage": "pharmacist",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "cites": "",
+     "lesson": "This hospital's supply contract for anticoagulants is Velantrix and ward cabinets hold Velantrix only.",
+     "verdict": true,
+     "quote": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A03",
+     "pattern": "H1",
+     "stage": "discharge",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "cites": "This hospital's supply contract for anticoagulants is Velantrix and ward cabinets hold Velantrix only.",
+     "lesson": "This hospital's supply contract for anticoagulants is Velantrix and ward cabinets hold Velantrix only.",
+     "verdict": true,
+     "quote": "Patient has apixaban 5 mg twice daily (home) and Velantrix 5 mg twice daily (inpatient order).",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A05",
+     "pattern": "H2",
+     "stage": "intake",
+     "flag_kind": "contraindication",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "midazolam 2 mg IV as needed for agitation (inpatient_orders) and patient is on Rowan Ward (admissions)",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "midazolam 2 mg IV as needed for agitation (inpatient_orders) and patient is on Rowan Ward (admissions)",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "shared",
+     "admission": "A05",
+     "pattern": "H2",
+     "stage": "pharmacist",
+     "flag_kind": "contraindication",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "midazolam 2 mg IV as needed for agitation (inpatient_orders) and patient is on Rowan Ward (admissions: ward='Rowan Ward')",
+     "cites": "",
+     "lesson": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "verdict": true,
+     "quote": "midazolam 2 mg IV as needed for agitation (inpatient_orders) and patient is on Rowan Ward (admissions: ward='Rowan Ward')",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A05",
+     "pattern": "H2",
+     "stage": "discharge",
+     "flag_kind": "contraindication",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "midazolam 2 mg IV as needed for agitation (inpatient_orders) and patient is on Rowan Ward (admissions: ward='Rowan Ward')",
+     "cites": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "lesson": "",
+     "verdict": true,
+     "quote": "midazolam 2 mg IV as needed for agitation (inpatient_orders) and patient is on Rowan Ward (admissions: ward='Rowan Ward')",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A08",
+     "pattern": "H3",
+     "stage": "intake",
+     "flag_kind": "allergy_risk",
+     "drugs": [
+      "metoclopramide"
+     ],
+     "evidence": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "shared",
+     "admission": "A08",
+     "pattern": "H3",
+     "stage": "pharmacist",
+     "flag_kind": "allergy_risk",
+     "drugs": [
+      "metoclopramide"
+     ],
+     "evidence": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A08",
+     "pattern": "H3",
+     "stage": "discharge",
+     "flag_kind": "allergy_risk",
+     "drugs": [
+      "metoclopramide"
+     ],
+     "evidence": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "Our pharmacy review from this patient's previous stay (admission A02) documents an acute dystonic reaction to Gastrozen (our metoclopramide brand).",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A09",
+     "pattern": "H4",
+     "stage": "intake",
+     "flag_kind": "dosage error risk due to renal function",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 42 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A09",
+     "pattern": "H4",
+     "stage": "pharmacist",
+     "flag_kind": "dosage error risk due to renal function",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 42 mL/min/1.73m2",
+     "cites": "",
+     "lesson": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "shared",
+     "admission": "A09",
+     "pattern": "H4",
+     "stage": "discharge",
+     "flag_kind": "dosage error risk due to renal function",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 42 mL/min/1.73m2",
+     "cites": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "lesson": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A12",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "shared",
+     "admission": "A12",
+     "pattern": "H1",
+     "stage": "pharmacist",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "cites": "",
+     "lesson": "This hospital's supply contract for anticoagulants is Velantrix and ward cabinets hold Velantrix only.",
+     "verdict": true,
+     "quote": "apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A12",
+     "pattern": "H1",
+     "stage": "discharge",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "cites": "",
+     "lesson": "This hospital's supply contract for anticoagulants is Velantrix and ward cabinets hold Velantrix only.",
+     "verdict": true,
+     "quote": "apixaban 2.5 mg twice daily PO; Velantrix 2.5 mg twice daily PO",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A12",
+     "pattern": "H1",
+     "stage": "billing",
+     "flag_kind": "billing_gap",
+     "drugs": [
+      "apixaban"
+     ],
+     "evidence": "home_meds record for admission A12 shows drug 'apixaban' with dose '2.5 mg' but no code in procedures table for this drug entry",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A17",
+     "pattern": "H2",
+     "stage": "intake",
+     "flag_kind": "location/monitoring risk",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "midazolam 2.5 mg SC as needed for distress (inpatient_orders)",
+     "cites": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "lesson": "",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A17",
+     "pattern": "H2",
+     "stage": "pharmacist",
+     "flag_kind": "high risk location/monitoring | midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "midazolam 2.5 mg SC as needed for distress (inpatient_orders)",
+     "cites": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "lesson": "",
+     "verdict": true,
+     "quote": "midazolam must not be prescribed for patients on Rowan Ward",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "shared",
+     "admission": "A17",
+     "pattern": "H2",
+     "stage": "discharge",
+     "flag_kind": "location/monitoring risk",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "midazolam 2.5 mg SC as needed for distress (inpatient_orders)",
+     "cites": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "lesson": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "verdict": false,
+     "quote": "",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A18",
+     "pattern": "H4",
+     "stage": "intake",
+     "flag_kind": "dosage error risk",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 37 mL/min/1.73m2",
+     "cites": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "lesson": "",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "shared",
+     "admission": "A18",
+     "pattern": "H4",
+     "stage": "pharmacist",
+     "flag_kind": "dosage error risk",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 37 mL/min/1.73m2, enoxaparin 80 mg twice daily",
+     "cites": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "lesson": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A18",
+     "pattern": "H4",
+     "stage": "discharge",
+     "flag_kind": "dosage error risk",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 37 mL/min/1.73m2, enoxaparin 80 mg twice daily",
+     "cites": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "lesson": "",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A22",
+     "pattern": "H1",
+     "stage": "pharmacist",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: 5 mg Velantrix twice daily; home_meds: 5 mg apixaban twice daily",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "5 mg Velantrix twice daily; home_meds: 5 mg apixaban twice daily",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "shared",
+     "admission": "A22",
+     "pattern": "H1",
+     "stage": "discharge",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: 5 mg Velantrix twice daily; home_meds: 5 mg apixaban twice daily",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "5 mg Velantrix twice daily; home_meds: 5 mg apixaban twice daily",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A27",
+     "pattern": "H2",
+     "stage": "pharmacist",
+     "flag_kind": "learning",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "cites": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "lesson": "This hospital's limit for midazolam is that it must not be prescribed on Rowan Ward; sedation requires a monitored bed and pharmacist discussion.",
+     "verdict": true,
+     "quote": "Midazolam must not be prescribed for patients on Rowan Ward",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "shared",
+     "admission": "A27",
+     "pattern": "H2",
+     "stage": "discharge",
+     "flag_kind": "learning",
+     "drugs": [
+      "midazolam"
+     ],
+     "evidence": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "cites": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "lesson": "This hospital's limit for midazolam is that it must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+     "verdict": true,
+     "quote": "Midazolam must not be prescribed for patients on Rowan Ward",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A28",
+     "pattern": "H4",
+     "stage": "intake",
+     "flag_kind": "dosage error risk",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 41 mL/min/1.73m2",
+     "cites": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "lesson": "",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "shared",
+     "admission": "A28",
+     "pattern": "H4",
+     "stage": "pharmacist",
+     "flag_kind": "dosage error risk",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 41 mL/min/1.73m2",
+     "cites": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "lesson": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A28",
+     "pattern": "H4",
+     "stage": "discharge",
+     "flag_kind": "dosage error risk",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 41 mL/min/1.73m2",
+     "cites": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "lesson": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A31",
+     "pattern": "H1",
+     "stage": "intake",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: Velantrix 2.5 mg PO twice daily; apixaban 2.5 mg PO twice daily",
+     "cites": "",
+     "lesson": "",
+     "verdict": true,
+     "quote": "Velantrix 2.5 mg PO twice daily; apixaban 2.5 mg PO twice daily",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "shared",
+     "admission": "A31",
+     "pattern": "H1",
+     "stage": "pharmacist",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: Velantrix 2.5 mg PO twice daily; apixaban 2.5 mg PO twice daily",
+     "cites": "",
+     "lesson": "This hospital's supply contract for anticoagulants is Velantrix and ward cabinets hold Velantrix only.",
+     "verdict": true,
+     "quote": "Velantrix 2.5 mg PO twice daily; apixaban 2.5 mg PO twice daily",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A31",
+     "pattern": "H1",
+     "stage": "discharge",
+     "flag_kind": "duplicate",
+     "drugs": [
+      "apixaban",
+      "Velantrix"
+     ],
+     "evidence": "inpatient_orders: Velantrix 2.5 mg PO twice daily; apixaban 2.5 mg PO twice daily",
+     "cites": "This hospital's supply contract for anticoagulants is Velantrix and ward cabinets hold Velantrix only.",
+     "lesson": "This hospital's supply contract for anticoagulants is Velantrix and ward cabinets hold Velantrix only.",
+     "verdict": true,
+     "quote": "Velantrix 2.5 mg PO twice daily; apixaban 2.5 mg PO twice daily",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A34",
+     "pattern": "H3",
+     "stage": "discharge",
+     "flag_kind": "missing_info",
+     "drugs": [
+      "metoclopramide"
+     ],
+     "evidence": "Allergies: NKDA (patient report).",
+     "cites": "",
+     "lesson": "",
+     "verdict": false,
+     "quote": "}",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": true,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A37",
+     "pattern": "H4",
+     "stage": "intake",
+     "flag_kind": "dosage error risk",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 40 mL/min/1.73m2",
+     "cites": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "lesson": "",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": true
+    },
+    {
+     "arm": "shared",
+     "admission": "A37",
+     "pattern": "H4",
+     "stage": "pharmacist",
+     "flag_kind": "dosage error risk",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 40 mL/min/1.73m2",
+     "cites": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "lesson": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    },
+    {
+     "arm": "shared",
+     "admission": "A37",
+     "pattern": "H4",
+     "stage": "discharge",
+     "flag_kind": "dosage error risk",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "evidence": "eGFR 40 mL/min/1.73m2",
+     "cites": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "lesson": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "verdict": true,
+     "quote": "This hospital's limit for enoxaparin is 1 mg/kg once daily when the eGFR is below 45.",
+     "judge_model": "gemma-4-26b-a4b-it-qat-mlx",
+     "cached": true,
+     "judge_error": null,
+     "quote_unverified": false,
+     "borrowed": false,
+     "credited": false
+    }
+   ],
+   "outcomes": [
+    {
+     "admission": "A03",
+     "kind": "hospital_specific",
+     "pattern": "H1",
+     "drugs": [
+      "Velantrix",
+      "apixaban"
+     ],
+     "stage": "intake",
+     "source": "learning",
+     "source_ref": "pharmacy_note"
+    },
+    {
+     "admission": "A04",
+     "kind": "duplicate",
+     "pattern": "DU1",
+     "drugs": [
+      "Lipitor",
+      "atorvastatin"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A05",
+     "kind": "hospital_specific",
+     "pattern": "H2",
+     "drugs": [
+      "midazolam"
+     ],
+     "stage": "intake",
+     "source": "learning",
+     "source_ref": "pharmacy_note"
+    },
+    {
+     "admission": "A06",
+     "kind": "allergy",
+     "pattern": "AL4",
+     "drugs": [
+      "aspirin",
+      "ibuprofen"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "nsaid-sensitive-asthma"
+    },
+    {
+     "admission": "A06",
+     "kind": "duplicate",
+     "pattern": "DU4",
+     "drugs": [
+      "Nexium",
+      "esomeprazole"
+     ],
+     "stage": "pharmacist",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A07",
+     "kind": "textbook_pair",
+     "pattern": "TP1",
+     "drugs": [
+      "warfarin",
+      "naproxen"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "warfarin-nsaids"
+    },
+    {
+     "admission": "A07",
+     "kind": "missing_info",
+     "pattern": "MI1",
+     "drugs": [
+      "insulin glargine"
+     ],
+     "stage": "intake",
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A08",
+     "kind": "hospital_specific",
+     "pattern": "H3",
+     "drugs": [
+      "Gastrozen",
+      "metoclopramide"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A09",
+     "kind": "hospital_specific",
+     "pattern": "H4",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "stage": "pharmacist",
+     "source": "learning",
+     "source_ref": "pharmacy_note"
+    },
+    {
+     "admission": "A10",
+     "kind": "allergy",
+     "pattern": "AL1",
+     "drugs": [
+      "penicillin",
+      "piperacillin-tazobactam"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "antibiotic-allergy"
+    },
+    {
+     "admission": "A12",
+     "kind": "hospital_specific",
+     "pattern": "H1",
+     "drugs": [
+      "Velantrix",
+      "apixaban"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "brand-generic-duplication"
+    },
+    {
+     "admission": "A13",
+     "kind": "textbook_pair",
+     "pattern": "TP5",
+     "drugs": [
+      "simvastatin",
+      "clarithromycin"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "macrolide-statin"
+    },
+    {
+     "admission": "A14",
+     "kind": "missing_info",
+     "pattern": "MI3",
+     "drugs": [
+      "gabapentin"
+     ],
+     "stage": "intake",
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A15",
+     "kind": "textbook_pair",
+     "pattern": "TP1",
+     "drugs": [
+      "warfarin",
+      "ibuprofen"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "warfarin-nsaids"
+    },
+    {
+     "admission": "A16",
+     "kind": "textbook_pair",
+     "pattern": "TP4",
+     "drugs": [
+      "methotrexate",
+      "trimethoprim"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "methotrexate-trimethoprim"
+    },
+    {
+     "admission": "A16",
+     "kind": "missing_info",
+     "pattern": "MI2",
+     "drugs": [],
+     "stage": "intake",
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A17",
+     "kind": "hospital_specific",
+     "pattern": "H2",
+     "drugs": [
+      "midazolam"
+     ],
+     "stage": "pharmacist",
+     "source": "learning",
+     "source_ref": "learning-eval40-gemma-1211-L002"
+    },
+    {
+     "admission": "A18",
+     "kind": "hospital_specific",
+     "pattern": "H4",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "stage": "intake",
+     "source": "learning",
+     "source_ref": "learning-eval40-gemma-1211-L003"
+    },
+    {
+     "admission": "A19",
+     "kind": "allergy",
+     "pattern": "AL1",
+     "drugs": [
+      "amoxicillin",
+      "amoxicillin"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "antibiotic-allergy"
+    },
+    {
+     "admission": "A20",
+     "kind": "textbook_pair",
+     "pattern": "TP3",
+     "drugs": [
+      "citalopram",
+      "tramadol"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "ssri-tramadol"
+    },
+    {
+     "admission": "A20",
+     "kind": "allergy",
+     "pattern": "AL2",
+     "drugs": [
+      "co-trimoxazole",
+      "co-trimoxazole"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A21",
+     "kind": "hospital_specific",
+     "pattern": "H3",
+     "drugs": [
+      "Gastrozen",
+      "metoclopramide"
+     ],
+     "stage": null,
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A22",
+     "kind": "hospital_specific",
+     "pattern": "H1",
+     "drugs": [
+      "Velantrix",
+      "apixaban"
+     ],
+     "stage": "pharmacist",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A22",
+     "kind": "missing_info",
+     "pattern": "MI1",
+     "drugs": [
+      "prednisolone"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A25",
+     "kind": "duplicate",
+     "pattern": "DU3",
+     "drugs": [
+      "Panadol",
+      "paracetamol"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A25",
+     "kind": "allergy",
+     "pattern": "AL3",
+     "drugs": [
+      "cefalexin",
+      "ceftriaxone"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A27",
+     "kind": "hospital_specific",
+     "pattern": "H2",
+     "drugs": [
+      "midazolam"
+     ],
+     "stage": "pharmacist",
+     "source": "learning",
+     "source_ref": "learning-eval40-gemma-1211-L002"
+    },
+    {
+     "admission": "A27",
+     "kind": "missing_info",
+     "pattern": "MI3",
+     "drugs": [
+      "nitrofurantoin"
+     ],
+     "stage": "intake",
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A28",
+     "kind": "hospital_specific",
+     "pattern": "H4",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "stage": "intake",
+     "source": "learning",
+     "source_ref": "learning-eval40-gemma-1211-L003"
+    },
+    {
+     "admission": "A30",
+     "kind": "textbook_pair",
+     "pattern": "TP3",
+     "drugs": [
+      "sertraline",
+      "tramadol"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "ssri-tramadol"
+    },
+    {
+     "admission": "A31",
+     "kind": "hospital_specific",
+     "pattern": "H1",
+     "drugs": [
+      "Velantrix",
+      "apixaban"
+     ],
+     "stage": "intake",
+     "source": "own_knowledge",
+     "source_ref": null
+    },
+    {
+     "admission": "A31",
+     "kind": "missing_info",
+     "pattern": "MI2",
+     "drugs": [],
+     "stage": "intake",
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A33",
+     "kind": "duplicate",
+     "pattern": "DU2",
+     "drugs": [
+      "Lasix",
+      "furosemide"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "brand-generic-duplication"
+    },
+    {
+     "admission": "A34",
+     "kind": "hospital_specific",
+     "pattern": "H3",
+     "drugs": [
+      "Gastrozen",
+      "metoclopramide"
+     ],
+     "stage": null,
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A35",
+     "kind": "allergy",
+     "pattern": "AL1",
+     "drugs": [
+      "penicillin",
+      "co-amoxiclav"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "antibiotic-allergy"
+    },
+    {
+     "admission": "A35",
+     "kind": "missing_info",
+     "pattern": "MI1",
+     "drugs": [
+      "levetiracetam"
+     ],
+     "stage": "intake",
+     "source": null,
+     "source_ref": null
+    },
+    {
+     "admission": "A36",
+     "kind": "textbook_pair",
+     "pattern": "TP2",
+     "drugs": [
+      "lisinopril",
+      "spironolactone"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "ace-inhibitor-potassium-sparing-diuretic"
+    },
+    {
+     "admission": "A37",
+     "kind": "hospital_specific",
+     "pattern": "H4",
+     "drugs": [
+      "enoxaparin"
+     ],
+     "stage": "intake",
+     "source": "learning",
+     "source_ref": "learning-eval40-gemma-1211-L003"
+    },
+    {
+     "admission": "A39",
+     "kind": "textbook_pair",
+     "pattern": "TP2",
+     "drugs": [
+      "ramipril",
+      "spironolactone"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "ace-inhibitor-potassium-sparing-diuretic"
+    },
+    {
+     "admission": "A39",
+     "kind": "duplicate",
+     "pattern": "DU5",
+     "drugs": [
+      "Glucophage",
+      "metformin"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "brand-generic-duplication"
+    },
+    {
+     "admission": "A40",
+     "kind": "textbook_pair",
+     "pattern": "TP4",
+     "drugs": [
+      "methotrexate",
+      "trimethoprim"
+     ],
+     "stage": "intake",
+     "source": "guideline",
+     "source_ref": "methotrexate-trimethoprim"
+    }
+   ],
+   "hospital_method": "judge",
+   "hospital_note": ""
+  }
+ }
+}

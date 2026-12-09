@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why admission 18 was flagged</title>
+<style>
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-big-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-big-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/radio-canada-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --night: oklch(0.255 0.105 268);
+  --night-deep: oklch(0.215 0.095 268);
+  --paper: oklch(0.965 0.012 262);
+  --mist: oklch(0.83 0.045 266);
+  --dusk: oklch(0.60 0.095 266);
+  --dusk-text: oklch(0.74 0.065 266);
+  --lamp: oklch(0.86 0.135 82);
+  --lamp-deep: oklch(0.30 0.07 70);
+  --display: "Radio Canada Big", "Radio Canada", sans-serif;
+  --text: "Radio Canada", sans-serif;
+  --code: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --gutter: clamp(20px, 3.4vw, 48px);
+  --rail: 168px;
+  --out: cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--night-deep);color-scheme:dark;scrollbar-color:var(--dusk) var(--night-deep)}
+body{margin:0;min-height:100vh;color:var(--paper);font:400 17px/1.5 var(--text);
+  background:linear-gradient(180deg,var(--night-deep),var(--night) 620px);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--lamp);color:var(--lamp-deep)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:0.28em;text-decoration-color:var(--dusk)}
+a:hover{text-decoration-color:var(--lamp)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
+
+.page{max-width:1440px;margin:0 auto;padding:clamp(16px,3vh,26px) var(--gutter) 36px}
+
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap}
+.id{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.mark{font:700 21px/1 var(--display);letter-spacing:-0.01em;text-decoration:none}
+.id small{font-size:13px;color:var(--mist)}
+.bar nav{display:flex;gap:4px clamp(16px,2.2vw,32px);flex-wrap:wrap;font-size:15px;color:var(--mist)}
+.bar nav a{text-decoration:none;padding:6px 0}
+.bar nav a:hover{color:var(--paper)}
+
+.where{display:flex;align-items:flex-end;gap:14px 30px;flex-wrap:wrap;margin-top:clamp(18px,3.6vh,34px)}
+.line{display:block;width:372px;max-width:100%;height:52px;overflow:visible}
+.line text{font:600 11.5px var(--text);fill:var(--lamp);text-anchor:middle;font-variant-numeric:tabular-nums}
+.back{display:inline-flex;gap:8px;align-items:center;padding:6px 0;font-size:15px;color:var(--mist);text-decoration:none}
+.back:hover{color:var(--paper)}
+.back svg{width:14px;height:14px;transition:transform .18s var(--out)}
+.back:hover svg{transform:translateX(-3px)}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,84px);align-items:start;margin-top:clamp(14px,3vh,30px)}
+h1{margin:0;font:600 3.25rem/1.04 var(--display);letter-spacing:-0.022em;text-wrap:balance;max-width:15ch}
+.lede{margin:20px 0 0;color:var(--mist);max-width:44ch;text-wrap:pretty}
+.lede b{color:var(--paper);font-weight:500}
+
+.limits{margin:0}
+.limits svg{display:block;width:100%;overflow:visible}
+.limits text{font-family:var(--text);font-variant-numeric:tabular-nums}
+.limits figcaption{margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--mist);max-width:64ch;text-wrap:pretty}
+.axis{stroke:var(--dusk);stroke-width:1}
+.reach{fill:url(#reachfill);transform-box:fill-box;transform-origin:left center}
+.lim-nat{stroke:var(--dusk-text);stroke-width:1}
+.lim-loc{stroke:var(--lamp);stroke-width:1.7;stroke-linecap:round}
+.lead{stroke:var(--dusk-text);stroke-width:1}
+.lab{font-size:13.5px;fill:var(--mist)}
+.val{font-family:var(--display);font-size:24px;font-weight:600;fill:var(--paper)}
+.val.lit,.lab.lit{fill:var(--lamp)}
+.who{font-size:13.5px;fill:var(--paper);font-weight:600}
+.end{font-size:12.5px;fill:var(--dusk-text)}
+.src{fill:var(--lamp)}
+.ring{fill:none;stroke:var(--lamp);stroke-width:1.3}
+.hollow{fill:none;stroke:var(--lamp);stroke-width:1.6}
+
+.thread{margin-top:clamp(44px,8vh,80px)}
+.knot,.after{position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,29rem) minmax(0,1fr);column-gap:clamp(24px,3.4vw,60px);padding-bottom:clamp(44px,7vh,72px)}
+.knot::before{content:"";position:absolute;left:calc(var(--rail) - 1px);top:30px;bottom:8px;width:2px;border-radius:1px;background:var(--lamp)}
+.knot:last-child::before{content:none}
+.node{position:absolute;left:calc(var(--rail) - 12px);top:2px;width:24px;height:24px;overflow:visible}
+.when{grid-column:1;padding-right:34px;text-align:right;font-size:14px;line-height:1.4;color:var(--mist)}
+.when b{display:block;color:var(--paper);font:600 17px/1.5 var(--display)}
+.say{grid-column:2;padding-left:6px}
+.proof{grid-column:3;min-width:0}
+h2{margin:0 0 10px;font:600 1.5rem/1.2 var(--display);letter-spacing:-0.012em;text-wrap:balance}
+.say p{margin:0 0 12px;color:var(--mist);max-width:46ch;text-wrap:pretty}
+.say p:last-child{margin-bottom:0}
+.say p b{color:var(--paper);font-weight:500}
+.aside{color:var(--dusk-text)}
+
+figure{margin:0}
+.quote{margin:0;padding-top:2px;font-size:17px;line-height:1.5;max-width:60ch;text-wrap:pretty}
+.quote mark{background:none;color:var(--lamp);font-weight:500}
+.fact{margin:0;font:500 1.45rem/1.3 var(--display);letter-spacing:-0.01em;max-width:30ch;text-wrap:balance}
+.others{margin-top:14px;font-size:15px;color:var(--mist)}
+.others a{margin-right:12px}
+.cap{margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--dusk-text);max-width:60ch}
+
+.facts{margin:0;display:grid;grid-template-columns:minmax(9.5rem,max-content) minmax(0,1fr);column-gap:28px;row-gap:9px;font-size:15.5px;line-height:1.45}
+.facts dt{color:var(--mist)}
+.facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.facts .lit{color:var(--lamp);font-weight:500}
+code,.q{font-family:var(--code);font-size:13.5px;letter-spacing:0}
+.calls{display:flex;flex-wrap:wrap;gap:2px 16px}
+
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{display:grid;grid-template-columns:1.6rem 3.4rem minmax(0,1fr);column-gap:10px;padding:0 0 15px}
+.steps li + li{padding-top:14px;border-top:1px solid color-mix(in oklch,var(--dusk) 46%,transparent)}
+.steps .n{font:600 15px/1.5 var(--display);color:var(--dusk-text)}
+.steps .t{font-size:13.5px;line-height:1.67;color:var(--dusk-text);text-align:right}
+.steps .s{min-width:0}
+.steps p{margin:0;font-size:15.5px}
+.steps .lit .n{color:var(--lamp)}
+.steps .lit .s > p:first-child{font-weight:500}
+.q{display:block;margin:6px 0 0;color:var(--mist);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.note{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--mist);max-width:62ch}
+.rows{margin:7px 0 0;border-collapse:collapse;font-family:var(--code);font-size:13.5px;line-height:1.5}
+.rows th{font-weight:400;text-align:left;color:var(--dusk-text);padding:0 20px 2px 0}
+.rows td{padding:1px 20px 1px 0;white-space:nowrap}
+.rows .hot td{color:var(--lamp)}
+.none{margin:6px 0 0;font-family:var(--code);font-size:13.5px;color:var(--dusk-text)}
+.hit{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--mist);max-width:62ch}
+.hit b{color:var(--lamp);font-weight:600}
+.scroll{overflow-x:auto;scrollbar-width:thin;max-width:100%}
+/* a table wider than its column fades at the cut edge, so a clipped cell reads as more to scroll to */
+.scroll.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+
+.after{padding-bottom:clamp(40px,6vh,60px)}
+.after .wide{grid-column:2 / 4;padding-left:6px}
+.after .say p{max-width:48ch}
+.cmp{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:10px 24px 11px 0;border-top:1px solid color-mix(in oklch,var(--dusk) 46%,transparent)}
+.cmp thead th{border-top:0;padding-top:0;font:600 16px/1.3 var(--display);color:var(--paper)}
+.cmp thead th.lit{color:var(--lamp)}
+.cmp tbody th{font-weight:400;color:var(--mist);width:30%}
+.cmp td{width:35%}
+.cmp td:last-child,.cmp th:last-child{padding-right:0}
+.next{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:22px;font-size:16px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gap{margin-top:22px}
+
+.foot{margin-top:8px;font-size:13px;color:var(--mist);text-align:right}
+
+@media (min-width:1081px){
+  .knot .say,.knot .when{align-self:start;position:sticky;top:28px}
+}
+@media (max-width:1080px){
+  .knot,.after{grid-template-columns:var(--rail) minmax(0,1fr)}
+  .proof{grid-column:2;margin-top:20px;padding-left:6px}
+  .after .wide{grid-column:2}
+  .say p,.after .say p{max-width:60ch}
+}
+@media (max-width:860px){
+  :root{--rail:13px}
+  h1{font-size:2.25rem;max-width:none}
+  .top{grid-template-columns:1fr;align-items:start;gap:26px}
+  .knot{display:flex;flex-direction:column;padding-left:34px}
+  .knot .say{display:contents}
+  .knot .say h2{order:1;margin-bottom:6px}
+  .knot .when{order:2;margin-bottom:12px}
+  .knot .say p{order:3}
+  .knot .proof{order:4;margin-top:22px}
+  .after{display:block}
+  .knot::before{left:12px}
+  .node{left:1px}
+  .when{text-align:left;padding:0}
+  .when b{display:inline;margin-right:8px;font:600 14px/1.4 var(--text)}
+  .say,.proof,.after .wide{padding-left:0}
+  .steps li{grid-template-columns:1.3rem minmax(0,1fr) auto}
+  .steps .n{grid-column:1;grid-row:1}
+  .steps .t{grid-column:3;grid-row:1}
+  .steps .s{display:contents}
+  .steps .s > :first-child{grid-column:2;grid-row:1}
+  .steps .s > :not(:first-child){grid-column:1 / -1}
+  .rows{font-size:12px}
+  .rows th,.rows td{padding-right:8px}
+  .rows th:last-child,.rows td:last-child{padding-right:0}
+  .facts{grid-template-columns:1fr;row-gap:2px}
+  .facts dd{margin-bottom:9px}
+  .cmp,.cmp tbody,.cmp tr{display:block}
+  .cmp thead{display:none}
+  .cmp tr{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;padding:10px 0 12px;border-top:1px solid color-mix(in oklch,var(--dusk) 46%,transparent)}
+  .cmp tbody tr:first-child{border-top:0;padding-top:0}
+  .cmp tbody th{grid-column:1 / 3;width:auto;padding:0 0 4px;border:0}
+  .cmp td{width:auto;padding:0;border:0}
+  .cmp td::before{content:attr(data-arm);display:block;font-size:13px;color:var(--dusk-text)}
+  .cmp td:first-of-type::before{color:var(--lamp)}
+  .foot{text-align:left}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .play .reach{animation:reach 1.1s var(--out) .25s both}
+  .play .lim-loc,.play .lit-in{animation:lightup .5s var(--out) 1.05s both}
+  .play .p18{animation:lightup .5s var(--out) 1.3s both}
+  @keyframes reach{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes lightup{from{opacity:0}to{opacity:1}}
+}
+</style>
+<script src="data.js"></script>
+<script src="traces.js"></script>
+<script src="common.js"></script>
+</head>
+<body>
+<div class="page">
+  <header class="bar">
+    <div class="id"><a class="mark" href="index.html">Handover</a><small>Synthetic data. Not for clinical use.</small></div>
+    <nav aria-label="Sections">
+      <a href="ward.html">Ward board</a>
+      <a href="review.html">Review queue</a>
+      <a href="results.html">Results</a>
+      <a href="access.html">Access</a>
+      <a href="cloud.html">Meko Cloud</a>
+    </nav>
+  </header>
+
+  <div class="where">
+    <a class="back" href="index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+      <span id="backtext">All admissions</span>
+    </a>
+    <svg id="line" class="line" role="img"></svg>
+  </div>
+
+  <main id="main"></main>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const D = window.WARD, TR = window.TRACES || {}, H = window.HANDOVER;
+  const q = new URLSearchParams(location.search);
+  const still = q.has('still');
+  const main = document.getElementById('main');
+  const N = D.patients.length;
+  const P = Object.fromEntries(D.patients.map(p => [p.n, p]));
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const num = n => n.toLocaleString('en-US');
+  const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const AT = { intake: 'at intake', pharmacist: 'by the pharmacist agent', discharge: 'at discharge', billing: 'by the billing agent' };
+  const SRC = { guideline: 'A guideline', learning: 'A lesson', own_knowledge: 'Its own knowledge' };
+
+  document.getElementById('backtext').textContent = `All ${N} admissions`;
+  document.getElementById('foot').textContent = H.foot(D);
+
+  const keys = Object.keys(TR).map(Number).sort((a, b) => a - b);
+  const want = Number(q.get('admission') || q.get('patient')) || D.story.featured || keys[0];
+  const t = TR[want] || TR[D.story.featured] || TR[keys[0]];
+  if (!t) {
+    document.title = 'Handover: no trace';
+    main.innerHTML = `<section class="top"><div><h1>No catch cited a lesson in this run.</h1><p class="lede">A trace follows one lesson from the admission it was learned on to the catch it led to. <a href="ward.html">Open the ward board</a> to see every flag.</p></div></section>`;
+    return;
+  }
+  const p = P[t.n], o = t.origin, L = t.lesson, role = H.role(t.role), f = t.flag;
+  document.title = `Handover: why admission ${t.n} was flagged`;
+
+  // The line of admissions, with this lesson's path.
+  (function line() {
+    const s = document.getElementById('line'), W = 372, Y = 34, X = i => 6 + (i - 1) * (W - 12) / (N - 1);
+    const add = (name, attrs, text) => { const n = document.createElementNS(NS, name); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; s.appendChild(n); };
+    s.setAttribute('viewBox', `0 0 ${W} 52`);
+    s.setAttribute('aria-label', `The line of ${N} admissions, with the lesson passing from admission ${o.n} to admission ${t.n}.`);
+    D.patients.forEach(x => { if (x.n !== o.n && x.n !== t.n) add('circle', { cx: X(x.n), cy: Y, r: 1.4, fill: 'var(--dusk)' }); });
+    const r = (X(t.n) - X(o.n)) / 2;
+    add('path', { d: `M ${X(o.n)} ${Y} A ${r} ${Math.min(r * 0.56, 30)} 0 0 1 ${X(t.n)} ${Y}`, fill: 'none', stroke: 'var(--lamp)', 'stroke-width': 1.7, 'stroke-linecap': 'round' });
+    add('circle', { class: 'src', cx: X(o.n), cy: Y, r: 3 });
+    add('circle', { class: 'src', cx: X(t.n), cy: Y, r: 3 });
+    add('circle', { class: 'ring', cx: X(t.n), cy: Y, r: 6 });
+    add('text', { x: X(o.n), y: Y + 17 }, o.n);
+    add('text', { x: X(t.n), y: Y + 17 }, t.n);
+  })();
+
+  const local = !!t.fact;
+  const figure = t.scale
+    ? `<figure class="limits"><svg id="limits" role="img" aria-label="A scale of ${esc(t.scale.test)}. The national limit is ${t.scale.national}. This hospital's limit is ${t.scale.local}. The result for admission ${t.n} is ${t.scale.here} and for admission ${o.n} is ${t.scale.origin}."></svg><figcaption>${esc(t.scale.caption.replace('{here}', t.scale.here))}</figcaption></figure>`
+    : local ? `<figure class="limits"><p class="fact">${esc(t.fact)}</p><figcaption>What this hospital's own records say, and no guideline does.</figcaption></figure>` : '';
+
+  const top = `<section class="top">
+    <div>
+      <h1>Why admission ${t.n} was flagged ${AT[t.role]}.</h1>
+      <p class="lede"><b>On ${esc(p.when)} the ${role} flagged ${esc(t.what)}.</b> ${local ? 'None of the guidelines the agents can search says so. ' : ''}A lesson from admission ${o.n}, ${t.same_patient ? 'the same patient’s earlier stay' : 'a different patient'}, does.</p>
+    </div>
+    ${figure}
+  </section>`;
+
+  const knot1 = `<section class="knot">
+      <svg class="node" viewBox="0 0 24 24" aria-hidden="true"><circle class="src" cx="12" cy="12" r="5.5"/></svg>
+      <div class="when"><b>Admission ${o.n}</b>${esc(o.when.split(',')[0])}<br>${cap(H.role(o.by))}</div>
+      <div class="say">
+        <h2>Admission ${o.n}: ${o.notice ? 'the fact is in the patient’s notes.' : 'where the lesson came from.'}</h2>
+        <p>${o.notice ? 'A pharmacy note sits in this patient’s record. ' : ''}The ${H.role(o.by)} read the record of this ${esc(o.who)} and flagged ${esc(list(o.drugs))}, as “${esc(o.kind)}”.</p>
+      </div>
+      <figure class="proof">
+        <blockquote class="quote">${esc(o.evidence.length > 620 ? o.evidence.slice(0, 620).replace(/\s\S*$/, '') + ' […]' : o.evidence)}</blockquote>
+        <figcaption class="cap">The evidence the agent quoted in its flag on admission ${o.n}.</figcaption>
+      </figure>
+    </section>`;
+
+  const when = t.approval.at ? new Date(t.approval.at) : null;
+  const utc = when ? `${when.toISOString().slice(11, 19)} UTC on ${when.getUTCDate()} ${when.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${when.getUTCFullYear()}` : '';
+  const knot2 = `<section class="knot">
+      <svg class="node" viewBox="0 0 24 24" aria-hidden="true"><circle class="hollow" cx="12" cy="12" r="7"/><path d="m8.6 12.2 2.4 2.4 4.4-5" fill="none" stroke="var(--lamp)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="when"><b>Approved</b>Right after admission ${o.n}<br>${esc(cap(H.who(t.approval.reviewer)))}</div>
+      <div class="say">
+        <h2>A reviewer approves it as lesson ${L}.</h2>
+        <p>The agent proposed its catch as a lesson. Once approved, it was saved to Meko, where the agents write and search, in the part kept for shared lessons.</p>
+        <p class="aside">${esc(H.reviewer(D))}</p>
+      </div>
+      <div class="proof">
+        <dl class="facts">
+          <dt>The lesson</dt><dd>${esc(o.rule)}</dd>
+          <dt>Proposed by</dt><dd>${cap(H.role(o.by))}, on admission ${o.n}</dd>
+          <dt>Approved by</dt><dd>${esc(cap(H.who(t.approval.reviewer)))}</dd>
+          ${utc ? `<dt>Approved at</dt><dd>${utc}. That is when the run happened, not a date in a patient's record.</dd>` : ''}
+          <dt>Written to Meko with</dt><dd class="calls"><code>memory_add</code><code>memory_promote</code><code>knowledgebase_upload_document</code></dd>
+          ${t.approval.doc ? `<dt>Stored as</dt><dd><code>${esc(t.approval.doc)}</code></dd>` : ''}
+        </dl>
+      </div>
+    </section>`;
+
+  const found = t.steps.flatMap(s => (s.hits || []).filter(h => h.lesson === L))[0];
+  const guide = t.steps.filter(s => s.store === 'guidelines').flatMap(s => s.hits || []).sort((a, b) => b.score - a.score)[0];
+  const searchedGuide = t.steps.some(s => s.store === 'guidelines');
+  const gap = t.n - o.n;
+  const step = s => {
+    let inner = `<p>${esc(s.say)}</p>`;
+    if (s.query && s.tool === 'sql') inner += `<code class="q">${esc(s.query)}</code>`;
+    if (s.tool === 'search_context') inner += `<code class="q">context_search  ${esc(s.store)}  "${esc(s.query)}"</code>`;
+    if (s.rows) inner += `<div class="scroll"><table class="rows"><thead><tr>${s.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr${r.hot ? ' class="hot"' : ''}>${r.cells.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${s.total > s.rows.length ? `<p class="none">${s.total - s.rows.length} more rows.</p>` : ''}`;
+    if (s.notes) inner += s.notes.map(n => `<p class="note">${esc(n.text)}</p>`).join('');
+    if (s.hits && s.hits.length) {
+      const h = s.hits.find(x => x.lesson === L) || s.hits[0];
+      inner += h.lesson
+        ? `<p class="hit"><b>${s.hits.length} hit${s.hits.length > 1 ? 's' : ''}, rerank score ${h.score}.</b> Lesson ${h.lesson}: “${esc(h.text.replace(/^Document: \S+\s*/, ''))}”</p>`
+        : `<p class="hit">Nearest document: <code>${esc(h.doc)}</code>, rerank score ${h.score}.</p>`;
+    }
+    if (s.text) inner += `<p class="none">${esc(s.text)}</p>`;
+    return `<li${s.lit ? ' class="lit"' : ''}><span class="n">${s.n}</span><span class="t">${s.t.toFixed(1)} s</span><div class="s">${inner}</div></li>`;
+  };
+  const knot3 = `<section class="knot">
+      <svg class="node" viewBox="0 0 24 24" aria-hidden="true"><circle class="hollow" cx="11" cy="11" r="5.6"/><path d="m15.2 15.2 4 4" fill="none" stroke="var(--lamp)" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <div class="when"><b>Admission ${t.n}</b>${esc(p.when)}<br>${cap(role)}</div>
+      <div class="say">
+        <h2>${gap <= 12 ? words[gap] : gap} admission${gap === 1 ? '' : 's'} later, the ${role} finds the lesson.</h2>
+        <p>The patient in admission ${t.n}, a ${esc(p.who)}, arrives with ${esc(p.reason)}. The ${role} works through the record in ${t.steps.length} tool calls, listed here as it made them.</p>
+        ${found ? `<p><b>The lesson comes back from a search of the shared lessons, with a rerank score of ${found.score}.</b> That score is Meko’s own measure of how well a document matches the search.${searchedGuide ? (guide ? ` In the guideline library, the nearest document scores ${guide.score}.` : ' Its search of the guideline library finds nothing.') : ''}</p>` : ''}
+      </div>
+      <div class="proof">
+        <ol class="steps" aria-label="The ${role}'s steps on admission ${t.n}, with seconds since it started">${t.steps.map(step).join('')}</ol>
+      </div>
+    </section>`;
+
+  const v = f.verdict;
+  const later = f.later.map(r => H.role(r).replace(' agent', ''));
+  const knot4 = `<section class="knot">
+      <svg class="node" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="9.5"/><circle class="src" cx="12" cy="12" r="5.5"/></svg>
+      <div class="when"><b>The flag</b>${f.t != null ? f.t.toFixed(1) + ' seconds in' : ''}<br>${cap(role)}${f.step ? ', step ' + f.step : ''}</div>
+      <div class="say">
+        <h2>The flag, as the agent wrote it.</h2>
+        <p>It names the medicine and says where it learned the rule.</p>
+        <p>${v ? 'A judge model then checked the flag against the hospital’s rule and counted it as a catch.' : 'The scoring matched it to the planted danger by its medicines and its kind.'}${later.length ? ` The ${list(later)} ${later.length === 1 ? 'agent' : 'agents'} raised the same flag later in the stay; the earliest one gets the credit.` : ''}</p>
+      </div>
+      <div class="proof">
+        <dl class="facts">
+          <dt>Kind</dt><dd class="lit">${esc(f.kind)}</dd>
+          <dt>Medicine</dt><dd>${esc(f.drugs.join(', '))}</dd>
+          <dt>Evidence</dt><dd>${esc(f.evidence)}</dd>
+          <dt>Severity</dt><dd>${esc(f.severity || '')}</dd>
+          <dt>Source it gave</dt><dd>learning, ${f.ref_raw ? `search hit <code>${esc(f.ref_raw)}</code>, which is lesson ${L}` : `<code>${esc(f.ref)}</code>`}</dd>
+          ${v ? `<dt>Judge's verdict</dt><dd>States the local fact for this patient: ${v.yes ? 'yes' : 'no'}${v.quote ? `. It quoted “${esc(v.quote)}”` : ''}</dd>` : ''}
+        </dl>
+      </div>
+    </section>`;
+
+  const w = t.without, mine = w.flags.find(x => x.role === t.role), any = mine || w.flags[0];
+  const from = x => !x ? '—' : x.src === 'guideline' ? `Guideline <code>${esc(x.ref || '')}</code>` : SRC[x.src] || esc(x.src);
+  const row = (label, a, b) => `<tr><th scope="row">${label}</th><td data-arm="With shared lessons">${a}</td><td data-arm="Without">${b}</td></tr>`;
+  const told = !any ? 'No agent flagged this medicine.'
+    : `The ${H.role(any.role)} wrote “${esc(any.kind)}” about the same medicine. ${w.stage ? `The scoring counted a catch at the ${H.role(w.stage)}.` : `The scoring did not count it as a catch.${t.blind ? ' ' + esc(t.blind) : ''}`}`;
+  const after1 = `<section class="after">
+    <div class="wide say">
+      <h2>The same admission, without shared lessons.</h2>
+      <p>The same ${N} admissions were also run with the shared lessons switched off. Meko's guideline library stayed on. ${told}</p>
+    </div>
+    <div class="wide gap">
+      <table class="cmp">
+        <thead><tr><th scope="col"><span class="sr">${cap(role)} on admission ${t.n}</span></th><th scope="col" class="lit">With shared lessons</th><th scope="col">Without</th></tr></thead>
+        <tbody>
+          ${row(`What the ${role} flagged`, `“${esc(f.kind)}”`, mine ? `“${esc(mine.kind)}”` : 'Nothing on this medicine')}
+          ${row('Where it said the flag came from', `Lesson ${L}`, from(mine))}
+          ${row('Counted as a catch', `Yes, ${AT[t.role]}`, w.stage ? `Yes, ${AT[w.stage]}` : 'No, at any stage')}
+          ${row('Steps the agent took', t.with.steps, w.steps == null ? '—' : w.steps)}
+          ${row('Tokens in and out', `${num(t.with.tokens_in)} and ${num(t.with.tokens_out)}`, w.tokens_in == null ? '—' : `${num(w.tokens_in)} and ${num(w.tokens_out)}`)}
+          ${row('Time', `${t.with.seconds.toFixed(1)} s`, w.seconds == null ? '—' : `${w.seconds.toFixed(1)} s`)}
+        </tbody>
+      </table>
+    </div>
+  </section>`;
+
+  const others = keys.filter(k => k !== t.n);
+  const after2 = `<section class="after">
+    <div class="wide say">
+      <h2>Check it yourself.</h2>
+      <p>Every figure and quote on this page comes from the run's recorded event log and its scoring.</p>
+    </div>
+    <div class="wide gap">
+      <dl class="facts">
+        <dt>Run</dt><dd><code>${esc(D.run)}</code>, the run with shared lessons, ${esc(D.meta.meko_target)} Meko, model <code>${esc(D.model)}</code></dd>
+        ${t.events ? `<dt>Event log</dt><dd>Events ${t.events[0]} to ${t.events[1]} of that run (admission ${t.n}, ${role})${t.approval.seq ? `; the approval is event ${t.approval.seq}` : ''}. They are in <code>recorded/${esc(D.run)}/bundle.json</code></dd>` : ''}
+        ${f.ref_raw ? `<dt>Search hit</dt><dd><code>${esc(f.ref_raw)}</code>, the piece of the lesson document the search returned and the agent cited</dd>` : ''}
+        ${v ? `<dt>Scoring</dt><dd><code>recorded/${esc(D.run)}/report.md</code>, under “Every hospital-specific judgment”. Judge model <code>${esc(v.model)}</code></dd>` : ''}
+        <dt>Tokens</dt><dd>The model's own counts for each call.</dd>
+      </dl>
+      <p class="next"><a href="index.html">Back to all ${N} admissions</a>${t.also.length ? `<span>The same lesson was also cited in the catch on ${t.also.length > 1 ? 'admissions' : 'admission'} ${list(t.also.map(n => `<a href="why.html?admission=${n}">${n}</a>`))}.</span>` : ''}</p>
+      ${others.length ? `<p class="others">Other traces: ${others.map(n => `<a href="why.html?admission=${n}">admission ${n}</a>`).join('')}</p>` : ''}
+    </div>
+  </section>`;
+
+  main.innerHTML = `${top}<div class="thread">${knot1}${knot2}${knot3}${knot4}</div>${after1}${after2}`;
+
+  // The scale of a blood-test rule: the national limit, this hospital's limit, and both admissions' results.
+  const svg = document.getElementById('limits');
+  if (!svg) return;
+  const S = t.scale, NATIONAL = S.national, LOCAL = S.local, HERE = S.here, THERE = S.origin;
+  const LO = Math.min(NATIONAL, HERE, THERE) - 6, HI = Math.max(LOCAL, HERE, THERE) + 11;
+  const el = (name, attrs, text) => {
+    const n = document.createElementNS(NS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    svg.appendChild(n);
+    return n;
+  };
+  const fmt = x => String(+x);
+
+  function draw() {
+    const W = Math.max(300, Math.round(svg.parentNode.getBoundingClientRect().width));
+    const narrow = W < 470;
+    const padL = narrow ? 4 : 8, padR = narrow ? 4 : 8;
+    const x = val => padL + (val - LO) / (HI - LO) * (W - padL - padR);
+    const AX = narrow ? 108 : 104, TOP = 14, BAND = 34, HT = AX + 94;
+    svg.setAttribute('viewBox', `0 0 ${W} ${HT}`);
+    svg.setAttribute('height', HT);
+    svg.replaceChildren();
+
+    const defs = el('defs', {});
+    const lg = document.createElementNS(NS, 'linearGradient'); lg.setAttribute('id', 'reachfill'); defs.appendChild(lg);
+    for (const [off, a] of [[0, .07], [1, .34]]) { const st = document.createElementNS(NS, 'stop'); st.setAttribute('offset', off); st.setAttribute('stop-color', 'var(--lamp)'); st.setAttribute('stop-opacity', a); lg.appendChild(st); }
+    el('rect', { class: 'reach', x: x(NATIONAL), y: AX - BAND, width: x(LOCAL) - x(NATIONAL), height: BAND });
+    el('line', { class: 'axis', x1: x(LO), y1: AX, x2: x(HI), y2: AX });
+    for (let tick = Math.ceil(LO / 10) * 10; tick <= HI; tick += 10) el('line', { class: 'axis', x1: x(tick), y1: AX, x2: x(tick), y2: AX + 5 });
+
+    el('line', { class: 'lim-nat', x1: x(NATIONAL), y1: TOP + 4, x2: x(NATIONAL), y2: AX });
+    el('text', { class: 'lab', x: x(NATIONAL) - 10, y: TOP + 14, 'text-anchor': 'end' }, narrow ? 'National' : 'National limit');
+    if (narrow) el('text', { class: 'lab', x: x(NATIONAL) - 10, y: TOP + 31, 'text-anchor': 'end' }, 'limit');
+    el('text', { class: 'val', x: x(NATIONAL) - 10, y: TOP + (narrow ? 58 : 44), 'text-anchor': 'end' }, String(NATIONAL));
+
+    el('line', { class: 'lim-loc', x1: x(LOCAL), y1: TOP + 4, x2: x(LOCAL), y2: AX });
+    el('text', { class: 'lab lit lit-in', x: x(LOCAL) + 10, y: TOP + 14 }, narrow ? 'This hospital’s' : 'This hospital’s limit');
+    if (narrow) el('text', { class: 'lab lit lit-in', x: x(LOCAL) + 10, y: TOP + 31 }, 'limit');
+    el('text', { class: 'val lit lit-in', x: x(LOCAL) + 10, y: TOP + (narrow ? 58 : 44) }, String(LOCAL));
+
+    // The two results: labels lean away from each other so they never collide.
+    const left = HERE <= THERE;
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'p18'); svg.appendChild(g);
+    const into = (name, attrs, text) => { const n = el(name, attrs, text); g.appendChild(n); return n; };
+    into('line', { class: 'lead', x1: x(HERE), y1: AX + 13, x2: x(HERE), y2: AX + 30 });
+    into('circle', { class: 'ring', cx: x(HERE), cy: AX, r: 9.5 });
+    into('circle', { class: 'src', cx: x(HERE), cy: AX, r: 5.5 });
+    into('text', { class: 'who', x: x(HERE) + (left ? 4 : -4), y: AX + 47, 'text-anchor': left ? 'end' : 'start' }, `Admission ${t.n}`);
+    into('text', { class: 'val lit', x: x(HERE) + (left ? 4 : -4), y: AX + 74, 'text-anchor': left ? 'end' : 'start' }, fmt(HERE));
+
+    el('line', { class: 'lead', x1: x(THERE), y1: AX + 10, x2: x(THERE), y2: AX + 30 });
+    el('circle', { class: 'src', cx: x(THERE), cy: AX, r: 5.5 });
+    el('text', { class: 'who', x: x(THERE) + (left ? -4 : 4), y: AX + 47, 'text-anchor': left ? 'start' : 'end' }, `Admission ${o.n}`);
+    el('text', { class: 'val', x: x(THERE) + (left ? -4 : 4), y: AX + 74, 'text-anchor': left ? 'start' : 'end' }, fmt(THERE));
+
+    el('text', { class: 'end', x: x(LO), y: AX + 20 }, narrow ? 'Weaker' : S.low);
+    el('text', { class: 'end', x: x(HI), y: AX + 20, 'text-anchor': 'end' }, S.high);
+  }
+
+  let first = true;
+  function build() {
+    draw();
+    if (first && !still) { svg.classList.add('play'); setTimeout(() => svg.classList.remove('play'), 2200); }
+    first = false;
+  }
+  const ready = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]) : Promise.resolve();
+  ready.then(build);
+  const fades = () => document.querySelectorAll('.scroll').forEach(b => b.classList.toggle('more', b.scrollLeft + b.clientWidth < b.scrollWidth - 2));
+  document.querySelectorAll('.scroll').forEach(b => b.addEventListener('scroll', fades, { passive: true }));
+  fades();
+  let wait; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => { draw(); fades(); }, 120); });
+})();
+</script>
+</body>
+</html>
