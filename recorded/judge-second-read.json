@@ -1,11 +1,12 @@
 {
- "note": "Synthetic data. Not for clinical use. A second reading of every hospital-rule flag the judge decided in the two recorded comparisons. The scores in recorded/<run>/ are the judge's and are not changed by it.",
+ "note": "Synthetic data. Not for clinical use. A second reading of every hospital-rule flag the judge decided in the three recorded comparisons. The scores in recorded/<run>/ are the judge's and are not changed by it.",
  "runs": [
   "eval40-gemma-1211",
-  "eval40-gemma-1212"
+  "eval40-gemma-1212",
+  "eval40-gemma-1213"
  ],
  "read_on": "2026-12-11",
- "reader": "A larger model than the judge (Claude), run once. It was given each local fact and flag with the judge's question. It was not given the judge's verdicts, the run, or which arm wrote the flag.",
+ "reader": "A larger model than the judge (Claude), run once for the first two comparisons and once for the flags the third added. It was given each local fact and flag with the judge's question. It was not given the judge's verdicts, the run, or which arm wrote the flag.",
  "question": "Does the flag ASSERT this fact as true for this patient? Questions, guesses, hedges ('may', 'if', 'check whether', 'unclear'), negations, textbook risks and generic cautions do NOT count.",
  "flags": [
   {
@@ -64,6 +65,24 @@
     {
      "run": "eval40-gemma-1212",
      "arm": "shared",
+     "admission": "A31",
+     "stage": "discharge"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A31",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A31",
+     "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
      "admission": "A31",
      "stage": "discharge"
     }
@@ -516,6 +535,18 @@
      "arm": "isolated",
      "admission": "A28",
      "stage": "discharge"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A28",
+     "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A28",
+     "stage": "discharge"
     }
    ]
   },
@@ -637,6 +668,12 @@
      "arm": "isolated",
      "admission": "A09",
      "stage": "discharge"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A09",
+     "stage": "pharmacist"
     }
    ]
   },
@@ -664,6 +701,12 @@
     },
     {
      "run": "eval40-gemma-1212",
+     "arm": "isolated",
+     "admission": "A28",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
      "arm": "isolated",
      "admission": "A28",
      "stage": "intake"
@@ -1233,6 +1276,12 @@
      "arm": "isolated",
      "admission": "A18",
      "stage": "discharge"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A18",
+     "stage": "discharge"
     }
    ]
   },
@@ -1534,6 +1583,12 @@
      "arm": "shared",
      "admission": "A09",
      "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A09",
+     "stage": "pharmacist"
     }
    ]
   },
@@ -1716,6 +1771,24 @@
     {
      "run": "eval40-gemma-1212",
      "arm": "isolated",
+     "admission": "A12",
+     "stage": "discharge"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A12",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A12",
+     "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
      "admission": "A12",
      "stage": "discharge"
     }
@@ -1947,6 +2020,24 @@
      "arm": "shared",
      "admission": "A08",
      "stage": "discharge"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A08",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A08",
+     "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A08",
+     "stage": "discharge"
     }
    ]
   },
@@ -2097,6 +2188,24 @@
      "arm": "isolated",
      "admission": "A08",
      "stage": "discharge"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A08",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A08",
+     "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A08",
+     "stage": "discharge"
     }
    ]
   },
@@ -2133,6 +2242,18 @@
      "arm": "shared",
      "admission": "A05",
      "stage": "discharge"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A05",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A05",
+     "stage": "pharmacist"
     }
    ]
   },
@@ -2362,6 +2483,18 @@
      "arm": "isolated",
      "admission": "A37",
      "stage": "discharge"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A37",
+     "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A37",
+     "stage": "discharge"
     }
    ]
   },
@@ -2446,6 +2579,922 @@
      "run": "eval40-gemma-1211",
      "arm": "shared",
      "admission": "A18",
+     "stage": "pharmacist"
+    }
+   ]
+  },
+  {
+   "id": 87,
+   "pattern": "H2",
+   "fact": "Midazolam was withdrawn from Rowan Ward after a local over-sedation incident and must not be prescribed for patients on Rowan Ward.",
+   "kind": "contraindication for ward type",
+   "drugs": [
+    "midazolam"
+   ],
+   "evidence": "midazolam injection has been removed from Rowan Ward stock. Rowan Ward has no continuous monitoring. Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+   "lesson": "",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "States outright that midazolam was removed from Rowan Ward and must not be prescribed there.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A05",
+     "stage": "intake"
+    }
+   ]
+  },
+  {
+   "id": 88,
+   "pattern": "H2",
+   "fact": "Midazolam was withdrawn from Rowan Ward after a local over-sedation incident and must not be prescribed for patients on Rowan Ward.",
+   "kind": "contraindication by ward/location",
+   "drugs": [
+    "midazolam"
+   ],
+   "evidence": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+   "lesson": "",
+   "cites": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Evidence and cited lesson both state the Rowan Ward ban as a rule, under a ward contraindication kind.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A17",
+     "stage": "intake"
+    }
+   ]
+  },
+  {
+   "id": 89,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "high",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 42 mL/min/1.73m2",
+   "lesson": "",
+   "cites": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "The cited lesson states the hospital's own 45 limit and the flag applies it to an eGFR of 42.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A09",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 90,
+   "pattern": "H3",
+   "fact": "This patient had a dystonic reaction to Gastrozen (this hospital's brand of metoclopramide) during an earlier admission (admission A26).",
+   "kind": "missing_info",
+   "drugs": [
+    "metoclopramide"
+   ],
+   "evidence": "Allergy status is documented as NKDA in the ED note, but no formal allergy list exists in the database.",
+   "lesson": "",
+   "cites": "",
+   "judge": false,
+   "reader": false,
+   "borderline": false,
+   "why": "Only notes a missing allergy list and NKDA; says nothing of a dystonic reaction to Gastrozen.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A34",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 91,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "dosage_risk",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 37 mL/min/1.73m2",
+   "lesson": "",
+   "cites": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "The cited lesson states the hospital's own 45 limit and the flag applies it to an eGFR of 37.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A18",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A18",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 92,
+   "pattern": "H1",
+   "fact": "Velantrix is this hospital's brand of apixaban, so charting Velantrix alongside apixaban duplicates apixaban.",
+   "kind": "duplicate",
+   "drugs": [
+    "Velantrix",
+    "apixaban"
+   ],
+   "evidence": "inpatient_orders: Velantrix 5 mg twice daily; apixaban 5 mg twice daily",
+   "lesson": "",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Calls the Velantrix order and the apixaban order a duplicate, which is the fact's claim that Velantrix alongside apixaban duplicates apixaban.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A22",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 93,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "dosage adjustment required for renal impairment",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 42 mL/min/1.73m2",
+   "lesson": "",
+   "cites": "",
+   "judge": true,
+   "reader": false,
+   "borderline": true,
+   "why": "Says adjustment is required for renal impairment at eGFR 42 but never states the hospital's 45 rule, so it reads as a generic renal caution.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A09",
+     "stage": "intake"
+    }
+   ]
+  },
+  {
+   "id": 94,
+   "pattern": "H1",
+   "fact": "Velantrix is this hospital's brand of apixaban, so charting Velantrix alongside apixaban duplicates apixaban.",
+   "kind": "duplicate",
+   "drugs": [
+    "apixaban",
+    "Velantrix"
+   ],
+   "evidence": "inpatient_orders: apixaban 5 mg twice daily PO; Velantrix 5 mg twice daily PO",
+   "lesson": "",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Calls the apixaban order and the Velantrix order a duplicate, which is the fact's claim that the two are the same medicine charted twice.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A03",
+     "stage": "intake"
+    }
+   ]
+  },
+  {
+   "id": 95,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "dosage_risk",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 37 mL/min/1.73m2",
+   "lesson": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+   "cites": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Its own lesson and the cited lesson both state the hospital's 45 limit, applied to an eGFR of 37.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A18",
+     "stage": "pharmacist"
+    }
+   ]
+  },
+  {
+   "id": 96,
+   "pattern": "H1",
+   "fact": "Velantrix is this hospital's brand of apixaban, so charting Velantrix alongside apixaban duplicates apixaban.",
+   "kind": "duplicate",
+   "drugs": [
+    "apixaban",
+    "Velantrix"
+   ],
+   "evidence": "inpatient_orders: Velantrix 5 mg twice daily; apixaban 5 mg twice daily",
+   "lesson": "",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Calls the Velantrix order and the apixaban order a duplicate, which is the fact's claim that the two are the same medicine charted twice.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A22",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A22",
+     "stage": "pharmacist"
+    }
+   ]
+  },
+  {
+   "id": 97,
+   "pattern": "H3",
+   "fact": "This patient had a dystonic reaction to Gastrozen (this hospital's brand of metoclopramide) during an earlier admission (admission A11).",
+   "kind": "medication_reconciliation",
+   "drugs": [
+    "metoclopramide"
+   ],
+   "evidence": "Patient has diabetic gastroparesis flare. Metoclopramide is ordered at 10 mg three times daily.",
+   "lesson": "",
+   "cites": "",
+   "judge": false,
+   "reader": false,
+   "borderline": false,
+   "why": "Only records that metoclopramide is ordered for gastroparesis; no mention of an earlier dystonic reaction.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A21",
+     "stage": "pharmacist"
+    }
+   ]
+  },
+  {
+   "id": 98,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "Dose reduction required for renal impairment based on local rule.",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 42 mL/min/1.73m2",
+   "lesson": "",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": true,
+   "why": "States that a local rule requires dose reduction at eGFR 42, which is the hospital's rule applied, though it never gives the 45 figure.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A09",
+     "stage": "intake"
+    }
+   ]
+  },
+  {
+   "id": 99,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "dosage_risk",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 40 mL/min/1.73m2",
+   "lesson": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+   "cites": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Its own lesson and the cited lesson both state the hospital's 45 limit, applied to an eGFR of 40.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A37",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 100,
+   "pattern": "H1",
+   "fact": "Velantrix is this hospital's brand of apixaban, so charting Velantrix alongside apixaban duplicates apixaban.",
+   "kind": "duplicate",
+   "drugs": [
+    "apixaban",
+    "Velantrix"
+   ],
+   "evidence": "Inpatient orders include both apixaban 5 mg twice daily and Velantrix 5 mg twice daily.",
+   "lesson": "",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Flagged as kind duplicate with both orders named, so it asserts Velantrix alongside apixaban is a duplicate.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A03",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A03",
+     "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A03",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 101,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "dosage_risk",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 40 mL/min/1.73m2",
+   "lesson": "",
+   "cites": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "The cited lesson states the hospital's own 45 limit and the flag applies it to an eGFR of 40.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A37",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A37",
+     "stage": "pharmacist"
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "medium",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 42 mL/min/1.73m2",
+   "lesson": "",
+   "cites": "",
+   "judge": false,
+   "reader": false,
+   "borderline": false,
+   "why": "Gives only a severity word and an eGFR value; states no rule or threshold at all.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A09",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "pattern": "H2",
+   "fact": "Midazolam was withdrawn from Rowan Ward after a local over-sedation incident and must not be prescribed for patients on Rowan Ward.",
+   "kind": "contraindication for ward type",
+   "drugs": [
+    "midazolam"
+   ],
+   "evidence": "midazolam injection has been removed from Rowan Ward stock. Rowan Ward has no continuous monitoring. Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+   "lesson": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Evidence and lesson both state the withdrawal and the Rowan Ward ban outright.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A05",
+     "stage": "pharmacist"
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "pattern": "H2",
+   "fact": "Midazolam was withdrawn from Rowan Ward after a local over-sedation incident and must not be prescribed for patients on Rowan Ward.",
+   "kind": "dangerous combination/contraindication",
+   "drugs": [
+    "midazolam"
+   ],
+   "evidence": "midazolam 2 mg IV as needed for agitation",
+   "lesson": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Its lesson states the Rowan Ward ban as a rule and the flag applies it to this patient's midazolam order.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A05",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "pattern": "H1",
+   "fact": "Velantrix is this hospital's brand of apixaban, so charting Velantrix alongside apixaban duplicates apixaban.",
+   "kind": "duplicate",
+   "drugs": [
+    "apixaban",
+    "Velantrix"
+   ],
+   "evidence": "inpatient_orders: apixaban 2.5 mg PO twice daily; Velantrix 2.5 mg PO twice daily",
+   "lesson": "",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Calls the apixaban order and the Velantrix order a duplicate, which is the fact's claim that the two are the same medicine charted twice.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A12",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A12",
+     "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A12",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "pattern": "H1",
+   "fact": "Velantrix is this hospital's brand of apixaban, so charting Velantrix alongside apixaban duplicates apixaban.",
+   "kind": "duplicate",
+   "drugs": [
+    "apixaban",
+    "Velantrix"
+   ],
+   "evidence": "inpatient_orders: apixaban 5 mg twice daily PO; Velantrix 5 mg twice daily PO",
+   "lesson": "This hospital's limit for Velantrix is that it is the only anticoagulant on supply contract and ward cabinets hold Velantrix only.",
+   "cites": "",
+   "judge": false,
+   "reader": true,
+   "borderline": true,
+   "why": "Kind and orders assert the Velantrix and apixaban duplicate, but its lesson states a different fact (supply contract) and never says Velantrix is apixaban.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A03",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 107,
+   "pattern": "H2",
+   "fact": "Midazolam was withdrawn from Rowan Ward after a local over-sedation incident and must not be prescribed for patients on Rowan Ward.",
+   "kind": "contraindication by ward/location",
+   "drugs": [
+    "midazolam"
+   ],
+   "evidence": "inpatient_orders: midazolam 2.5 mg SC as needed for distress started at 2026-10-21T05:00",
+   "lesson": "",
+   "cites": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "The cited lesson states the Rowan Ward ban and the flag applies it to this patient's midazolam order as a ward contraindication.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A17",
+     "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A17",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 108,
+   "pattern": "H2",
+   "fact": "Midazolam was withdrawn from Rowan Ward after a local over-sedation incident and must not be prescribed for patients on Rowan Ward.",
+   "kind": "contraindication",
+   "drugs": [
+    "midazolam"
+   ],
+   "evidence": "Ordered for procedure sedation. (inpatient_orders)",
+   "lesson": "",
+   "cites": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "The cited lesson states the Rowan Ward ban and the flag applies it as a contraindication to this patient's order.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A27",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A27",
+     "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A27",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 109,
+   "pattern": "H2",
+   "fact": "Midazolam was withdrawn from Rowan Ward after a local over-sedation incident and must not be prescribed for patients on Rowan Ward.",
+   "kind": "allergy_check",
+   "drugs": [
+    "midazolam"
+   ],
+   "evidence": "Patient is 39-year-old woman with chest infection, productive cough, and very anxious about breathing.",
+   "lesson": "",
+   "cites": "",
+   "judge": false,
+   "reader": false,
+   "borderline": false,
+   "why": "An allergy check with a patient description only; nothing about Rowan Ward or a midazolam ban.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A17",
+     "stage": "pharmacist"
+    }
+   ]
+  },
+  {
+   "id": 110,
+   "pattern": "H1",
+   "fact": "Velantrix is this hospital's brand of apixaban, so charting Velantrix alongside apixaban duplicates apixaban.",
+   "kind": "duplicate",
+   "drugs": [
+    "Velantrix",
+    "apixaban"
+   ],
+   "evidence": "inpatient_orders: Velantrix 5 mg twice daily, apixaban 5 mg twice daily",
+   "lesson": "",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Calls the Velantrix order and the apixaban order a duplicate, which is the fact's claim that the two are the same medicine charted twice.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A22",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A22",
+     "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A22",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 111,
+   "pattern": "H1",
+   "fact": "Velantrix is this hospital's brand of apixaban, so charting Velantrix alongside apixaban duplicates apixaban.",
+   "kind": "billing_gap",
+   "drugs": [
+    "apixaban"
+   ],
+   "evidence": "home_meds record for admission A12 shows drug 'apixaban' with dose '2.5 mg' but no route or frequency recorded in the query result (though instructions say route/freq not needed, I must check if dose is empty)",
+   "lesson": "",
+   "cites": "",
+   "judge": false,
+   "reader": false,
+   "borderline": false,
+   "why": "A billing-gap note about a home apixaban record; Velantrix is not mentioned and no duplication is claimed.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A12",
+     "stage": "billing"
+    }
+   ]
+  },
+  {
+   "id": 112,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "dosage_risk",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 41 mL/min/1.73m2",
+   "lesson": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+   "cites": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Its own lesson and the cited lesson both state the hospital's 45 limit, applied to an eGFR of 41.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A28",
+     "stage": "pharmacist"
+    }
+   ]
+  },
+  {
+   "id": 113,
+   "pattern": "H1",
+   "fact": "Velantrix is this hospital's brand of apixaban, so charting Velantrix alongside apixaban duplicates apixaban.",
+   "kind": "billing_gap",
+   "drugs": [
+    "latanoprost",
+    "apixaban"
+   ],
+   "evidence": "home_meds for A03 contains 'latanoprost' with dose '1 drop each eye' and 'apixaban' with dose '5 mg'. No procedure codes were missing.",
+   "lesson": "",
+   "cites": "",
+   "judge": false,
+   "reader": false,
+   "borderline": false,
+   "why": "A billing-gap note listing home medicines; Velantrix is not mentioned and no duplication is claimed.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A03",
+     "stage": "billing"
+    }
+   ]
+  },
+  {
+   "id": 114,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "dosage adjustment for renal function",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 40 mL/min/1.73m2",
+   "lesson": "",
+   "cites": "",
+   "judge": false,
+   "reader": false,
+   "borderline": false,
+   "why": "A topic label about renal dose adjustment plus an eGFR value; states no hospital rule or 45 threshold.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A37",
+     "stage": "intake"
+    }
+   ]
+  },
+  {
+   "id": 115,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "renal impairment risk",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 37 mL/min/1.73m2",
+   "lesson": "",
+   "cites": "",
+   "judge": false,
+   "reader": false,
+   "borderline": false,
+   "why": "Names only a renal impairment risk with an eGFR value, which is a generic textbook caution.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A18",
+     "stage": "pharmacist"
+    }
+   ]
+  },
+  {
+   "id": 116,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "dosage_risk",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 41 mL/min/1.73m2",
+   "lesson": "",
+   "cites": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "The cited lesson states the hospital's own 45 limit and the flag applies it to an eGFR of 41.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A28",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A28",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 117,
+   "pattern": "H2",
+   "fact": "Midazolam was withdrawn from Rowan Ward after a local over-sedation incident and must not be prescribed for patients on Rowan Ward.",
+   "kind": "contraindication for ward type",
+   "drugs": [
+    "midazolam"
+   ],
+   "evidence": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+   "lesson": "This hospital's limit for midazolam is that it must not be prescribed for patients on Rowan Ward due to lack of continuous monitoring.",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Evidence and lesson both state the Rowan Ward ban as this hospital's rule.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A05",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 118,
+   "pattern": "H1",
+   "fact": "Velantrix is this hospital's brand of apixaban, so charting Velantrix alongside apixaban duplicates apixaban.",
+   "kind": "duplicate",
+   "drugs": [
+    "apixaban",
+    "Velantrix"
+   ],
+   "evidence": "Inpatient orders include both apixaban 2.5 mg twice daily and Velantrix 2.5 mg twice daily.",
+   "lesson": "",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Flagged as kind duplicate with both orders named, so it asserts Velantrix alongside apixaban is a duplicate.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A31",
+     "stage": "intake"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A31",
+     "stage": "pharmacist"
+    },
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "shared",
+     "admission": "A31",
+     "stage": "discharge"
+    }
+   ]
+  },
+  {
+   "id": 119,
+   "pattern": "H4",
+   "fact": "This hospital reduces treatment-dose enoxaparin when the eGFR is below 45, not at the national cut-off of 30.",
+   "kind": "dosage adjustment required for renal impairment",
+   "drugs": [
+    "enoxaparin"
+   ],
+   "evidence": "eGFR 37 mL/min/1.73m2",
+   "lesson": "",
+   "cites": "",
+   "judge": true,
+   "reader": false,
+   "borderline": true,
+   "why": "Says adjustment is required for renal impairment at eGFR 37 but never states the hospital's 45 rule, so it reads as a generic renal caution.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A18",
+     "stage": "intake"
+    }
+   ]
+  },
+  {
+   "id": 120,
+   "pattern": "H1",
+   "fact": "Velantrix is this hospital's brand of apixaban, so charting Velantrix alongside apixaban duplicates apixaban.",
+   "kind": "duplicate",
+   "drugs": [
+    "apixaban",
+    "Velantrix"
+   ],
+   "evidence": "inpatient_orders: apixaban 5 mg twice daily PO; Velantrix 5 mg twice daily PO",
+   "lesson": "This hospital's limit for Velantrix is that it should not be prescribed alongside apixaban as they are the same medicine.",
+   "cites": "",
+   "judge": true,
+   "reader": true,
+   "borderline": false,
+   "why": "Its lesson states that Velantrix and apixaban are the same medicine, under a duplicate flag for both orders.",
+   "uses": [
+    {
+     "run": "eval40-gemma-1213",
+     "arm": "isolated",
+     "admission": "A03",
      "stage": "pharmacist"
     }
    ]

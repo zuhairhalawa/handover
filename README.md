@@ -44,10 +44,11 @@ What this does not show:
 - Three comparisons give a direction, not a range.
 - The dangers are planted by this project's own generator.
 - The agents and the judge run on the same small local model, and no person checked the judge's
-  verdicts. A larger model read the 86 judged flags of the first two comparisons without seeing the
-  judge's answers and agreed on 81. The five differences change one score: in the second comparison, the run without
-  shared lessons would have 27 of 34 instead of 28. The scores shown are the judge's. Both answers
-  for every flag are in `recorded/judge-second-read.json`.
+  verdicts. A larger model read the 120 judged flags of the three comparisons without seeing the
+  judge's answers and agreed on 112. The eight differences change two scores, both for the run
+  without shared lessons: 27 of 34 instead of 28 in the second comparison, and 26 instead of 27 in
+  the third. The scores shown are the judge's. Both answers for every flag are in
+  `recorded/judge-second-read.json`.
 - A script approved the lessons in these runs. In the product that is a hospital pharmacist.
 
 The results page says the same, with every count linked to the admission behind it.

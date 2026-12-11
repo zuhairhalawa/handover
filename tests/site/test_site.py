@@ -272,10 +272,11 @@ def test_site_command_takes_a_second_reading_by_its_file(bundle, tmp_path):
     assert missing.exit_code != 0 and "second reading" in missing.output
 
 
-def test_the_recorded_second_reading_covers_every_judged_flag_of_both_comparisons():
+def test_the_recorded_second_reading_covers_every_judged_flag_of_every_comparison():
     from handover.site.data import second_read_summary
     root = Path(__file__).resolve().parents[2] / "recorded"
     doc = json.loads((root / "judge-second-read.json").read_text())
+    assert doc["runs"] == sorted(p.parent.name for p in root.glob("*/scores.json"))  # no scored run left out
     asked = set()
     for run in doc["runs"]:
         scores = json.loads((root / run / "scores.json").read_text())
