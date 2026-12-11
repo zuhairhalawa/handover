@@ -381,6 +381,33 @@ def _repeats(scores: dict, others) -> list[dict]:
     return sorted(out, key=lambda r: r["started"] or "")
 
 
+def second_read_summary(doc: dict) -> dict:
+    """What a second reading of the judged flags says (``recorded/judge-second-read.json``), in counts.
+
+    Each flag holds the judge's answer and the second reader's, and the admissions it was raised on. A hospital-rule
+    danger counts as caught in a run when any flag raised on it there was answered yes. ``changes`` lists the runs
+    where the two readers would not count the same dangers. The scores stay the judge's."""
+    try:
+        flags = doc["flags"]
+        caught: dict[tuple[str, str], dict[str, set]] = {}
+        for f in flags:
+            for u in f["uses"]:
+                c = caught.setdefault((u["run"], u["arm"]), {"judge": set(), "reader": set()})
+                for who in ("judge", "reader"):
+                    if f[who]:
+                        c[who].add((u["admission"], f["pattern"]))
+        return {
+            "flags": len(flags), "same": sum(1 for f in flags if bool(f["judge"]) == bool(f["reader"])),
+            "judge_only": sum(1 for f in flags if f["judge"] and not f["reader"]),
+            "reader_only": sum(1 for f in flags if f["reader"] and not f["judge"]),
+            "runs": sorted({run for run, _ in caught}), "read_on": doc.get("read_on") or "",
+            "changes": [{"run": run, "arm": arm, "judge": len(c["judge"]), "reader": len(c["reader"])}
+                        for (run, arm), c in sorted(caught.items()) if c["judge"] != c["reader"]],
+        }
+    except (KeyError, TypeError) as e:
+        raise SiteError(f"the second reading is not in the expected form: {e!r}") from e
+
+
 # -- traces --------------------------------------------------------------------------------------------------
 
 def _stage(bundle: dict, arm: str, aid: str, role: str) -> dict | None:

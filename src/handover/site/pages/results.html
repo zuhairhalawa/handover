@@ -353,6 +353,14 @@ h2{margin:0 0 10px;font:600 1.5rem/1.2 var(--display);letter-spacing:-0.012em;te
   const adm = a => `The ${a.length === 1 ? 'danger on admission' : 'dangers on admissions'} ${list(a.map(k => `<a href="ward.html?patient=${k}">${k}</a>`))}`;
   const inRun = (label, i) => i === 0 ? label : `<span class="rep"><span class="m">${label}, </span>in ${nameOf(i)}</span>`;
   const inSome = R.length === 1 ? 'one of the two comparisons' : 'some of the comparisons';
+  // A second reading of the judged flags (`handover site --second-read`): counts only, the scores stay the judge's.
+  const SR = D.second_read, runName = run => { const i = [D.run, ...R.map(r => r.run)].indexOf(run); return i < 0 ? `run <code>${esc(run)}</code>` : nameOf(i); };
+  const srChange = c => `in ${runName(c.run)}, the run ${c.arm === 'shared' ? 'with shared lessons' : 'without shared lessons'} would have caught ${c.reader} of this hospital’s own rules, not ${c.judge}`;
+  const secondRead = !SR ? '' : ` A larger model then read the ${SR.flags} different flags the judge decided${SR.runs.length > 1 ? ` across the ${word(SR.runs.length)} comparisons` : ''}, without seeing the judge’s answers, and gave the same answer on ${SR.same}.`
+    + (SR.flags === SR.same ? '' : SR.changes.length
+      ? ` The ${word(SR.flags - SR.same)} ${plural(SR.flags - SR.same, 'difference changes', 'differences change')} ${word(SR.changes.length)} ${plural(SR.changes.length, 'score', 'scores')}: ${list(SR.changes.map(srChange))}.`
+      : ` The ${word(SR.flags - SR.same)} ${plural(SR.flags - SR.same, 'difference changes', 'differences change')} no score.`)
+    + ' The scores on this page are the judge’s.';
   const clock = iso => { const t = new Date(iso); return `${t.getUTCDate()} ${t.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })}, ${String(t.getUTCHours()).padStart(2, '0')}:${String(t.getUTCMinutes()).padStart(2, '0')} UTC`; };
   const ahead = ALLC.every(c => c.shared.caught > c.isolated.caught);
   const sameSetup = R.every(r => r.model === D.model && r.seed === M.seed);
@@ -454,7 +462,7 @@ h2{margin:0 0 10px;font:600 1.5rem/1.2 var(--display);letter-spacing:-0.012em;te
         ${D.meta.scripted
           ? `<li><b>A script decided every lesson.</b> It approved ${LS.filter(l => l.status === 'approved').length} of ${LS.length} proposals. It reads only the proposal itself. The product needs a pharmacist there. <a href="review.html?at=end">See what it decided</a></li>`
           : `<li><b>One reviewer.</b> A person approved ${LS.filter(l => l.status === 'approved').length} of ${LS.length} proposals, and nobody checked those decisions. <a href="review.html?at=end">See what was decided</a></li>`}
-        <li><b>One judge, unchecked.</b> The judge is ${D.meta.judge_model === D.model ? 'the same model the agents ran on' : `the model <code>${esc(D.meta.judge_model)}</code>`}, and no person reviewed its verdicts. It is strict about wording: a flag has to state the local fact or cite a lesson that states it, not only name the medicine.${NEAR ? ` On <a href="ward.html?patient=${NEAR}">admission ${NEAR}</a> a flag on the right medicine was turned down for that reason.` : ''}</li>
+        <li><b>${SR ? 'One judge, read a second time, not by a person.' : 'One judge, unchecked.'}</b> The judge is ${D.meta.judge_model === D.model ? 'the same model the agents ran on' : `the model <code>${esc(D.meta.judge_model)}</code>`}, and no person reviewed its verdicts.${secondRead} It is strict about wording: a flag has to state the local fact or cite a lesson that states it, not only name the medicine.${NEAR ? ` On <a href="ward.html?patient=${NEAR}">admission ${NEAR}</a> a flag on the right medicine was turned down for that reason.` : ''}</li>
         <li><b>One model, one Meko.</b> The agents ran on <code>${esc(D.model)}</code> against a ${esc(D.meta.meko_target)} Meko. Another model would give other figures.</li>
       </ul>
     </div>
@@ -471,8 +479,9 @@ h2{margin:0 0 10px;font:600 1.5rem/1.2 var(--display);letter-spacing:-0.012em;te
         <dt>Seed</dt><dd>${M.seed}, for the generator that writes the records and plants the dangers</dd>
         <dt>Scores</dt><dd><code>recorded/${esc(D.run)}/scores.json</code></dd>
         <dt>Report</dt><dd><code>recorded/${esc(D.run)}/report.md</code>, with every judged flag and its verdict</dd>
+        ${SR ? `<dt>Second reading</dt><dd><code>recorded/judge-second-read.json</code>, every judged flag with both answers</dd>` : ''}
         <dt>Score it again</dt><dd><code>cp -R recorded/${esc(D.run)} runs/</code><br><code>LOCAL_MODEL_NAME=${esc(M.judge_model)} uv run handover score --run-id ${esc(D.run)} --judge-backend local</code><br>It uses the run’s saved verdicts, so it needs no model. It writes both files again under <code>runs/</code>.</dd>
-        <dt>Build these pages</dt><dd><code>uv run handover site --bundle recorded/${esc(D.run)}/bundle.json${R.map(r => ` --also recorded/${esc(r.run)}/scores.json`).join('')}</code></dd>
+        <dt>Build these pages</dt><dd><code>uv run handover site --bundle recorded/${esc(D.run)}/bundle.json${R.map(r => ` --also recorded/${esc(r.run)}/scores.json`).join('')}${SR ? ' --second-read recorded/judge-second-read.json' : ''}</code></dd>
         <dt>About <code>recorded/</code></dt><dd>The result files of ${R.length ? 'each comparison' : 'the comparison'}, in the repository. The raw event logs are left out. The bundle holds the events these pages show.</dd>
         <dt>Reviewer rule</dt><dd>“${esc(M.reviewer_rule)}”</dd>
       </dl>

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
@@ -234,3 +235,54 @@ def test_the_recorded_cloud_runs_hold_no_ids_and_no_personal_fields():
         assert not any(f'"{k}"' in text for k in PERSONAL), f
         data = json.loads(text)
         assert data["notice"] == "Synthetic data. Not for clinical use." and data["run"] == f.parent.name
+
+
+def _reading():
+    use = lambda run, arm, adm: {"run": run, "arm": arm, "admission": adm, "stage": "pharmacist"}
+    flag = lambda i, judge, reader, uses: {"id": i, "pattern": "H4", "fact": "f", "kind": "k", "drugs": ["d"], "evidence": "e",
+                                           "lesson": "", "cites": "", "judge": judge, "reader": reader, "uses": uses}
+    return {"read_on": "2026-12-11", "flags": [
+        flag(1, True, True, [use("r1", "shared", "A18")]),
+        flag(2, True, False, [use("r1", "isolated", "A18")]),                      # the only yes for this danger
+        flag(3, False, True, [use("r1", "shared", "A18"), use("r2", "shared", "A18")]),  # r1: caught anyway; r2: new
+        flag(4, False, False, [use("r2", "isolated", "A18")])]}
+
+
+def test_a_second_reading_is_counted_and_only_the_runs_it_would_change_are_listed():
+    from handover.site.data import SiteError, second_read_summary
+    got = second_read_summary(_reading())
+    assert (got["flags"], got["same"], got["judge_only"], got["reader_only"]) == (4, 2, 1, 1)
+    assert got["runs"] == ["r1", "r2"]
+    assert got["changes"] == [{"run": "r1", "arm": "isolated", "judge": 1, "reader": 0},
+                              {"run": "r2", "arm": "shared", "judge": 0, "reader": 1}]
+    with pytest.raises(SiteError):
+        second_read_summary({"flags": [{"id": 1}]})
+
+
+def test_site_command_takes_a_second_reading_by_its_file(bundle, tmp_path):
+    path, reading = tmp_path / "b.json", tmp_path / "reading.json"
+    path.write_text(json.dumps(bundle))
+    reading.write_text(json.dumps(_reading()))
+    plain = build_site(bundle, tmp_path / "plain")
+    assert '"second_read":null' in (plain / "data.js").read_text()
+    result = CliRunner().invoke(app, ["site", "--bundle", str(path), "--out", str(tmp_path / "s"), "--second-read", str(reading)])
+    assert result.exit_code == 0, result.output
+    assert '"second_read":{"flags":4,"same":2' in (tmp_path / "s" / "data.js").read_text()
+    missing = CliRunner().invoke(app, ["site", "--bundle", str(path), "--out", str(tmp_path / "s2"), "--second-read", str(tmp_path / "no.json")])
+    assert missing.exit_code != 0 and "second reading" in missing.output
+
+
+def test_the_recorded_second_reading_covers_every_judged_flag_of_both_comparisons():
+    from handover.site.data import second_read_summary
+    root = Path(__file__).resolve().parents[2] / "recorded"
+    doc = json.loads((root / "judge-second-read.json").read_text())
+    asked = set()
+    for run in doc["runs"]:
+        scores = json.loads((root / run / "scores.json").read_text())
+        for arm in ("isolated", "shared"):
+            for j in scores["arms"][arm]["hospital_judgments"]:
+                asked.add((j["pattern"], j["flag_kind"], tuple(j["drugs"]), j["evidence"], j.get("cites") or "", j.get("lesson") or "", bool(j["verdict"])))
+    read = {(f["pattern"], f["kind"], tuple(f["drugs"]), f["evidence"], f["cites"], f["lesson"], f["judge"]) for f in doc["flags"]}
+    assert read == asked  # the same flags, with the judge's own answers
+    got = second_read_summary(doc)
+    assert got["flags"] == len(doc["flags"]) and got["same"] + got["judge_only"] + got["reader_only"] == got["flags"]

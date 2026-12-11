@@ -9,7 +9,7 @@ import json
 import shutil
 from pathlib import Path
 
-from handover.site.data import build_data, build_traces
+from handover.site.data import build_data, build_traces, second_read_summary
 
 PAGES = Path(__file__).with_name("pages")
 NOTE = "Synthetic data. Not for clinical use."
@@ -20,14 +20,17 @@ def _js(name: str, value, run_id: str) -> str:
             f"window.{name} = " + json.dumps(value, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 
-def build_site(bundle: dict, out_dir: Path, repeats: list[dict] | tuple = (), cloud: list[dict] | tuple = ()) -> Path:
+def build_site(bundle: dict, out_dir: Path, repeats: list[dict] | tuple = (), cloud: list[dict] | tuple = (),
+               second_read: dict | None = None) -> Path:
     """Build the site for one bundle into ``out_dir`` (page files there are replaced) and return ``out_dir``.
 
     ``repeats`` holds the ``scores.json`` of other runs of the same comparison; the results page lists them.
     ``cloud`` holds the ``cloud.json`` of Meko Cloud showcase runs, in the order given; the Meko Cloud page
-    shows them and says so when there is none."""
+    shows them and says so when there is none. ``second_read`` is a second reading of the judged flags
+    (``recorded/judge-second-read.json``); the results page gives its counts beside the limits."""
     data = build_data(bundle, repeats)
     data["cloud"] = [dict(c) for c in cloud]
+    data["second_read"] = second_read_summary(second_read) if second_read else None
     traces = build_traces(bundle, data)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

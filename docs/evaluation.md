@@ -116,6 +116,14 @@ Reading it:
   verdicts. `handover judge-check` runs a judge on a set of 47 hand-written flags that should and
   should not earn credit, and the same set is a regression test for the scoring rules. That checks
   the judge against the authors, not against a clinician.
+  A larger model also read the 86 different flags the judge decided in the two comparisons, with
+  the judge's question and without its answers, the run or the arm. It gave the same answer on 81.
+  It said no to two kidney-dose flags the judge accepted, where the flag calls for a dose change
+  but does not name the limit of 45. It said yes to three midazolam flags the judge turned down,
+  where the flag's lesson states the ward rule. Counted with its answers, one score changes: in
+  the second comparison the run without shared lessons catches 7 of the hospital's own rules
+  instead of 8. The scores stay the judge's. Every flag with both answers is in
+  `recorded/judge-second-read.json`. This is a second model, not a person.
 - **A script approved the lessons.** Its one rule is published in the report. In the product that is
   a hospital pharmacist. On Meko Cloud a person approved, and those runs are not scored.
 - **A lesson only counts when the flag names it exactly.** A model that copies the lesson's id wrong

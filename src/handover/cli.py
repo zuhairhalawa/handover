@@ -570,6 +570,8 @@ def site_cmd(
                                    "path to its scores.json. The results page lists it as a repeat. May be given more than once."),
     cloud: list[str] = typer.Option([], "--cloud", help="A Meko Cloud showcase run for the Meko Cloud page, as a run id "
                                     "or a path to its cloud.json. May be given more than once."),
+    second_read: Path | None = typer.Option(None, "--second-read", help="A second reading of the judged flags "
+                                            "(recorded/judge-second-read.json). The results page gives its counts."),
 ) -> None:
     """Build the replay site: seven static pages from one recorded run. No keys, no network."""
     import json
@@ -610,8 +612,14 @@ def site_cmd(
                 cloud_runs.append(cloud_summary(Settings.from_env().runs_dir / item))
         except (OSError, ValueError) as e:
             _fail(f"cannot read the Cloud run {item}: {e}")
+    reading = None
+    if second_read is not None:
+        try:
+            reading = json.loads(second_read.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            _fail(f"cannot read the second reading {second_read}: {e}")
     try:
-        path = build_site(loaded, out, repeats, cloud_runs)
+        path = build_site(loaded, out, repeats, cloud_runs, reading)
     except SiteError as e:
         _fail(str(e))
     typer.echo(f"wrote {path / 'index.html'} (open it in a browser)")
