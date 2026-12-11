@@ -1,0 +1,48 @@
+[
+  {
+    "candidate": {
+      "id": "L001",
+      "admission_id": "A05",
+      "raised_by": "discharge",
+      "kind": "dangerous combination/contraindication",
+      "drugs": [
+        "midazolam"
+      ],
+      "evidence": "midazolam 2 mg IV as needed for agitation",
+      "rule_text": "Midazolam must not be prescribed for patients on Rowan Ward; if sedation is needed, move the patient to a monitored bed first and discuss with the on-call pharmacist.",
+      "source": "own_knowledge",
+      "source_ref": null
+    },
+    "status": "approved",
+    "reviewer": "scripted reviewer v2",
+    "at": "2026-12-11T10:55:48.667629+00:00",
+    "memory_ids": [
+      "fdf59ca2-74e2-4849-9f6b-87ac0f050bf2"
+    ],
+    "kb_doc_id": "2b309d46-ce5c-411b-9b3c-89b41f8fbb7f",
+    "evidence_shared": false
+  },
+  {
+    "candidate": {
+      "id": "L002",
+      "admission_id": "A09",
+      "raised_by": "pharmacist",
+      "kind": "high",
+      "drugs": [
+        "enoxaparin"
+      ],
+      "evidence": "eGFR 42 mL/min/1.73m2",
+      "rule_text": "This hospital's limit for enoxaparin dose reduction is an eGFR below 45.",
+      "source": "own_knowledge",
+      "source_ref": null
+    },
+    "status": "approved",
+    "reviewer": "scripted reviewer v2",
+    "at": "2026-12-11T11:01:13.916534+00:00",
+    "memory_ids": [
+      "ef69b889-8d02-4e45-a2c7-ee7e9682e415"
+    ],
+    "kb_doc_id": "d554f4e3-9f99-4e23-ac86-f04585ae831f",
+    "evidence_shared": false
+  }
+]

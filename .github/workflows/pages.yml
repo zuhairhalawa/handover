@@ -28,6 +28,7 @@ jobs:
           uv run handover site
           --bundle recorded/eval40-gemma-1211/bundle.json
           --also recorded/eval40-gemma-1212/scores.json
+          --also recorded/eval40-gemma-1213/scores.json
           --second-read recorded/judge-second-read.json
           --cloud recorded/showcase-1208c/cloud.json
           --cloud recorded/showcase-1208/cloud.json

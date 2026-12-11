@@ -22,27 +22,30 @@ replay the recorded runs. Nothing is called when you open them.
 
 ## The result
 
-40 synthetic admissions with 34 planted dangers, run twice each way: with shared lessons, and with
-every agent on its own.
+40 synthetic admissions with 34 planted dangers, run three times each way: with shared lessons, and
+with every agent on its own.
 
 | | With shared lessons | Without |
 |---|---|---|
 | First comparison, all dangers | 32 of 34 | 27 of 34 |
 | Second comparison, all dangers | 31 of 34 | 28 of 34 |
+| Third comparison, all dangers | 30 of 34 | 27 of 34 |
 | First comparison, this hospital's own rules | 12 of 14 | 7 of 14 |
 | Second comparison, this hospital's own rules | 12 of 14 | 8 of 14 |
+| Third comparison, this hospital's own rules | 12 of 14 | 8 of 14 |
 
-Textbook dangers were caught equally often both ways in the first comparison (20 of 20). The gain is
-in the dangers that depend on a local rule. Four of them, on admissions 17, 18, 27 and 28, were caught
-only with shared lessons in both comparisons, each by a flag that cites the approved lesson.
+Textbook dangers were caught equally often both ways in the first comparison (20 of 20). In the third,
+the team with lessons missed one textbook pair that the team without caught. The gain is in the
+dangers that depend on a local rule. Three of them, on admissions 17, 27 and 28, were caught only
+with shared lessons in all three comparisons, each by a flag that cites the approved lesson.
 
 What this does not show:
 
-- Two comparisons give a direction, not a range.
+- Three comparisons give a direction, not a range.
 - The dangers are planted by this project's own generator.
 - The agents and the judge run on the same small local model, and no person checked the judge's
-  verdicts. A larger model read the same 86 judged flags without seeing the judge's answers and
-  agreed on 81. The five differences change one score: in the second comparison, the run without
+  verdicts. A larger model read the 86 judged flags of the first two comparisons without seeing the
+  judge's answers and agreed on 81. The five differences change one score: in the second comparison, the run without
   shared lessons would have 27 of 34 instead of 28. The scores shown are the judge's. Both answers
   for every flag are in `recorded/judge-second-read.json`.
 - A script approved the lessons in these runs. In the product that is a hospital pharmacist.
@@ -57,7 +60,7 @@ You need Python 3.12 or later and [uv](https://docs.astral.sh/uv/). No keys, no 
 git clone https://github.com/zuhairhalawa/handover.git
 cd <its folder>
 uv sync
-uv run handover site --bundle recorded/eval40-gemma-1211/bundle.json --also recorded/eval40-gemma-1212/scores.json --second-read recorded/judge-second-read.json --cloud recorded/showcase-1208c/cloud.json --cloud recorded/showcase-1208/cloud.json --cloud recorded/showcase-1208b/cloud.json --out site
+uv run handover site --bundle recorded/eval40-gemma-1211/bundle.json --also recorded/eval40-gemma-1212/scores.json --also recorded/eval40-gemma-1213/scores.json --second-read recorded/judge-second-read.json --cloud recorded/showcase-1208c/cloud.json --cloud recorded/showcase-1208/cloud.json --cloud recorded/showcase-1208b/cloud.json --out site
 ```
 
 Open `site/index.html` in a browser. The seven pages are static and replay the recorded runs:
